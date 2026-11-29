@@ -1,0 +1,38 @@
+{
+  "theme_id": "vanta-pro",
+  "name": "VantaPro (Pure AMOLED + Red Glow)",
+  "version": "1.0.0",
+  "palette": {
+    "system_dark": {
+      "main_background": "#000000",
+      "header_time_bar": "#000000",
+      "notification_card_bg": "#000000",
+      "notification_title_text": "#FFFFFF",
+      "notification_subtext": "#CBD5E1",
+      "active_toggle_pill": "#FFFFFF",
+      "active_toggle_icon": "#FF0033",
+      "inactive_toggle_pill": "#000000",
+      "inactive_toggle_icon": "#FFFFFF",
+      "brightness_slider": "#FF0033",
+      "blur_level": 0
+    },
+    "system_day_sync": {
+      "main_background": "#000000",
+      "header_time_bar": "#000000",
+      "notification_card_bg": "#000000",
+      "notification_title_text": "#FFFFFF",
+      "notification_subtext": "#CBD5E1",
+      "active_toggle_pill": "#FFFFFF",
+      "active_toggle_icon": "#FF0033",
+      "inactive_toggle_pill": "#000000",
+      "inactive_toggle_icon": "#FFFFFF",
+      "brightness_slider": "#FF0033",
+      "blur_level": 0
+    }
+  },
+  "typography": {
+    "title_contrast_ratio": "21:1 (Pure White on Pure Black)",
+    "body_contrast_ratio": "13.8:1 (Slate Platinum on Pure Black)",
+    "wcag_compliance": "AAA"
+  }
+}

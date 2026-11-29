@@ -1,0 +1,62 @@
+{
+  "themes/vanta-pro/palette.json": {
+    "mtime": 1795981121.569693,
+    "seen": 1795981174.474147,
+    "ast_hash": "123621f2704be70a95d4cb25dd6f1ed5",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/scripts/apply_vanta_pro.py": {
+    "mtime": 1795981164.7923717,
+    "seen": 1795981174.47415,
+    "ast_hash": "f32e3b5b656cfbb455a15a52dbef8d77",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/scripts/cleanup_themes.py": {
+    "mtime": 1795981164.8962505,
+    "seen": 1795981174.474151,
+    "ast_hash": "cc0054a8bc4b2a8614a1ab24e95819d3",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/scripts/verify_telemetry.py": {
+    "mtime": 1795981164.8537846,
+    "seen": 1795981174.4741518,
+    "ast_hash": "692ad156055197ba97b0b1c4dbe870c0",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/vanta_pro_config.json": {
+    "mtime": 1795981089.008891,
+    "seen": 1795981174.474153,
+    "ast_hash": "a8598748f1f3b45d07f0d61227cb028c",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795981164.947743,
+    "seen": 1795981174.474154,
+    "ast_hash": "b18e8410ed03ea66f18ed14dc95e7e6c",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/docs/ARCHITECTURE.md": {
+    "mtime": 1795981121.6095183,
+    "seen": 1795981174.4741561,
+    "ast_hash": "c874c5005fdfbbe46c7f8d138c6b91bc",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/docs/COORDINATES_MAP.md": {
+    "mtime": 1795981121.6477098,
+    "seen": 1795981174.474157,
+    "ast_hash": "950bf3f45da36ea82d830827902fed0f",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/notifications_vantapro_final.png": {
+    "mtime": 1795981089.004115,
+    "seen": 1795981174.474158,
+    "ast_hash": "db3310fa3b5dfce4c374b1e56e0a1779",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/settings_vantapro_final.png": {
+    "mtime": 1795981089.0069199,
+    "seen": 1795981174.474159,
+    "ast_hash": "2e5f89776941563b4bc0586326af80cd",
+    "semantic_hash": ""
+  }
+}

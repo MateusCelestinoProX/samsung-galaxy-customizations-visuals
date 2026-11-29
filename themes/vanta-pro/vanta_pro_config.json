@@ -1,0 +1,65 @@
+{
+  "theme_name": "VantaPro",
+  "version": "1.0.0",
+  "created_at": "2026-11-29T15:45:00-03:00",
+  "device": {
+    "model": "SM-S908E",
+    "market_name": "Samsung Galaxy S22 Ultra",
+    "android_version": "14",
+    "oneui_version": "6.1",
+    "overlay_package": "android:ThemePark_NotificationPanel"
+  },
+  "display": {
+    "mode": "Night Mode (ui_night_mode=2)",
+    "blur_level_percent": 0
+  },
+  "palette": {
+    "main_background": {
+      "hex": "#000000",
+      "description": "Pure Super AMOLED Black"
+    },
+    "top_header_bar": {
+      "hex": "#000000",
+      "description": "Pure Super AMOLED Black"
+    },
+    "notification_card_bg": {
+      "hex": "#000000",
+      "description": "Pure Super AMOLED Black (No white notification cards)"
+    },
+    "notification_title_text": {
+      "hex": "#FFFFFF",
+      "description": "Crisp High-Contrast White (100% legible)"
+    },
+    "notification_subtext": {
+      "hex": "#CBD5E1",
+      "description": "Crisp Platinum Slate Silver (100% legible)"
+    },
+    "active_toggle": {
+      "pill_background": "#FFFFFF",
+      "icon_glyph": "#FF0033",
+      "description": "Pure White Pill with Glowing Neon Red Glyph"
+    },
+    "inactive_toggle": {
+      "pill_background": "#000000",
+      "icon_glyph": "#FFFFFF",
+      "description": "Super AMOLED Black Pill (Zero grey circles) with Crisp White Glyph"
+    },
+    "brightness_slider": {
+      "hex": "#FF0033",
+      "description": "Glowing Neon Red"
+    }
+  },
+  "coordinates_mapping_theme_park": {
+    "main_background": [770, 822],
+    "top_header": [827, 766],
+    "notification_card_bg": [522, 1682],
+    "notification_title": [919, 1586],
+    "notification_subtext": [373, 1969],
+    "active_pill": [398, 1108],
+    "active_icon": [373, 917],
+    "inactive_pill": [1093, 1108],
+    "inactive_icon": [1058, 917],
+    "brightness_slider": [572, 1252],
+    "blur_slider_swipe": "swipe 1250 2956 70 2956 500"
+  }
+}
