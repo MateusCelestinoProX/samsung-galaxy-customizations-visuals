@@ -61,5 +61,12 @@
     "inactive_icon": [1058, 917],
     "brightness_slider": [572, 1252],
     "blur_slider_swipe": "swipe 1250 2956 70 2956 500"
+  },
+  "icon_pack": {
+    "applied_pack": "Vanta Glass Icons",
+    "package_name": "com.vantablack.glass.iconpack",
+    "theme_park_item_name": "VantaGlass",
+    "studio_provider": "ReVanced Icon Pack Studio (ginlemon.iconpackstudio)",
+    "style": "Liquid Glass Black AMOLED"
   }
 }

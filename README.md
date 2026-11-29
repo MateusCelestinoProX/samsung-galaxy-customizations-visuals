@@ -6,9 +6,9 @@ Repositório oficial de engenharia visual e automação de temas customizados pa
 
 ## 📸 Demonstração Visual (Amostragem em Hardware Real)
 
-| Painel de Notificações (`VantaPro`) | Quick Settings Expandido (`VantaPro`) |
-| :---: | :---: |
-| ![Notificações](themes/vanta-pro/assets/notifications_vantapro_final.png) | ![Quick Settings](themes/vanta-pro/assets/settings_vantapro_final.png) |
+| Painel de Notificações (`VantaPro`) | Quick Settings Expandido (`VantaPro`) | One UI Home (`Vanta Glass Icons`) |
+| :---: | :---: | :---: |
+| ![Notificações](themes/vanta-pro/assets/notifications_vantapro_final.png) | ![Quick Settings](themes/vanta-pro/assets/settings_vantapro_final.png) | ![Home Icons](themes/vanta-pro/assets/home_icons_applied.png) |
 
 ---
 
@@ -30,6 +30,13 @@ O tema definitivo para telas Dynamic AMOLED 2X. Focado em consumo zero de energi
   - Fundo do botão (Pílula): **Preto Super AMOLED (`#000000`)** (círculos cinzas indesejados completamente eliminados).
   - Glifo / Símbolo interno: **Branco Puro (`#FFFFFF`)**.
 - **Barra de Brilho:** Destaque em **Vermelho Neon (`#FF0033`)**.
+
+---
+
+### 2. Pacote de Ícones (`Vanta Glass Icons` & `ReVanced Icon Pack Studio`)
+- **Vanta Glass Icons (`com.vantablack.glass.iconpack`):** Ícones em vidro preto translúcido AMOLED com glifos brancos e acentos vermelhos, compilados nativamente no Good Lock Theme Park para o One UI Home Launcher.
+- **ReVanced Icon Pack Studio (`ginlemon.iconpackstudio`):** Integrado via ReVanced Manager Plus com desbloqueio total de recursos avançados, catálogo comunitário e estúdio de criação para icon packs temáticos (Cyber Neon Red, Amoled Minimal).
+- **Fallback / Uniformização:** Ícones sem suporte direto assumem bandeja Super AMOLED com recorte squircle e glifo centralizado.
 
 ---
 
@@ -90,11 +97,15 @@ samsung-galaxy-customizations-visuals/
         │   └── COORDINATES_MAP.md         # Mapeamento milimétrico de coordenadas
         ├── scripts/
         │   ├── apply_vanta_pro.py         # Instalador autônomo via ADB
+        │   ├── apply_vanta_icons.py       # Compilador e aplicador de ícones
         │   ├── verify_telemetry.py        # Auditor espectral de contraste
         │   └── cleanup_themes.py          # Limpeza segura de temas temporários
         └── assets/
             ├── notifications_vantapro_final.png
-            └── settings_vantapro_final.png
+            ├── settings_vantapro_final.png
+            ├── home_icons_applied.png
+            ├── theme_park_icons_ui.png
+            └── revanced_icon_pack_studio.png
 ```
 
 ---
