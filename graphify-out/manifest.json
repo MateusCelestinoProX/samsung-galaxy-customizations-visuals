@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "themes/vanta-pro/assets/home_icons_applied.png": {
-    "mtime": 1795983332.6431599,
-    "seen": 1795983500.634222,
-    "ast_hash": "5ca48f16113312bbbe76dafd677bd771",
+    "mtime": 1795991239.5470843,
+    "seen": 1795991322.4284658,
+    "ast_hash": "b91e2481efec6bdd9f6de860f14e5abd",
     "semantic_hash": ""
   },
   "themes/vanta-pro/assets/revanced_icon_pack_studio.png": {
@@ -81,6 +81,12 @@
     "mtime": 1795983332.7753978,
     "seen": 1795983500.634561,
     "ast_hash": "c78f2d194344b4f4d6915bf7614d4981",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java": {
+    "mtime": 1795991306.2530391,
+    "seen": 1795991322.4284532,
+    "ast_hash": "15abe2c0e3c633b0c64fe64c79f5983b",
     "semantic_hash": ""
   }
 }

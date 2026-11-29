@@ -1,16 +1,16 @@
 # Graph Report - samsung-galaxy-customizations-visuals  (2026-11-29)
 
 ## Corpus Check
-- 9 files · ~143,057 words
+- 10 files · ~143,580 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 50 nodes · 60 edges · 9 communities
+- 56 nodes · 67 edges · 8 communities
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8059daf9`
+- Built from commit: `7ea76baf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,8 +21,7 @@
 - cleanup_themes.py
 - Mapeamento de Coordenadas - Samsung Theme Park (One UI 6)
 - verify_telemetry.py
-- 💎 Temas Disponíveis
-- 🛠️ Instalação e Automação
+- MainActivity.java
 - apply_vanta_icons.py
 
 ## God Nodes (most connected - your core abstractions)
@@ -33,9 +32,9 @@
 5. `adb()` - 4 edges
 6. `main()` - 4 edges
 7. `Mapeamento de Coordenadas - Samsung Theme Park (One UI 6)` - 4 edges
-8. `adb()` - 3 edges
-9. `tap()` - 3 edges
-10. `main()` - 3 edges
+8. `MainActivity` - 3 edges
+9. `adb()` - 3 edges
+10. `tap()` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -43,7 +42,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (9 total, 0 thin omitted)
+## Communities (8 total, 0 thin omitted)
 
 ### Community 0 - "apply_vanta_pro.py"
 Cohesion: 0.44
@@ -54,8 +53,8 @@ Cohesion: 0.25
 Nodes (7): 1. Visão Geral do Sistema, 2. Pilha de Tecnologia e Injeção, 3. Desafio da Ilegibilidade e Solução Estrutural, 4. Dinâmica dos Toggles (Quick Settings), 5. Auditoria de Pixels em Tempo Real, Arquitetura Técnica: VantaPro One UI Customization, Mapeamento Preciso de Camadas:
 
 ### Community 2 - "Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)"
-Cohesion: 0.33
-Nodes (5): 📊 Auditoria Espectral de Pixels (Telemetria ao Vivo), 📸 Demonstração Visual (Amostragem em Hardware Real), 📂 Estrutura do Repositório, Samsung Galaxy Customizations Visuals (One UI 6 / Android 14), 🔒 Segurança e Integridade
+Cohesion: 0.15
+Nodes (12): 1. `VantaPro` (Pure Super AMOLED + Neon Red Glow), 2. Pacote de Ícones (`Vanta Glass Icons` & `ReVanced Icon Pack Studio`), 📊 Auditoria Espectral de Pixels (Telemetria ao Vivo), 📸 Demonstração Visual (Amostragem em Hardware Real), Especificações de Design:, 📂 Estrutura do Repositório, Execução em 1 Clique:, 🛠️ Instalação e Automação (+4 more)
 
 ### Community 3 - "cleanup_themes.py"
 Cohesion: 0.67
@@ -69,13 +68,9 @@ Nodes (4): 1. Navegação Principal, 2. Seletor de Cores (Color Picker Dialog), 
 Cohesion: 0.67
 Nodes (3): adb(), main(), Telemetry & Spectral Pixel Verifier for VantaPro Connects via ADB, expands…
 
-### Community 6 - "💎 Temas Disponíveis"
-Cohesion: 0.50
-Nodes (4): 1. `VantaPro` (Pure Super AMOLED + Neon Red Glow), 2. Pacote de Ícones (`Vanta Glass Icons` & `ReVanced Icon Pack Studio`), Especificações de Design:, 💎 Temas Disponíveis
-
-### Community 7 - "🛠️ Instalação e Automação"
-Cohesion: 0.67
-Nodes (3): Execução em 1 Clique:, 🛠️ Instalação e Automação, Pré-requisitos:
+### Community 6 - "MainActivity.java"
+Cohesion: 0.47
+Nodes (4): android.app.Activity, android.os.Bundle, Override, MainActivity
 
 ### Community 8 - "apply_vanta_icons.py"
 Cohesion: 0.70
@@ -83,16 +78,10 @@ Nodes (4): adb(), main(), VantaIcons Theme Park Automator Imports and applies Va
 
 ## Knowledge Gaps
 - **16 isolated node(s):** `📸 Demonstração Visual (Amostragem em Hardware Real)`, `Especificações de Design:`, `2. Pacote de Ícones (`Vanta Glass Icons` & `ReVanced Icon Pack Studio`)`, `📊 Auditoria Espectral de Pixels (Telemetria ao Vivo)`, `Pré-requisitos:` (+11 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 24 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 25 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)` connect `Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)` to `💎 Temas Disponíveis`, `🛠️ Instalação e Automação`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
-- **Why does `💎 Temas Disponíveis` connect `💎 Temas Disponíveis` to `Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
-- **Why does `🛠️ Instalação e Automação` connect `🛠️ Instalação e Automação` to `Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **What connects `📸 Demonstração Visual (Amostragem em Hardware Real)`, `Especificações de Design:`, `2. Pacote de Ícones (`Vanta Glass Icons` & `ReVanced Icon Pack Studio`)` to the rest of the system?**
   _16 weakly-connected nodes found - possible documentation gaps or missing edges._

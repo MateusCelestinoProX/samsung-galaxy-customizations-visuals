@@ -4,6 +4,19 @@
   "graph": {},
   "nodes": [
     {
+      "id": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity_mainactivity",
+      "label": "MainActivity",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "MainActivity.java",
+      "file_type": "code",
+      "norm_label": "mainactivity",
+      "source_file": "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java",
+      "source_location": "L15"
+    },
+    {
       "id": "themes_vanta_pro_scripts_apply_vanta_pro_adb_shell",
       "label": "adb_shell()",
       "_callable": true,
@@ -157,6 +170,52 @@
       "file_type": "code",
       "norm_label": "main()",
       "source_file": "themes/vanta-pro/scripts/verify_telemetry.py",
+      "source_location": "L17"
+    },
+    {
+      "id": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity_mainactivity_oncreate",
+      "label": ".onCreate()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "MainActivity.java",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "clearFlags",
+            "receiver_type": "Window",
+            "lang": "java",
+            "line": "L23"
+          },
+          {
+            "callee": "addFlags",
+            "receiver_type": "Window",
+            "lang": "java",
+            "line": "L24"
+          },
+          {
+            "callee": "setStatusBarColor",
+            "receiver_type": "Window",
+            "lang": "java",
+            "line": "L25"
+          },
+          {
+            "callee": "setNavigationBarColor",
+            "receiver_type": "Window",
+            "lang": "java",
+            "line": "L26"
+          },
+          {
+            "callee": "setOnClickListener",
+            "receiver_type": "Button",
+            "lang": "java",
+            "line": "L33"
+          }
+        ]
+      },
+      "norm_label": ".oncreate()",
+      "source_file": "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java",
       "source_location": "L17"
     },
     {
@@ -326,6 +385,30 @@
       "source_location": "L1"
     },
     {
+      "id": "readme_1_vantapro_pure_super_amoled_neon_red_glow",
+      "label": "1. `VantaPro` (Pure Super AMOLED + Neon Red Glow)",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "1. `vantapro` (pure super amoled + neon red glow)",
+      "source_file": "README.md",
+      "source_location": "L17"
+    },
+    {
+      "id": "readme_2_pacote_de_\u00edcones_vanta_glass_icons_revanced_icon_pack_studio",
+      "label": "2. Pacote de \u00cdcones (`Vanta Glass Icons` & `ReVanced Icon Pack Studio`)",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "2. pacote de icones (`vanta glass icons` & `revanced icon pack studio`)",
+      "source_file": "README.md",
+      "source_location": "L36"
+    },
+    {
       "id": "readme_auditoria_espectral_de_pixels_telemetria_ao_vivo",
       "label": "\ud83d\udcca Auditoria Espectral de Pixels (Telemetria ao Vivo)",
       "_origin": "ast",
@@ -350,6 +433,18 @@
       "source_location": "L7"
     },
     {
+      "id": "readme_especifica\u00e7\u00f5es_de_design",
+      "label": "Especifica\u00e7\u00f5es de Design:",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "especificacoes de design:",
+      "source_file": "README.md",
+      "source_location": "L20"
+    },
+    {
       "id": "readme_estrutura_do_reposit\u00f3rio",
       "label": "\ud83d\udcc2 Estrutura do Reposit\u00f3rio",
       "_origin": "ast",
@@ -360,6 +455,42 @@
       "norm_label": "\ud83d\udcc2 estrutura do repositorio",
       "source_file": "README.md",
       "source_location": "L85"
+    },
+    {
+      "id": "readme_execu\u00e7\u00e3o_em_1_clique",
+      "label": "Execu\u00e7\u00e3o em 1 Clique:",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "execucao em 1 clique:",
+      "source_file": "README.md",
+      "source_location": "L71"
+    },
+    {
+      "id": "readme_instala\u00e7\u00e3o_e_automa\u00e7\u00e3o",
+      "label": "\ud83d\udee0\ufe0f Instala\u00e7\u00e3o e Automa\u00e7\u00e3o",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "\ud83d\udee0\ufe0f instalacao e automacao",
+      "source_file": "README.md",
+      "source_location": "L64"
+    },
+    {
+      "id": "readme_pr\u00e9_requisitos",
+      "label": "Pr\u00e9-requisitos:",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "pre-requisitos:",
+      "source_file": "README.md",
+      "source_location": "L66"
     },
     {
       "id": "readme_samsung_galaxy_customizations_visuals_one_ui_6_android_14",
@@ -384,6 +515,18 @@
       "norm_label": "\ud83d\udd12 seguranca e integridade",
       "source_file": "README.md",
       "source_location": "L113"
+    },
+    {
+      "id": "readme_temas_dispon\u00edveis",
+      "label": "\ud83d\udc8e Temas Dispon\u00edveis",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "\ud83d\udc8e temas disponiveis",
+      "source_file": "README.md",
+      "source_location": "L15"
     },
     {
       "id": "themes_vanta_pro_scripts_cleanup_themes",
@@ -490,88 +633,48 @@
       "source_location": "L2"
     },
     {
-      "id": "readme_1_vantapro_pure_super_amoled_neon_red_glow",
-      "label": "1. `VantaPro` (Pure Super AMOLED + Neon Red Glow)",
+      "id": "android_app_activity",
+      "label": "android.app.Activity",
       "_origin": "ast",
       "community": 6,
-      "community_name": "\ud83d\udc8e Temas Dispon\u00edveis",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "1. `vantapro` (pure super amoled + neon red glow)",
-      "source_file": "README.md",
-      "source_location": "L17"
+      "community_name": "MainActivity.java",
+      "file_type": "code",
+      "norm_label": "android.app.activity",
+      "source_file": "",
+      "source_location": ""
     },
     {
-      "id": "readme_2_pacote_de_\u00edcones_vanta_glass_icons_revanced_icon_pack_studio",
-      "label": "2. Pacote de \u00cdcones (`Vanta Glass Icons` & `ReVanced Icon Pack Studio`)",
+      "id": "android_os_bundle",
+      "label": "android.os.Bundle",
       "_origin": "ast",
       "community": 6,
-      "community_name": "\ud83d\udc8e Temas Dispon\u00edveis",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "2. pacote de icones (`vanta glass icons` & `revanced icon pack studio`)",
-      "source_file": "README.md",
-      "source_location": "L36"
+      "community_name": "MainActivity.java",
+      "file_type": "code",
+      "norm_label": "android.os.bundle",
+      "source_file": "",
+      "source_location": ""
     },
     {
-      "id": "readme_especifica\u00e7\u00f5es_de_design",
-      "label": "Especifica\u00e7\u00f5es de Design:",
+      "id": "override",
+      "label": "Override",
       "_origin": "ast",
       "community": 6,
-      "community_name": "\ud83d\udc8e Temas Dispon\u00edveis",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "especificacoes de design:",
-      "source_file": "README.md",
-      "source_location": "L20"
+      "community_name": "MainActivity.java",
+      "file_type": "code",
+      "norm_label": "override",
+      "source_file": "",
+      "source_location": ""
     },
     {
-      "id": "readme_temas_dispon\u00edveis",
-      "label": "\ud83d\udc8e Temas Dispon\u00edveis",
+      "id": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity",
+      "label": "MainActivity.java",
       "_origin": "ast",
       "community": 6,
-      "community_name": "\ud83d\udc8e Temas Dispon\u00edveis",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "\ud83d\udc8e temas disponiveis",
-      "source_file": "README.md",
-      "source_location": "L15"
-    },
-    {
-      "id": "readme_execu\u00e7\u00e3o_em_1_clique",
-      "label": "Execu\u00e7\u00e3o em 1 Clique:",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "\ud83d\udee0\ufe0f Instala\u00e7\u00e3o e Automa\u00e7\u00e3o",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "execucao em 1 clique:",
-      "source_file": "README.md",
-      "source_location": "L71"
-    },
-    {
-      "id": "readme_instala\u00e7\u00e3o_e_automa\u00e7\u00e3o",
-      "label": "\ud83d\udee0\ufe0f Instala\u00e7\u00e3o e Automa\u00e7\u00e3o",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "\ud83d\udee0\ufe0f Instala\u00e7\u00e3o e Automa\u00e7\u00e3o",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "\ud83d\udee0\ufe0f instalacao e automacao",
-      "source_file": "README.md",
-      "source_location": "L64"
-    },
-    {
-      "id": "readme_pr\u00e9_requisitos",
-      "label": "Pr\u00e9-requisitos:",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "\ud83d\udee0\ufe0f Instala\u00e7\u00e3o e Automa\u00e7\u00e3o",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "pre-requisitos:",
-      "source_file": "README.md",
-      "source_location": "L66"
+      "community_name": "MainActivity.java",
+      "file_type": "code",
+      "norm_label": "mainactivity.java",
+      "source_file": "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java",
+      "source_location": "L1"
     },
     {
       "id": "themes_vanta_pro_scripts_apply_vanta_icons",
@@ -597,6 +700,18 @@
     }
   ],
   "links": [
+    {
+      "source": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity_mainactivity_oncreate",
+      "target": "override",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "attribute",
+      "source_file": "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
     {
       "source": "themes_vanta_pro_scripts_apply_vanta_icons_main",
       "target": "themes_vanta_pro_scripts_apply_vanta_icons_adb",
@@ -799,6 +914,42 @@
       "context": "call",
       "source_file": "themes/vanta-pro/scripts/verify_telemetry.py",
       "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity",
+      "target": "android_app_activity",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity",
+      "target": "android_os_bundle",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity_mainactivity_oncreate",
+      "target": "android_os_bundle",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -1055,6 +1206,17 @@
       "weight": 1.0
     },
     {
+      "source": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity",
+      "target": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity_mainactivity",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
       "source": "themes_vanta_pro_scripts_apply_vanta_icons",
       "target": "themes_vanta_pro_scripts_apply_vanta_icons_adb",
       "relation": "contains",
@@ -1231,6 +1393,28 @@
       "weight": 1.0
     },
     {
+      "source": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity_mainactivity",
+      "target": "android_app_activity",
+      "relation": "inherits",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity_mainactivity",
+      "target": "themes_vanta_pro_iconpack_src_com_vantablack_glass_iconpack_mainactivity_mainactivity_oncreate",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
       "source": "themes_vanta_pro_scripts_apply_vanta_icons_rationale_2",
       "target": "themes_vanta_pro_scripts_apply_vanta_icons",
       "relation": "rationale_for",
@@ -1276,5 +1460,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "8059daf963a93a330264d6dc4a712f69e31d343b"
+  "built_at_commit": "7ea76baf3b0dadadbe69c5dd6ac222f9de278db5"
 }
