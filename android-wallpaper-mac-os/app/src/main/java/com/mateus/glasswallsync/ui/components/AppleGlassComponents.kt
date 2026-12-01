@@ -53,15 +53,20 @@ import com.mateus.glasswallsync.ui.theme.GlassColors
 
 @Composable
 fun AppleGlassBackdrop(
-    activeItem: WallpaperItem?,
-    repository: WallpaperRepository,
+    shaderId: String,
+    speedSec: Int,
+    blurPx: Int,
+    dimPercent: Int,
+    suspended: Boolean,
     modifier: Modifier = Modifier
 ) {
-    // Pure AMOLED black minimalist canvas
-    Box(
+    BinauralShaderBackdrop(
+        shaderId = shaderId,
+        speedSec = speedSec,
+        blurPx = blurPx,
+        dimPercent = dimPercent,
+        suspended = suspended,
         modifier = modifier
-            .fillMaxSize()
-            .background(GlassColors.Black)
     )
 }
 
@@ -252,7 +257,7 @@ fun AppleGlassDock(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color.Black)
+            .background(Color(0xD8050507))
     ) {
         HorizontalDivider(thickness = 0.5.dp, color = GlassColors.Hairline)
         Row(

@@ -72,7 +72,11 @@ data class AppSettings(
     val deterministicFallback: Boolean = true,
     val currentWallpaperFilename: String = "",
     val sequentialIndex: Int = 0,
-    val lastSyncTimestampMs: Long = 0L
+    val lastSyncTimestampMs: Long = 0L,
+    val shaderId: String = "galaxybits",
+    val shaderSpeedSec: Int = 10,
+    val shaderBlurPx: Int = 0,
+    val shaderDimPercent: Int = 30
 )
 
 data class MacStatus(

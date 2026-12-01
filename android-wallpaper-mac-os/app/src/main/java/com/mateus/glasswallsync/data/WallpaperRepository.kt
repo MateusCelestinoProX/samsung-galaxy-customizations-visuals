@@ -212,7 +212,11 @@ class WallpaperRepository(private val context: Context) {
             deterministicFallback = prefs.getBoolean("deterministicFallback", true),
             currentWallpaperFilename = prefs.getString("currentWallpaperFilename", "") ?: "",
             sequentialIndex = prefs.getInt("sequentialIndex", 0),
-            lastSyncTimestampMs = prefs.getLong("lastSyncTimestampMs", 0L)
+            lastSyncTimestampMs = prefs.getLong("lastSyncTimestampMs", 0L),
+            shaderId = prefs.getString("shaderId", "galaxybits") ?: "galaxybits",
+            shaderSpeedSec = prefs.getInt("shaderSpeedSec", 10).coerceIn(3, 60),
+            shaderBlurPx = prefs.getInt("shaderBlurPx", 0).coerceIn(0, 25),
+            shaderDimPercent = prefs.getInt("shaderDimPercent", 30).coerceIn(0, 90)
         )
     }
 
@@ -229,6 +233,10 @@ class WallpaperRepository(private val context: Context) {
             .putString("currentWallpaperFilename", s.currentWallpaperFilename)
             .putInt("sequentialIndex", s.sequentialIndex)
             .putLong("lastSyncTimestampMs", s.lastSyncTimestampMs)
+            .putString("shaderId", s.shaderId)
+            .putInt("shaderSpeedSec", s.shaderSpeedSec)
+            .putInt("shaderBlurPx", s.shaderBlurPx)
+            .putInt("shaderDimPercent", s.shaderDimPercent)
             .apply()
     }
 }

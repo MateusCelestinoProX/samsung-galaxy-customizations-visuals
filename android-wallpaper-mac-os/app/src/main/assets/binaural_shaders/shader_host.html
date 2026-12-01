@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --bg-blur: 0px;
+      --bg-darkness: 0.30;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+    }
+    #bg-webgl-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      filter: blur(var(--bg-blur, 0px));
+      pointer-events: none;
+    }
+    #bg-webgl-container canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+    #bg-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      opacity: var(--bg-darkness, 0.30);
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.15s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div id="bg-webgl-container"></div>
+  <div id="bg-overlay"></div>
+
+  <script type="module">
+    import './ogl.js';
+    import './webgl-backgrounds.js';
+
+    const WEBGL_TYPES = [
+      "softaurora", "particles", "ghostfibers", "plasmawave", "strands", "siderays",
+      "beams", "floatinglines", "silk", "radar", "ripplegrid", "pixelblast",
+      "magicrings", "gridscan", "liquidchrome", "linewaves", "ferrofluid", "dither",
+      "darkveil", "webthreads", "topography", "balatro", "faultyterminal", "morphslider",
+      "antigravity", "aurora", "letterglitch", "plasma", "liquidether", "orb",
+      "prism", "prismaticburst", "lightning", "evileye", "lighttunnel", "ancidsquares",
+      "moltenmetal"
+    ];
+
+    let currentShaderId = "galaxybits";
+    let rotationSpeedMs = 10000;
+    let galaxyIndex = 0;
+    let rotationTimer = null;
+    let isSuspended = false;
+
+    function stopTimer() {
+      if (rotationTimer) {
+        clearInterval(rotationTimer);
+        rotationTimer = null;
+      }
+    }
+
+    function renderCurrent() {
+      const container = document.getElementById("bg-webgl-container");
+      if (currentShaderId === "none") {
+        stopTimer();
+        if (typeof window.stopWebGLBackground === "function") {
+          window.stopWebGLBackground();
+        }
+        if (container) container.style.display = "none";
+        return;
+      }
+
+      if (container) container.style.display = "block";
+      const target = currentShaderId === "galaxybits"
+        ? WEBGL_TYPES[galaxyIndex % WEBGL_TYPES.length]
+        : currentShaderId;
+
+      if (typeof window.renderWebGLBackground === "function") {
+        window.renderWebGLBackground(target);
+      }
+      if (currentShaderId === "galaxybits") {
+        galaxyIndex = (galaxyIndex + 1) % WEBGL_TYPES.length;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (isSuspended || currentShaderId !== "galaxybits") return;
+      rotationTimer = setInterval(() => {
+        if (!isSuspended && currentShaderId === "galaxybits") {
+          renderCurrent();
+        }
+      }, Math.max(3000, rotationSpeedMs));
+    }
+
+    window.applyBinauralShaderConfig = function(cfg) {
+      if (!cfg) return;
+      const prevShader = currentShaderId;
+      const prevSpeed = rotationSpeedMs;
+
+      if (typeof cfg.shaderId === "string" && cfg.shaderId.length > 0) {
+        currentShaderId = cfg.shaderId;
+      }
+      if (typeof cfg.speedMs === "number" && cfg.speedMs >= 3000) {
+        rotationSpeedMs = cfg.speedMs;
+      }
+      if (typeof cfg.blurPx === "number") {
+        const clampedBlur = Math.max(0, Math.min(25, cfg.blurPx));
+        document.documentElement.style.setProperty("--bg-blur", `${clampedBlur}px`);
+      }
+      if (typeof cfg.dimPercent === "number") {
+        const clampedDim = Math.max(0, Math.min(90, cfg.dimPercent));
+        document.documentElement.style.setProperty("--bg-darkness", `${clampedDim / 100}`);
+      }
+
+      if (prevShader !== currentShaderId || cfg.forceReload) {
+        renderCurrent();
+        startTimer();
+      } else if (prevSpeed !== rotationSpeedMs && currentShaderId === "galaxybits") {
+        startTimer();
+      }
+    };
+
+    window.nextBinauralShader = function() {
+      if (currentShaderId === "galaxybits") {
+        renderCurrent();
+        startTimer();
+      } else {
+        const idx = WEBGL_TYPES.indexOf(currentShaderId);
+        const nextIdx = (idx + 1) % WEBGL_TYPES.length;
+        currentShaderId = WEBGL_TYPES[nextIdx];
+        renderCurrent();
+      }
+      return currentShaderId;
+    };
+
+    window.suspendBinauralVisuals = function(suspend) {
+      isSuspended = !!suspend;
+      window.__PAUSE_WEBGL_SHADERS__ = isSuspended;
+      if (isSuspended) {
+        stopTimer();
+        if (typeof window.pauseWebGLBackground === "function") {
+          try { window.pauseWebGLBackground(); } catch (_) {}
+        }
+      } else {
+        if (currentShaderId !== "none") {
+          if (typeof window.resumeWebGLBackground === "function") {
+            try { window.resumeWebGLBackground(); } catch (_) {}
+          } else {
+            renderCurrent();
+          }
+          startTimer();
+        }
+      }
+    };
+
+    // Start immediately with Binaural Pro defaults (galaxybits, 10s, 0px blur, 30% dim)
+    window.applyBinauralShaderConfig({
+      shaderId: "galaxybits",
+      speedMs: 10000,
+      blurPx: 0,
+      dimPercent: 30,
+      forceReload: true
+    });
+  </script>
+</body>
+</html>

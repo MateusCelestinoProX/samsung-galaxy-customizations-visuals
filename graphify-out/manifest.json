@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796143556.872353,
-    "seen": 1796143583.563863,
-    "ast_hash": "18082fc3abebf651d33f17ab2b5d5388",
+    "mtime": 1796146229.605031,
+    "seen": 1796146260.95963,
+    "ast_hash": "457776f58bd99d00ca78b04c11550191",
     "semantic_hash": ""
   },
   "themes/vanta-pro/docs/ARCHITECTURE.md": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/build.gradle.kts": {
-    "mtime": 1796143300.0911305,
-    "seen": 1796143583.563701,
-    "ast_hash": "4d3432942ef42987d5df33cbe5bbc72a",
+    "mtime": 1796145416.901218,
+    "seen": 1796146260.9594471,
+    "ast_hash": "8ed31a8ffa7fd1e2bb56076d1e632d73",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/assets/wallpaper_manifest.json": {
@@ -108,21 +108,21 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt": {
-    "mtime": 1796143280.998985,
-    "seen": 1796143583.5637279,
-    "ast_hash": "1e46b1b35b82304cc09bddfccb003f57",
+    "mtime": 1796145492.1836598,
+    "seen": 1796146260.959497,
+    "ast_hash": "05b2902c9c86755ee1175d4a16930daf",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperModels.kt": {
-    "mtime": 1796141923.323566,
-    "seen": 1796142236.95903,
-    "ast_hash": "7bc5fe07ffe109b6940f534622fd8aa2",
+    "mtime": 1796145441.27785,
+    "seen": 1796146260.959506,
+    "ast_hash": "4022d80340e04f6ddb49cefed71e04aa",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt": {
-    "mtime": 1796141924.3069212,
-    "seen": 1796142236.95903,
-    "ast_hash": "1a87128a3dd9baf26c0d0175bc04e9fe",
+    "mtime": 1796145442.3392782,
+    "seen": 1796146260.95951,
+    "ast_hash": "085bfe4647f6201059e83c89f973de11",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/BootReceiver.kt": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/components/AppleGlassComponents.kt": {
-    "mtime": 1796143226.6653364,
-    "seen": 1796143583.56379,
-    "ast_hash": "1d371767c269aaa7b3ee93fb6074d4b2",
+    "mtime": 1796145490.1458282,
+    "seen": 1796146260.9595609,
+    "ast_hash": "7c544577db8ecb9c5d027ea571545654",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/SettingsScreen.kt": {
-    "mtime": 1796143277.432009,
-    "seen": 1796143583.5637991,
-    "ast_hash": "73aa38690eb25d54ab8db262963d9859",
+    "mtime": 1796145491.0054271,
+    "seen": 1796146260.959575,
+    "ast_hash": "9d131867c4231a635f4e99a360ccb800",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/SyncHomeScreen.kt": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/theme/GlassTheme.kt": {
-    "mtime": 1796143225.330653,
-    "seen": 1796143583.563806,
-    "ast_hash": "0e8c632ff3e5cc745a91bc5b51258f57",
+    "mtime": 1796145443.3730009,
+    "seen": 1796146260.9595819,
+    "ast_hash": "3900ddce1f74a4b018b936fc7c99a585",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt": {
@@ -729,6 +729,36 @@
     "mtime": 1796143276.2319646,
     "seen": 1796143583.563796,
     "ast_hash": "62c6ef476d3d9a62a1403b0ed6eb9cd0",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js": {
+    "mtime": 1796145393.0955386,
+    "seen": 1796146260.959463,
+    "ast_hash": "2053a58c70590e81b8c60af3390458db",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/webgl-backgrounds.js": {
+    "mtime": 1796145393.0983126,
+    "seen": 1796146260.959471,
+    "ast_hash": "67b9760dce7edaab07347970961fdfe9",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/BinauralShaderModels.kt": {
+    "mtime": 1796145418.9852867,
+    "seen": 1796146260.959501,
+    "ast_hash": "4ca363b6c7b5d80325c3ac05cc709f41",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/components/BinauralShaderBackdrop.kt": {
+    "mtime": 1796145445.0114923,
+    "seen": 1796146260.959564,
+    "ast_hash": "a03857323342b96d7edf5b5f8f9a0a3a",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/shader_host.html": {
+    "mtime": 1796145393.9754856,
+    "seen": 1796146260.9596329,
+    "ast_hash": "4b62aca75ed24e9826e916ee5a490fe6",
     "semantic_hash": ""
   }
 }

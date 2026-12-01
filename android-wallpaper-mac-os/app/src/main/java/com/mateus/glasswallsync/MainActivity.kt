@@ -1,9 +1,16 @@
 package com.mateus.glasswallsync
 
 import android.Manifest
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -41,11 +48,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.mateus.glasswallsync.data.SyncMode
 import com.mateus.glasswallsync.data.WallpaperItem
 import com.mateus.glasswallsync.iconpack.IconPackRotationWorker
 import com.mateus.glasswallsync.ui.components.AppleGlassBackdrop
 import com.mateus.glasswallsync.ui.components.AppleGlassDock
 import com.mateus.glasswallsync.ui.components.AppleGlassSurface
+import com.mateus.glasswallsync.ui.components.BinauralShaderBridge
 import com.mateus.glasswallsync.ui.components.DockTab
 import com.mateus.glasswallsync.ui.screens.GalleryScreen
 import com.mateus.glasswallsync.ui.screens.IconPacksScreen
@@ -54,12 +63,31 @@ import com.mateus.glasswallsync.ui.screens.SyncHomeScreen
 import com.mateus.glasswallsync.ui.screens.WallpaperPreviewDialog
 import com.mateus.glasswallsync.ui.theme.GlassWallTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    private val shadersSuspendedFlow = MutableStateFlow(false)
+
+    // Regra Binaural Pro: suspende WebGL shaders com 0% GPU/CPU imediatamente quando a tela desliga
+    private val screenStateReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            when (intent?.action) {
+                Intent.ACTION_SCREEN_OFF -> {
+                    shadersSuspendedFlow.value = true
+                    BinauralShaderBridge.setSuspended(true)
+                }
+                Intent.ACTION_SCREEN_ON -> {
+                    shadersSuspendedFlow.value = false
+                    BinauralShaderBridge.setSuspended(false)
+                }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -75,19 +103,69 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        requestBatteryExemptionIfNeeded()
+
+        val screenFilter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_SCREEN_ON)
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(screenStateReceiver, screenFilter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("DEPRECATION")
+            registerReceiver(screenStateReceiver, screenFilter)
+        }
+
         val app = application as GlassWallApp
         app.coordinator.ensureBackgroundSyncRunning()
 
         setContent {
+            val shadersSuspended by shadersSuspendedFlow.collectAsState()
             GlassWallTheme {
-                GlassWallRoot(app = app)
+                GlassWallRoot(app = app, shadersSuspended = shadersSuspended)
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        shadersSuspendedFlow.value = true
+        BinauralShaderBridge.setSuspended(true)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        shadersSuspendedFlow.value = false
+        BinauralShaderBridge.setSuspended(false)
+    }
+
+    override fun onDestroy() {
+        runCatching { unregisterReceiver(screenStateReceiver) }
+        super.onDestroy()
+    }
+
+    private fun requestBatteryExemptionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
+            if (!pm.isIgnoringBatteryOptimizations(packageName)) {
+                val prefs = getSharedPreferences("glasswall_prefs", Context.MODE_PRIVATE)
+                if (!prefs.getBoolean("batteryPromptShown", false)) {
+                    prefs.edit().putBoolean("batteryPromptShown", true).apply()
+                    runCatching {
+                        startActivity(
+                            Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                                data = Uri.parse("package:$packageName")
+                            }
+                        )
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun GlassWallRoot(app: GlassWallApp) {
+private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
     val scope = rememberCoroutineScope()
     val wallpapers by app.repository.wallpapers.collectAsState()
     val settings by app.repository.settings.collectAsState()
@@ -133,10 +211,13 @@ private fun GlassWallRoot(app: GlassWallApp) {
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // Real-time blurred active wallpaper behind the entire Liquid Glass interface
+        // Motores WebGL nativos do Binaural Pro (37 Shaders + OGL + Adaptive DPR + PowerSave)
         AppleGlassBackdrop(
-            activeItem = activeItem,
-            repository = app.repository
+            shaderId = settings.shaderId,
+            speedSec = settings.shaderSpeedSec,
+            blurPx = settings.shaderBlurPx,
+            dimPercent = settings.shaderDimPercent,
+            suspended = shadersSuspended || previewItem != null
         )
 
         Scaffold(
@@ -167,7 +248,7 @@ private fun GlassWallRoot(app: GlassWallApp) {
                                 scope.launch {
                                     app.coordinator.syncTick(forceApply = true)
                                     toastMessage = when (settings.syncMode) {
-                                        com.mateus.glasswallsync.data.SyncMode.MAC_LIVE_SYNC ->
+                                        SyncMode.MAC_LIVE_SYNC ->
                                             if (app.repository.macStatus.value.connected) "Sincronizado com o Mac!"
                                             else "Aplicado no modo autônomo"
                                         else -> "Aplicado (${settings.syncMode.label})"
@@ -290,6 +371,23 @@ private fun GlassWallRoot(app: GlassWallApp) {
                                         "Mac não respondeu na rede local"
                                     }
                                 }
+                            },
+                            onSelectShader = { id ->
+                                app.repository.updateSettings { it.copy(shaderId = id) }
+                                toastMessage = "Shader: $id"
+                            },
+                            onNextShader = {
+                                BinauralShaderBridge.nextShader()
+                                toastMessage = "Próximo shader WebGL"
+                            },
+                            onShaderSpeedChange = { sec ->
+                                app.repository.updateSettings { it.copy(shaderSpeedSec = sec) }
+                            },
+                            onShaderBlurChange = { px ->
+                                app.repository.updateSettings { it.copy(shaderBlurPx = px) }
+                            },
+                            onShaderDimChange = { pct ->
+                                app.repository.updateSettings { it.copy(shaderDimPercent = pct) }
                             }
                         )
                     }
@@ -325,7 +423,7 @@ private fun GlassWallRoot(app: GlassWallApp) {
             }
         }
 
-        // Fullscreen Liquid Glass Wallpaper Preview Modal
+        // Fullscreen Wallpaper Preview Modal (pausa WebGL em background enquanto modal está aberto, regra Binaural Pro!)
         previewItem?.let { item ->
             WallpaperPreviewDialog(
                 item = item,
