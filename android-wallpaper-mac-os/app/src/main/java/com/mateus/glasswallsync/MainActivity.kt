@@ -295,7 +295,7 @@ private fun GlassWallRoot(app: GlassWallApp) {
                     }
                 }
 
-                // Floating Apple Liquid Glass Pill Dock
+                // Minimal Bottom Bar
                 AppleGlassDock(
                     tabs = tabs,
                     selectedIndex = selectedTab,
@@ -303,23 +303,22 @@ private fun GlassWallRoot(app: GlassWallApp) {
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .navigationBarsPadding()
-                        .padding(bottom = 16.dp)
                 )
 
-                // Floating Glass Feedback Pill
+                // Minimal Feedback Pill
                 AnimatedVisibility(
                     visible = toastMessage != null,
                     enter = fadeIn(),
                     exit = fadeOut(),
                     modifier = Modifier
                         .align(Alignment.TopCenter)
-                        .padding(top = 14.dp)
+                        .padding(top = 10.dp)
                 ) {
-                    AppleGlassSurface(cornerRadius = 50.dp, tintAlpha = 0.28f) {
+                    AppleGlassSurface(cornerRadius = 8.dp) {
                         Text(
                             text = toastMessage.orEmpty(),
-                            style = MaterialTheme.typography.labelMedium.copy(color = Color.White),
-                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 9.dp)
+                            style = MaterialTheme.typography.labelSmall.copy(color = Color.White),
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
                         )
                     }
                 }

@@ -25,11 +25,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -43,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
@@ -64,9 +59,9 @@ import com.mateus.glasswallsync.ui.theme.GlassColors
 
 private enum class ResolutionFilter(val label: String) {
     ALL("Todos"),
-    ULTRA_8K("8K / 10K"),
-    HIGH_5K("5K / 6K"),
-    STANDARD_4K("4K / UHD")
+    ULTRA_8K("8K+"),
+    HIGH_5K("5K/6K"),
+    STANDARD_4K("4K")
 }
 
 @Composable
@@ -99,42 +94,45 @@ fun GalleryScreen(
             .fillMaxSize()
             .padding(top = 16.dp)
     ) {
-        Column(modifier = Modifier.padding(horizontal = 18.dp)) {
-            Text(
-                text = "Galeria Injetada",
-                style = MaterialTheme.typography.headlineMedium
-            )
-            Text(
-                text = "${filtered.size} de ${wallpapers.size} papéis de parede em alta resolução",
-                style = MaterialTheme.typography.labelMedium,
-                color = GlassColors.TextTertiary
-            )
+        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Galeria",
+                    style = MaterialTheme.typography.headlineMedium
+                )
+                Text(
+                    text = "${filtered.size}/${wallpapers.size}",
+                    style = MaterialTheme.typography.labelMedium
+                )
+            }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
-            // Frosted Search Bar
             AppleGlassSurface(
                 modifier = Modifier.fillMaxWidth(),
-                cornerRadius = 50.dp,
-                tintAlpha = 0.16f
+                cornerRadius = 10.dp
             ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Search,
                         contentDescription = null,
-                        tint = GlassColors.TextSecondary,
-                        modifier = Modifier.size(19.dp)
+                        tint = GlassColors.TextTertiary,
+                        modifier = Modifier.size(16.dp)
                     )
-                    Spacer(modifier = Modifier.width(10.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
                     Box(modifier = Modifier.weight(1f)) {
                         if (query.isEmpty()) {
                             Text(
-                                text = "Buscar wallpaper (ex: macOS, mountain, 8K)...",
+                                text = "Buscar...",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = GlassColors.TextTertiary
                             )
@@ -144,7 +142,7 @@ fun GalleryScreen(
                             onValueChange = { query = it },
                             singleLine = true,
                             textStyle = MaterialTheme.typography.bodyMedium.copy(color = Color.White),
-                            cursorBrush = SolidColor(GlassColors.AppleCyan),
+                            cursorBrush = SolidColor(Color.White),
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -152,124 +150,85 @@ fun GalleryScreen(
                         Icon(
                             imageVector = Icons.Rounded.Close,
                             contentDescription = "Limpar",
-                            tint = GlassColors.TextSecondary,
+                            tint = GlassColors.TextTertiary,
                             modifier = Modifier
-                                .size(18.dp)
+                                .size(16.dp)
                                 .clickable { query = "" }
                         )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(ResolutionFilter.entries) { option ->
                     AppleGlassPillButton(
                         text = option.label,
                         selected = filter == option,
-                        accentColor = GlassColors.AppleCyan,
                         onClick = { filter = option }
                     )
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
-            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 116.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 96.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.fillMaxSize()
         ) {
             items(filtered, key = { it.filename }) { item ->
                 val isActive = item.filename == activeFilename
-                Box(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(0.72f)
-                        .clip(RoundedCornerShape(24.dp))
-                        .border(
-                            width = if (isActive) 1.8.dp else 0.9.dp,
-                            color = if (isActive) GlassColors.AppleMint else Color.White.copy(alpha = 0.34f),
-                            shape = RoundedCornerShape(24.dp)
-                        )
                         .clickable { onSelectItem(item) }
                 ) {
-                    WallpaperImageAsync(
-                        item = item,
-                        repository = repository,
-                        reqWidth = 420,
-                        reqHeight = 580,
-                        cachePrefix = "thumb",
-                        modifier = Modifier.fillMaxSize()
-                    )
-
                     Box(
                         modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(
-                                        Color.Transparent,
-                                        Color(0x26000000),
-                                        Color(0xC4050912)
-                                    )
-                                )
+                            .fillMaxWidth()
+                            .aspectRatio(0.75f)
+                            .clip(RoundedCornerShape(8.dp))
+                            .border(
+                                width = if (isActive) 1.5.dp else 0.5.dp,
+                                color = if (isActive) Color.White else GlassColors.Hairline,
+                                shape = RoundedCornerShape(8.dp)
                             )
-                    )
-
-                    // Top badge
-                    Row(
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(9.dp),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically
                     ) {
+                        WallpaperImageAsync(
+                            item = item,
+                            repository = repository,
+                            reqWidth = 420,
+                            reqHeight = 560,
+                            cachePrefix = "thumb",
+                            modifier = Modifier.fillMaxSize()
+                        )
                         if (isActive) {
-                            Icon(
-                                imageVector = Icons.Rounded.CheckCircle,
-                                contentDescription = "Ativo",
-                                tint = GlassColors.AppleMint,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                        AppleGlassSurface(cornerRadius = 50.dp, tintAlpha = 0.28f) {
-                            Text(
-                                text = item.badge,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .padding(8.dp)
+                                    .size(8.dp)
+                                    .clip(CircleShape)
+                                    .background(Color.White)
                             )
                         }
                     }
-
-                    // Bottom title
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .padding(11.dp)
-                    ) {
-                        Text(
-                            text = item.title,
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                color = Color.White,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 13.sp
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            text = "${item.resolutionText} • ${item.formattedSize}",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                color = GlassColors.TextTertiary,
-                                fontSize = 10.sp
-                            )
-                        )
-                    }
+                    Spacer(modifier = Modifier.height(5.dp))
+                    Text(
+                        text = item.title,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = if (isActive) Color.White else GlassColors.TextSecondary,
+                            fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Normal,
+                            fontSize = 12.sp
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
             }
         }
@@ -291,7 +250,7 @@ fun WallpaperPreviewDialog(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xFF04070E))
+                .background(Color.Black)
         ) {
             WallpaperImageAsync(
                 item = item,
@@ -303,106 +262,59 @@ fun WallpaperPreviewDialog(
                 modifier = Modifier.fillMaxSize()
             )
 
-            // Subtle dark vignette for crisp glass legibility
             Box(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(
-                                Color(0x55000000),
-                                Color.Transparent,
-                                Color(0xAA04070E)
-                            )
-                        )
-                    )
-            )
-
-            // Top close pill
-            AppleGlassSurface(
-                cornerRadius = 50.dp,
-                tintAlpha = 0.24f,
-                modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(top = 48.dp, end = 18.dp)
+                    .padding(top = 48.dp, end = 16.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xAA000000))
+                    .border(0.6.dp, GlassColors.Hairline, CircleShape)
                     .clickable { onDismiss() }
+                    .padding(10.dp)
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Close,
-                        contentDescription = "Fechar",
-                        tint = Color.White,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Text(
-                        text = "Fechar",
-                        style = MaterialTheme.typography.labelMedium.copy(color = Color.White)
-                    )
-                }
+                Icon(
+                    imageVector = Icons.Rounded.Close,
+                    contentDescription = "Fechar",
+                    tint = Color.White,
+                    modifier = Modifier.size(18.dp)
+                )
             }
 
-            // Bottom Liquid Glass Action Sheet
             AppleGlassCard(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 28.dp),
-                cornerRadius = 30.dp,
-                tintAlpha = 0.22f
+                    .padding(horizontal = 16.dp, vertical = 24.dp),
+                cornerRadius = 12.dp,
+                contentPadding = 14.dp
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = item.title,
-                            style = MaterialTheme.typography.titleLarge,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            text = "${item.filename} • ${item.resolutionText} • ${item.formattedSize}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = GlassColors.TextTertiary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                    AppleGlassSurface(cornerRadius = 50.dp, tintAlpha = 0.25f) {
-                        Text(
-                            text = item.badge,
-                            style = MaterialTheme.typography.labelSmall,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                        )
-                    }
-                }
+                Text(
+                    text = item.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = "${item.badge} • ${item.resolutionText} • ${item.formattedSize}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = GlassColors.TextTertiary
+                )
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 if (isApplying) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 8.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            strokeWidth = 2.dp,
-                            color = GlassColors.AppleCyan
+                            modifier = Modifier.size(16.dp),
+                            strokeWidth = 1.8.dp,
+                            color = Color.White
                         )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Text(
-                            text = "Aplicando papel de parede em alta resolução...",
-                            style = MaterialTheme.typography.bodyMedium
-                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(text = "Aplicando...", style = MaterialTheme.typography.bodyMedium)
                     }
                 } else {
                     Row(
@@ -411,21 +323,17 @@ fun WallpaperPreviewDialog(
                     ) {
                         AppleGlassPillButton(
                             text = "Inicial",
-                            icon = Icons.Rounded.Home,
                             modifier = Modifier.weight(1f),
                             onClick = { onApply(WallpaperTarget.HOME) }
                         )
                         AppleGlassPillButton(
                             text = "Bloqueio",
-                            icon = Icons.Rounded.Lock,
                             modifier = Modifier.weight(1f),
                             onClick = { onApply(WallpaperTarget.LOCK) }
                         )
                         AppleGlassPillButton(
                             text = "Ambas",
-                            icon = Icons.Rounded.PhoneAndroid,
                             selected = true,
-                            accentColor = GlassColors.AppleBlue,
                             modifier = Modifier.weight(1f),
                             onClick = { onApply(WallpaperTarget.BOTH) }
                         )

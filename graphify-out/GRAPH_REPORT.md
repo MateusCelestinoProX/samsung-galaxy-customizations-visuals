@@ -1,16 +1,16 @@
 # Graph Report - samsung-galaxy-customizations-visuals  (2026-12-01)
 
 ## Corpus Check
-- 38 files · ~26,292,560 words
+- 38 files · ~26,290,272 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 279 nodes · 582 edges · 23 communities
+- 280 nodes · 580 edges · 23 communities
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4fae0721`
+- Built from commit: `a7ffe5de`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,7 +22,7 @@
 - Mapeamento de Coordenadas - Samsung Theme Park (One UI 6)
 - verify_telemetry.py
 - MainActivity.java
-- MainActivity.kt
+- WallpaperItem
 - apply_vanta_icons.py
 - IconPackRepository
 - WallpaperRepository
@@ -41,12 +41,12 @@
 2. `WallpaperItem` - 23 edges
 3. `IconPackRepository` - 23 edges
 4. `IconPackEntry` - 19 edges
-5. `AppleGlassSurface()` - 15 edges
-6. `GlassWallApp` - 14 edges
-7. `MacSyncClient` - 14 edges
-8. `AppleGlassPillButton()` - 13 edges
-9. `GlassWallRoot()` - 12 edges
-10. `SyncCoordinator` - 12 edges
+5. `GlassWallApp` - 14 edges
+6. `MacSyncClient` - 14 edges
+7. `AppleGlassPillButton()` - 13 edges
+8. `GlassWallRoot()` - 12 edges
+9. `SyncCoordinator` - 12 edges
+10. `WallpaperTarget` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `GlassWallApp` --references--> `WallpaperRepository`  [EXTRACTED]
@@ -75,7 +75,7 @@ Nodes (7): 1. Visão Geral do Sistema, 2. Pilha de Tecnologia e Injeção, 3. De
 
 ### Community 2 - "Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)"
 Cohesion: 0.14
-Nodes (13): 1. `VantaPro` (Pure Super AMOLED + Neon Red Glow), 2. Pacote de Ícones (`Vanta Glass Icons` & `ReVanced Icon Pack Studio`), 3. `GlassWall Sync` (App Android Nativo Apple Full Glassmorphism + Ponte macOS + Icon Packs 12h), 📊 Auditoria Espectral de Pixels (Telemetria ao Vivo), 📸 Demonstração Visual (Amostragem em Hardware Real), Especificações de Design:, 📂 Estrutura do Repositório, Execução em 1 Clique: (+5 more)
+Nodes (13): 1. `VantaPro` (Pure Super AMOLED + Neon Red Glow), 2. Pacote de Ícones (`Vanta Glass Icons` & `ReVanced Icon Pack Studio`), 3. `GlassWall Sync` (App Android Nativo Minimalista AMOLED + Ponte macOS + Icon Packs 12h), 📊 Auditoria Espectral de Pixels (Telemetria ao Vivo), 📸 Demonstração Visual (Amostragem em Hardware Real), Especificações de Design:, 📂 Estrutura do Repositório, Execução em 1 Clique: (+5 more)
 
 ### Community 3 - "cleanup_themes.py"
 Cohesion: 0.67
@@ -93,9 +93,9 @@ Nodes (3): adb(), main(), Telemetry & Spectral Pixel Verifier for VantaPro Conne
 Cohesion: 0.47
 Nodes (4): android.app.Activity, android.os.Bundle, Override, MainActivity
 
-### Community 7 - "MainActivity.kt"
-Cohesion: 0.22
-Nodes (25): AppSettings, GlassWallRoot(), Bundle, MainActivity, AppleGlassBackdrop(), AppleGlassCard(), AppleGlassDock(), AppleGlassPillButton() (+17 more)
+### Community 7 - "WallpaperItem"
+Cohesion: 0.20
+Nodes (25): WallpaperItem, GlassWallRoot(), Bundle, DeterministicSyncEngine, AppleGlassBackdrop(), AppleGlassCard(), AppleGlassDock(), AppleGlassPillButton() (+17 more)
 
 ### Community 8 - "apply_vanta_icons.py"
 Cohesion: 0.70
@@ -106,12 +106,12 @@ Cohesion: 0.11
 Nodes (15): IconPackApplier, Result, IconPackEntry, IconPackRotationMode, RANDOM, SEQUENTIAL, IconPackSettings, IconPackSource (+7 more)
 
 ### Community 10 - "WallpaperRepository"
-Cohesion: 0.18
-Nodes (6): WallpaperItem, Bitmap, StateFlow, WallpaperRepository, DeterministicSyncEngine, LruCache
+Cohesion: 0.21
+Nodes (5): AppSettings, Bitmap, StateFlow, WallpaperRepository, LruCache
 
 ### Community 11 - "WallpaperSyncService"
-Cohesion: 0.16
-Nodes (12): SyncMode, AUTO_SHUFFLE, MAC_LIVE_SYNC, MANUAL, SEQUENTIAL, ULTRA_HD_ONLY, Intent, WallpaperSyncService (+4 more)
+Cohesion: 0.13
+Nodes (14): SyncMode, AUTO_SHUFFLE, MAC_LIVE_SYNC, MANUAL, SEQUENTIAL, ULTRA_HD_ONLY, MainActivity, Intent (+6 more)
 
 ### Community 12 - "GlassWallApp"
 Cohesion: 0.12
@@ -152,11 +152,11 @@ Nodes (6): AccessibilityEvent, AccessibilityNodeInfo, AccessibilityService, Icon
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `GlassWallApp` connect `GlassWallApp` to `MainActivity.kt`, `IconPackRepository`, `WallpaperRepository`, `WallpaperSyncService`, `WallpaperSyncWorker`, `BootReceiver.kt`, `SyncCoordinator`?**
+- **Why does `GlassWallApp` connect `GlassWallApp` to `WallpaperItem`, `IconPackRepository`, `WallpaperRepository`, `WallpaperSyncService`, `WallpaperSyncWorker`, `BootReceiver.kt`, `SyncCoordinator`?**
   _High betweenness centrality (0.167) - this node is a cross-community bridge._
-- **Why does `IconPackRepository` connect `IconPackRepository` to `GlassWallApp`, `MainActivity.kt`?**
+- **Why does `IconPackRepository` connect `IconPackRepository` to `GlassWallApp`, `WallpaperItem`?**
   _High betweenness centrality (0.122) - this node is a cross-community bridge._
-- **Why does `WallpaperRepository` connect `WallpaperRepository` to `GlassWallApp`, `SyncCoordinator`, `MainActivity.kt`?**
+- **Why does `WallpaperRepository` connect `WallpaperRepository` to `GlassWallApp`, `SyncCoordinator`, `WallpaperItem`?**
   _High betweenness centrality (0.112) - this node is a cross-community bridge._
 - **What connects `MAC_LIVE_SYNC`, `SEQUENTIAL`, `AUTO_SHUFFLE` to the rest of the system?**
   _37 weakly-connected nodes found - possible documentation gaps or missing edges._
@@ -164,5 +164,5 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
 - **Should `IconPackRepository` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
-- **Should `GlassWallApp` be split into smaller, more focused modules?**
-  _Cohesion score 0.12169312169312169 - nodes in this community are weakly interconnected._
+- **Should `WallpaperSyncService` be split into smaller, more focused modules?**
+  _Cohesion score 0.13043478260869565 - nodes in this community are weakly interconnected._

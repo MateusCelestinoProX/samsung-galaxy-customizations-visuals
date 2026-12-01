@@ -17,7 +17,7 @@ android-wallpaper-mac-os/.gradle/
 android-wallpaper-mac-os/.kotlin/
 android-wallpaper-mac-os/local.properties
 android-wallpaper-mac-os/**/build/
-android-wallpaper-mac-os/**/*.apk
+android-wallpaper-mac-os/**/build/**/*.apk
 android-wallpaper-mac-os/mac-companion/*.log
 
 # OS

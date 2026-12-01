@@ -8,10 +8,10 @@
   "6": "MainActivity.java",
   "7": "MainActivity.kt",
   "8": "apply_vanta_icons.py",
-  "9": "MacSyncClient",
+  "9": "IconPackRepository",
   "10": "WallpaperRepository",
   "11": "WallpaperSyncService",
-  "12": "SyncCoordinator",
+  "12": "GlassWallApp",
   "13": "mac_sync_server.py",
   "14": "WallpaperSyncWorker",
   "15": "BootReceiver.kt",
@@ -19,5 +19,7 @@
   "17": "gradlew",
   "18": "app/build.gradle.kts",
   "19": "android-wallpaper-mac-os/build.gradle.kts",
-  "20": "settings.gradle.kts"
+  "20": "settings.gradle.kts",
+  "21": "SyncCoordinator",
+  "22": "IconPackAccessibilityService"
 }

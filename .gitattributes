@@ -1,1 +1,2 @@
 android-wallpaper-mac-os/app/src/main/assets/wallpapers/1182542.png filter=lfs diff=lfs merge=lfs -text
+android-wallpaper-mac-os/release/*.apk filter=lfs diff=lfs merge=lfs -text

@@ -40,10 +40,11 @@ O tema definitivo para telas Dynamic AMOLED 2X. Focado em consumo zero de energi
 
 ---
 
-### 3. `GlassWall Sync` (App Android Nativo Apple Full Glassmorphism + Ponte macOS + Icon Packs 12h)
-Aplicativo nativo Kotlin + Jetpack Compose (`com.mateus.glasswallsync`) com **79 papéis de parede UHD/4K/5K/6K/8K/10K** (`717 MB`) embutidos diretamente em `assets/wallpapers/` e motor completo de rotação de wallpapers e pacotes de ícones.
+### 3. `GlassWall Sync` (App Android Nativo Minimalista AMOLED + Ponte macOS + Icon Packs 12h)
+Aplicativo nativo Kotlin + Jetpack Compose (`com.mateus.glasswallsync`, v2.0.0) com interface ultra minimalista `#000000` AMOLED, **79 papéis de parede UHD/4K/5K/6K/8K/10K** (`717 MB`) embutidos diretamente em `assets/wallpapers/` e motor completo de rotação de wallpapers e pacotes de ícones.
 
-- **Interface Apple Liquid Glass:** Fundo desfocado ao vivo (`blur(56.dp)` do wallpaper ativo), cartões translúcidos com borda especular (`AppleGlassCard`), dock flutuante em pílula e controles de vidro em Português Brasil.
+- **Interface Minimalista AMOLED:** Fundo `#000000` puro, bordas finas `0.5dp`, botões diretos de alto contraste e 4 abas (`Sincronia`, `Galeria`, `Ícones`, `Ajustes`).
+- **APK Compilado no Repositório:** `android-wallpaper-mac-os/release/GlassWallSync-v2.0.0.apk` (rastreado via Git LFS).
 - **Modos de Wallpaper Flexíveis:**
   - `Sincronizado ao Mac` (espelha ao vivo a tela do macOS via ponte Python + Bonjour `_wallpaperglass._tcp` na porta `8765`, com fallback autônomo).
   - `Sequencial (1 → 79)` (avança em ordem contínua preservando progresso).
