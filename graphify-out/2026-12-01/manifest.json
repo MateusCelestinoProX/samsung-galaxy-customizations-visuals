@@ -1,0 +1,92 @@
+{
+  "themes/vanta-pro/palette.json": {
+    "mtime": 1795981121.569693,
+    "seen": 1795981174.474147,
+    "ast_hash": "123621f2704be70a95d4cb25dd6f1ed5",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/scripts/apply_vanta_pro.py": {
+    "mtime": 1795981164.7923717,
+    "seen": 1795981174.47415,
+    "ast_hash": "f32e3b5b656cfbb455a15a52dbef8d77",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/scripts/cleanup_themes.py": {
+    "mtime": 1795981164.8962505,
+    "seen": 1795981174.474151,
+    "ast_hash": "cc0054a8bc4b2a8614a1ab24e95819d3",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/scripts/verify_telemetry.py": {
+    "mtime": 1795981164.8537846,
+    "seen": 1795981174.4741518,
+    "ast_hash": "692ad156055197ba97b0b1c4dbe870c0",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/vanta_pro_config.json": {
+    "mtime": 1795983466.1428556,
+    "seen": 1795983500.6342049,
+    "ast_hash": "077f70fec4bc1fcc2369595d4b1b513a",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795983414.3840384,
+    "seen": 1795983500.634208,
+    "ast_hash": "92617d3ce3a9ed28b22fe27232844314",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/docs/ARCHITECTURE.md": {
+    "mtime": 1795981121.6095183,
+    "seen": 1795981174.4741561,
+    "ast_hash": "c874c5005fdfbbe46c7f8d138c6b91bc",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/docs/COORDINATES_MAP.md": {
+    "mtime": 1795981121.6477098,
+    "seen": 1795981174.474157,
+    "ast_hash": "950bf3f45da36ea82d830827902fed0f",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/notifications_vantapro_final.png": {
+    "mtime": 1795981089.004115,
+    "seen": 1795981174.474158,
+    "ast_hash": "db3310fa3b5dfce4c374b1e56e0a1779",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/settings_vantapro_final.png": {
+    "mtime": 1795981089.0069199,
+    "seen": 1795981174.474159,
+    "ast_hash": "2e5f89776941563b4bc0586326af80cd",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/scripts/apply_vanta_icons.py": {
+    "mtime": 1795981860.387971,
+    "seen": 1795983500.634186,
+    "ast_hash": "8359a8e994d8d9f095710c362f3dbc92",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/home_icons_applied.png": {
+    "mtime": 1795991239.5470843,
+    "seen": 1795991322.4284658,
+    "ast_hash": "b91e2481efec6bdd9f6de860f14e5abd",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/revanced_icon_pack_studio.png": {
+    "mtime": 1795983332.7953188,
+    "seen": 1795983500.634228,
+    "ast_hash": "c1e4e9447c67312f7c1e3a83d88bd15d",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/theme_park_icons_ui.png": {
+    "mtime": 1795983332.7753978,
+    "seen": 1795983500.634561,
+    "ast_hash": "c78f2d194344b4f4d6915bf7614d4981",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java": {
+    "mtime": 1795991306.2530391,
+    "seen": 1795991322.4284532,
+    "ast_hash": "15abe2c0e3c633b0c64fe64c79f5983b",
+    "semantic_hash": ""
+  }
+}

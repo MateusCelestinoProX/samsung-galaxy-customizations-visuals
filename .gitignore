@@ -8,8 +8,17 @@ venv/
 
 # Android / ADB Dumps
 *.xml
+!apps/glasswall-sync/**/*.xml
 *.bmp
 /tmp/
+
+# Android / Gradle Build Artifacts
+apps/glasswall-sync/.gradle/
+apps/glasswall-sync/.kotlin/
+apps/glasswall-sync/local.properties
+apps/glasswall-sync/**/build/
+apps/glasswall-sync/**/*.apk
+apps/glasswall-sync/mac-companion/*.log
 
 # OS
 .DS_Store

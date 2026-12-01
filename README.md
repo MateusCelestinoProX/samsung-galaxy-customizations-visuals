@@ -40,6 +40,24 @@ O tema definitivo para telas Dynamic AMOLED 2X. Focado em consumo zero de energi
 
 ---
 
+### 3. `GlassWall Sync` (App Android Nativo Apple Full Glassmorphism + Ponte macOS)
+Aplicativo nativo Kotlin + Jetpack Compose (`com.mateus.glasswallsync`) com **79 papéis de parede UHD/4K/5K/6K/8K/10K** (`717 MB`) embutidos diretamente em `assets/wallpapers/` e sincronização automática em tempo real com a tela do macOS (`~/Documents/wallpaper`).
+
+- **Interface Apple Liquid Glass:** Fundo desfocado ao vivo (`blur(56.dp)` do wallpaper ativo), cartões translúcidos com borda especular (`AppleGlassCard`), dock flutuante em pílula e controles de vidro em Português Brasil.
+- **Sync ao Vivo macOS ↔ Android:** Ponte Python + Bonjour (`_wallpaperglass._tcp`) na porta `8765` monitorando por `st_atime` o wallpaper exibido pelo `WallpaperImageExtension` do macOS, com fallback determinístico offline e rotação dinâmica configurável.
+- **Motor Anti-OOM:** Decodificação adaptativa em `ARGB_8888` para `1440×3088` (Tela Inicial, Bloqueio ou Ambas), suportando inclusive imagens 8K/10K (`10800×7200`).
+- **Localização:** `apps/glasswall-sync/` (código-fonte Android completo, manifesto, 79 mídias e `mac-companion/`).
+
+```bash
+# Iniciar ponte macOS (porta 8765 + Bonjour)
+python3 apps/glasswall-sync/mac-companion/mac_sync_server.py
+
+# Compilar APK Debug
+cd apps/glasswall-sync && ./gradlew assembleDebug
+```
+
+---
+
 ## 📊 Auditoria Espectral de Pixels (Telemetria ao Vivo)
 
 Dados obtidos diretamente do `com.android.systemui` do Galaxy S22 Ultra via amostragem de tela 1440x3088:

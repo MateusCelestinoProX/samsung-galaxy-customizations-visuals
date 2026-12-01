@@ -1,0 +1,285 @@
+package com.mateus.glasswallsync
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesomeMosaic
+import androidx.compose.material.icons.rounded.Sync
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import com.mateus.glasswallsync.data.WallpaperItem
+import com.mateus.glasswallsync.ui.components.AppleGlassBackdrop
+import com.mateus.glasswallsync.ui.components.AppleGlassDock
+import com.mateus.glasswallsync.ui.components.AppleGlassSurface
+import com.mateus.glasswallsync.ui.components.DockTab
+import com.mateus.glasswallsync.ui.screens.GalleryScreen
+import com.mateus.glasswallsync.ui.screens.SettingsScreen
+import com.mateus.glasswallsync.ui.screens.SyncHomeScreen
+import com.mateus.glasswallsync.ui.screens.WallpaperPreviewDialog
+import com.mateus.glasswallsync.ui.theme.GlassWallTheme
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+class MainActivity : ComponentActivity() {
+
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val granted = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+
+        val app = application as GlassWallApp
+        app.coordinator.ensureBackgroundSyncRunning()
+
+        setContent {
+            GlassWallTheme {
+                GlassWallRoot(app = app)
+            }
+        }
+    }
+}
+
+@Composable
+private fun GlassWallRoot(app: GlassWallApp) {
+    val scope = rememberCoroutineScope()
+    val wallpapers by app.repository.wallpapers.collectAsState()
+    val settings by app.repository.settings.collectAsState()
+    val macStatus by app.repository.macStatus.collectAsState()
+    val syncLogs by app.repository.syncLog.collectAsState()
+    val isApplying by app.coordinator.isApplying.collectAsState()
+
+    var selectedTab by remember { mutableIntStateOf(0) }
+    var previewItem by remember { mutableStateOf<WallpaperItem?>(null) }
+    var toastMessage by remember { mutableStateOf<String?>(null) }
+
+    val activeItem = remember(wallpapers, settings.currentWallpaperFilename) {
+        wallpapers.firstOrNull { it.filename == settings.currentWallpaperFilename }
+            ?: wallpapers.firstOrNull()
+    }
+
+    val totalBytes = remember(wallpapers) {
+        wallpapers.sumOf { it.sizeBytes }
+    }
+
+    LaunchedEffect(Unit) {
+        app.coordinator.macClient.startDiscovery()
+        app.coordinator.syncTick(forceApply = false)
+    }
+
+    LaunchedEffect(toastMessage) {
+        if (toastMessage != null) {
+            delay(2600)
+            toastMessage = null
+        }
+    }
+
+    val tabs = remember {
+        listOf(
+            DockTab(0, "Sincronia", Icons.Rounded.Sync),
+            DockTab(1, "Galeria", Icons.Rounded.AutoAwesomeMosaic),
+            DockTab(2, "Ajustes", Icons.Rounded.Tune)
+        )
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        // Real-time blurred active wallpaper behind the entire Liquid Glass interface
+        AppleGlassBackdrop(
+            activeItem = activeItem,
+            repository = app.repository
+        )
+
+        Scaffold(
+            containerColor = Color.Transparent,
+            contentWindowInsets = WindowInsets(0, 0, 0, 0)
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .statusBarsPadding()
+            ) {
+                AnimatedContent(
+                    targetState = selectedTab,
+                    transitionSpec = { fadeIn() togetherWith fadeOut() },
+                    label = "tabContent"
+                ) { tab ->
+                    when (tab) {
+                        0 -> SyncHomeScreen(
+                            activeItem = activeItem,
+                            totalWallpapers = wallpapers.size,
+                            settings = settings,
+                            macStatus = macStatus,
+                            syncLogs = syncLogs,
+                            isApplying = isApplying,
+                            repository = app.repository,
+                            onSyncNow = {
+                                scope.launch {
+                                    app.coordinator.syncTick(forceApply = true)
+                                    toastMessage = if (app.repository.macStatus.value.connected) {
+                                        "Sincronizado com o Mac!"
+                                    } else {
+                                        "Wallpaper aplicado no modo autônomo"
+                                    }
+                                }
+                            },
+                            onNextRandom = {
+                                scope.launch {
+                                    app.coordinator.skipNext()
+                                    toastMessage = "Próximo papel de parede aplicado"
+                                }
+                            },
+                            onSelectMode = { mode ->
+                                app.repository.updateSettings { it.copy(syncMode = mode) }
+                                app.coordinator.ensureBackgroundSyncRunning()
+                                scope.launch { app.coordinator.syncTick(forceApply = false) }
+                            },
+                            onSelectTarget = { target ->
+                                app.repository.updateSettings { it.copy(target = target) }
+                                toastMessage = "Alvo: ${target.label}"
+                            },
+                            onOpenPreview = { item -> previewItem = item }
+                        )
+
+                        1 -> GalleryScreen(
+                            wallpapers = wallpapers,
+                            activeFilename = activeItem?.filename.orEmpty(),
+                            repository = app.repository,
+                            onSelectItem = { item -> previewItem = item }
+                        )
+
+                        else -> SettingsScreen(
+                            settings = settings,
+                            macStatus = macStatus,
+                            totalWallpapers = wallpapers.size,
+                            totalBytes = totalBytes,
+                            onUpdateMacHost = { host ->
+                                app.repository.updateSettings { it.copy(macHost = host) }
+                            },
+                            onToggleAutoDiscovery = { enabled ->
+                                app.repository.updateSettings { it.copy(autoDiscovery = enabled) }
+                            },
+                            onToggleAutoService = { enabled ->
+                                app.repository.updateSettings { it.copy(autoStartService = enabled) }
+                                app.coordinator.ensureBackgroundSyncRunning()
+                            },
+                            onToggleDeterministicFallback = { enabled ->
+                                app.repository.updateSettings { it.copy(deterministicFallback = enabled) }
+                            },
+                            onSelectInterval = { sec ->
+                                app.repository.updateSettings { it.copy(intervalSeconds = sec) }
+                            },
+                            onSelectCropMode = { crop ->
+                                app.repository.updateSettings { it.copy(cropMode = crop) }
+                                toastMessage = "Enquadramento: ${crop.label}"
+                            },
+                            onTestMacConnection = {
+                                scope.launch {
+                                    val status = app.coordinator.macClient.fetchStatus()
+                                    toastMessage = if (status.connected) {
+                                        "Conectado a ${status.macHostname}"
+                                    } else {
+                                        "Mac não respondeu na rede local"
+                                    }
+                                }
+                            }
+                        )
+                    }
+                }
+
+                // Floating Apple Liquid Glass Pill Dock
+                AppleGlassDock(
+                    tabs = tabs,
+                    selectedIndex = selectedTab,
+                    onSelect = { selectedTab = it },
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .navigationBarsPadding()
+                        .padding(bottom = 16.dp)
+                )
+
+                // Floating Glass Feedback Pill
+                AnimatedVisibility(
+                    visible = toastMessage != null,
+                    enter = fadeIn(),
+                    exit = fadeOut(),
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = 14.dp)
+                ) {
+                    AppleGlassSurface(cornerRadius = 50.dp, tintAlpha = 0.28f) {
+                        Text(
+                            text = toastMessage.orEmpty(),
+                            style = MaterialTheme.typography.labelMedium.copy(color = Color.White),
+                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 9.dp)
+                        )
+                    }
+                }
+            }
+        }
+
+        // Fullscreen Liquid Glass Wallpaper Preview Modal
+        previewItem?.let { item ->
+            WallpaperPreviewDialog(
+                item = item,
+                isApplying = isApplying,
+                repository = app.repository,
+                onDismiss = { previewItem = null },
+                onApply = { target ->
+                    scope.launch {
+                        val res = app.coordinator.applySpecific(item, target)
+                        previewItem = null
+                        toastMessage = if (res.isSuccess) {
+                            "${item.title} aplicado (${target.label})"
+                        } else {
+                            "Erro ao aplicar: ${res.exceptionOrNull()?.message}"
+                        }
+                    }
+                }
+            )
+        }
+    }
+}

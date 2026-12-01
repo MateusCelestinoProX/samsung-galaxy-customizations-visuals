@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">GlassWall Sync</string>
+    <string name="sync_channel_name">Sincronização Mac &amp; Wallpapers</string>
+    <string name="sync_channel_desc">Mantém o papel de parede sincronizado com o macOS em segundo plano</string>
+</resources>

@@ -6,5 +6,18 @@
   "4": "Mapeamento de Coordenadas - Samsung Theme Park (One UI 6)",
   "5": "verify_telemetry.py",
   "6": "MainActivity.java",
-  "8": "apply_vanta_icons.py"
+  "7": "MainActivity.kt",
+  "8": "apply_vanta_icons.py",
+  "9": "SyncCoordinator",
+  "10": "WallpaperRepository",
+  "11": "WallpaperSyncService",
+  "12": "MacSyncClient",
+  "13": "mac_sync_server.py",
+  "14": "WallpaperSyncWorker",
+  "15": "BootReceiver.kt",
+  "16": "ResolutionFilter",
+  "17": "gradlew",
+  "18": "app/build.gradle.kts",
+  "19": "glasswall-sync/build.gradle.kts",
+  "20": "settings.gradle.kts"
 }
