@@ -105,7 +105,7 @@
       "file_type": "code",
       "norm_label": "wallpaperapplier",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L28"
+      "source_location": "L25"
     },
     {
       "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler",
@@ -118,7 +118,7 @@
       "file_type": "code",
       "norm_label": "bridgehandler",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L72"
+      "source_location": "L105"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncworker_wallpapersyncworker",
@@ -145,6 +145,32 @@
       "norm_label": "bootreceiver",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/BootReceiver.kt",
       "source_location": "L8"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_gt",
+      "label": "gt",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "l",
+      "file_type": "code",
+      "norm_label": "gt",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zr",
+      "label": "zr",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "l",
+      "file_type": "code",
+      "norm_label": "zr",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L59"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl",
@@ -225,17 +251,17 @@
       "source_location": "L198"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_tr",
-      "label": "tr",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_is",
+      "label": "is",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 26,
-      "community_name": "tn",
+      "community": 27,
+      "community_name": ".z",
       "file_type": "code",
-      "norm_label": "tr",
+      "norm_label": "is",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
+      "source_location": "L32"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_z",
@@ -283,9 +309,22 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": ".intersectMeshes",
+      "community_name": ".sub",
       "file_type": "code",
       "norm_label": "cr",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_er",
+      "label": "er",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": ".sub",
+      "file_type": "code",
+      "norm_label": "er",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -312,19 +351,6 @@
       "community_name": "K",
       "file_type": "code",
       "norm_label": "br",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_gt",
-      "label": "gt",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": "gt",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -368,45 +394,6 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rn",
-      "label": "rn",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": "rn",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L198"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zr",
-      "label": "zr",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": "zr",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L59"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_xn",
-      "label": "xn",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "sr",
-      "file_type": "code",
-      "norm_label": "xn",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L269"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_le",
       "label": "le()",
       "_callable": true,
@@ -418,6 +405,19 @@
       "norm_label": "le()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L7"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ds",
+      "label": "Ds()",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": "ds()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_it",
@@ -433,15 +433,15 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_er",
-      "label": "er",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st",
+      "label": "St",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 36,
-      "community_name": "ke",
+      "community": 35,
+      "community_name": "it",
       "file_type": "code",
-      "norm_label": "er",
+      "norm_label": "st",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -459,17 +459,30 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ds",
-      "label": "Ds()",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_xn",
+      "label": "xn",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 38,
-      "community_name": "W",
+      "community": 36,
+      "community_name": "ke",
       "file_type": "code",
-      "norm_label": "ds()",
+      "norm_label": "xn",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
+      "source_location": "L269"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cs",
+      "label": "cs",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 37,
+      "community_name": ".update",
+      "file_type": "code",
+      "norm_label": "cs",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L198"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_on",
@@ -483,6 +496,19 @@
       "norm_label": "on",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L213"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rn",
+      "label": "rn",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "W",
+      "file_type": "code",
+      "norm_label": "rn",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L198"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_un",
@@ -589,6 +615,19 @@
       "source_location": "L7"
     },
     {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_tr",
+      "label": "tr",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 43,
+      "community_name": "j",
+      "file_type": "code",
+      "norm_label": "tr",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_or",
       "label": "or",
       "_callable": true,
@@ -615,17 +654,17 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ot",
-      "label": "Ot",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_pn",
+      "label": "pn",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 45,
-      "community_name": ".copy",
+      "community_name": ".draw",
       "file_type": "code",
-      "norm_label": "ot",
+      "norm_label": "pn",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
+      "source_location": "L247"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_x",
@@ -647,37 +686,24 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 47,
-      "community_name": ".scale",
+      "community_name": ".copy",
       "file_type": "code",
       "norm_label": "lt",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cs",
-      "label": "cs",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ot",
+      "label": "Ot",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
+      "community": 47,
+      "community_name": ".copy",
       "file_type": "code",
-      "norm_label": "cs",
+      "norm_label": "ot",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L198"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_is",
-      "label": "is",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": "is",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L32"
+      "source_location": "L13"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rr",
@@ -686,7 +712,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 50,
-      "community_name": ".update",
+      "community_name": "rr",
       "file_type": "code",
       "norm_label": "rr",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -706,19 +732,6 @@
       "source_location": "L7"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_pn",
-      "label": "pn",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 53,
-      "community_name": "Fs",
-      "file_type": "code",
-      "norm_label": "pn",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L247"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_gr",
       "label": "gr",
       "_callable": true,
@@ -728,19 +741,6 @@
       "community_name": "gr",
       "file_type": "code",
       "norm_label": "gr",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st",
-      "label": "St",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 55,
-      "community_name": "St",
-      "file_type": "code",
-      "norm_label": "st",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -859,7 +859,7 @@
       "file_type": "code",
       "norm_label": "wallpaperrepository",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L18"
+      "source_location": "L22"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_mainactivity_mainactivity",
@@ -911,7 +911,7 @@
       "file_type": "code",
       "norm_label": "resolutionfilter",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L60"
+      "source_location": "L62"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_ui_theme_glasstheme_glasscolors",
@@ -1256,7 +1256,7 @@
       "file_type": "code",
       "norm_label": ".buildnotification()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L132"
+      "source_location": "L149"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncservice_wallpapersyncservice_createnotificationchannel",
@@ -1268,7 +1268,7 @@
       "file_type": "code",
       "norm_label": ".createnotificationchannel()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L112"
+      "source_location": "L129"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncservice_wallpapersyncservice_onbind",
@@ -1304,7 +1304,7 @@
       "file_type": "code",
       "norm_label": ".ondestroy()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L104"
+      "source_location": "L121"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncservice_wallpapersyncservice_onstartcommand",
@@ -1328,7 +1328,7 @@
       "file_type": "code",
       "norm_label": ".updatenotification()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L127"
+      "source_location": "L144"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_iconpack_iconpackrotationworker_iconpackrotationworker_cancel",
@@ -1376,7 +1376,7 @@
       "file_type": "code",
       "norm_label": ".applyinternal()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L165"
+      "source_location": "L172"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_synccoordinator_synccoordinator_applyspecific",
@@ -1400,7 +1400,7 @@
       "file_type": "code",
       "norm_label": ".ensurebackgroundsyncrunning()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L183"
+      "source_location": "L190"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_synccoordinator_synccoordinator_skipnext",
@@ -1412,7 +1412,7 @@
       "file_type": "code",
       "norm_label": ".skipnext()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L126"
+      "source_location": "L133"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_synccoordinator_synccoordinator_startforegroundservice",
@@ -1424,7 +1424,7 @@
       "file_type": "code",
       "norm_label": ".startforegroundservice()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L202"
+      "source_location": "L209"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_synccoordinator_synccoordinator_stopforegroundservice",
@@ -1436,7 +1436,7 @@
       "file_type": "code",
       "norm_label": ".stopforegroundservice()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L211"
+      "source_location": "L218"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_synccoordinator_synccoordinator_synctick",
@@ -1460,7 +1460,7 @@
       "file_type": "code",
       "norm_label": ".applywallpaper()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L35"
+      "source_location": "L36"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_getdevicedisplaysize",
@@ -1472,7 +1472,7 @@
       "file_type": "code",
       "norm_label": ".getdevicedisplaysize()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L209"
+      "source_location": "L145"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_preparewallpaperbitmap",
@@ -1484,31 +1484,7 @@
       "file_type": "code",
       "norm_label": ".preparewallpaperbitmap()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L163"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_runsmoothcrossfadeframes",
-      "label": ".runSmoothCrossfadeFrames()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "SyncCoordinator",
-      "file_type": "code",
-      "norm_label": ".runsmoothcrossfadeframes()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L110"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_savelastappliedsnapshot",
-      "label": ".saveLastAppliedSnapshot()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "SyncCoordinator",
-      "file_type": "code",
-      "norm_label": ".savelastappliedsnapshot()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L146"
+      "source_location": "L99"
     },
     {
       "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_apply_icon_pack_via_adb",
@@ -1520,7 +1496,7 @@
       "file_type": "code",
       "norm_label": "apply_icon_pack_via_adb()",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L180"
+      "source_location": "L202"
     },
     {
       "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler_do_get",
@@ -1532,7 +1508,7 @@
       "file_type": "code",
       "norm_label": ".do_get()",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L87"
+      "source_location": "L122"
     },
     {
       "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler_do_post",
@@ -1544,7 +1520,7 @@
       "file_type": "code",
       "norm_label": ".do_post()",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L132"
+      "source_location": "L161"
     },
     {
       "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler_log_message",
@@ -1556,7 +1532,7 @@
       "file_type": "code",
       "norm_label": ".log_message()",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L75"
+      "source_location": "L108"
     },
     {
       "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler_send_json",
@@ -1568,19 +1544,7 @@
       "file_type": "code",
       "norm_label": "._send_json()",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L78"
-    },
-    {
-      "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_detect_active_wallpaper",
-      "label": "detect_active_wallpaper()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "mac_sync_server.py",
-      "file_type": "code",
-      "norm_label": "detect_active_wallpaper()",
-      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L41"
+      "source_location": "L111"
     },
     {
       "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_find_connected_adb_device",
@@ -1592,19 +1556,31 @@
       "file_type": "code",
       "norm_label": "find_connected_adb_device()",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L168"
+      "source_location": "L190"
     },
     {
-      "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_list_wallpapers",
-      "label": "list_wallpapers()",
+      "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_get_cached_status_payload",
+      "label": "get_cached_status_payload()",
       "_callable": true,
       "_origin": "ast",
       "community": 13,
       "community_name": "mac_sync_server.py",
       "file_type": "code",
-      "norm_label": "list_wallpapers()",
+      "norm_label": "get_cached_status_payload()",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L27"
+      "source_location": "L53"
+    },
+    {
+      "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_invalidate_cache",
+      "label": "invalidate_cache()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 13,
+      "community_name": "mac_sync_server.py",
+      "file_type": "code",
+      "norm_label": "invalidate_cache()",
+      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
+      "source_location": "L100"
     },
     {
       "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_main",
@@ -1616,7 +1592,7 @@
       "file_type": "code",
       "norm_label": "main()",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L223"
+      "source_location": "L243"
     },
     {
       "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_read_mac_shuffle_interval",
@@ -1628,7 +1604,7 @@
       "file_type": "code",
       "norm_label": "read_mac_shuffle_interval()",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L57"
+      "source_location": "L33"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncworker_wallpapersyncworker_cancel",
@@ -1677,6 +1653,246 @@
       "norm_label": ".onreceive()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/BootReceiver.kt",
       "source_location": "L9"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_be",
+      "label": "be()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "l",
+      "file_type": "code",
+      "norm_label": "be()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_gt_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "l",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rn_constructor_l",
+      "label": "l()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "l",
+      "file_type": "code",
+      "norm_label": "l()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L198"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_u_getscaling",
+      "label": ".getScaling()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "l",
+      "file_type": "code",
+      "norm_label": ".getscaling()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zr_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "l",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L59"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zr_constructor_h",
+      "label": "h()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "l",
+      "file_type": "code",
+      "norm_label": "h()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L59"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zr_constructor_l",
+      "label": "l()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "l",
+      "file_type": "code",
+      "norm_label": "l()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L59"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zr_update",
+      "label": ".update()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "l",
+      "file_type": "code",
+      "norm_label": ".update()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L59"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zt_r",
+      "label": ".r()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "l",
+      "file_type": "code",
+      "norm_label": ".r()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cr_intersectbounds",
+      "label": ".intersectBounds()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": ".intersectMeshes",
+      "file_type": "code",
+      "norm_label": ".intersectbounds()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cr_intersectmeshes",
+      "label": ".intersectMeshes()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": ".intersectMeshes",
+      "file_type": "code",
+      "norm_label": ".intersectmeshes()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ke_multiply",
+      "label": ".multiply()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": ".intersectMeshes",
+      "file_type": "code",
+      "norm_label": ".multiply()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ki",
+      "label": "ki()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": ".intersectMeshes",
+      "file_type": "code",
+      "norm_label": "ki()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_scalerotatematrix4",
+      "label": ".scaleRotateMatrix4()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": ".intersectMeshes",
+      "file_type": "code",
+      "norm_label": ".scalerotatematrix4()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L7"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_updatefrustum",
+      "label": ".updateFrustum()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": ".intersectMeshes",
+      "file_type": "code",
+      "norm_label": ".updatefrustum()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_tn_parselights",
+      "label": ".parseLights()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": ".intersectMeshes",
+      "file_type": "code",
+      "norm_label": ".parselights()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L198"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_transformdirection",
+      "label": ".transformDirection()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": ".intersectMeshes",
+      "file_type": "code",
+      "norm_label": ".transformdirection()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L7"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_applymatrix4",
+      "label": ".applyMatrix4()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": ".intersectMeshes",
+      "file_type": "code",
+      "norm_label": ".applymatrix4()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_distance",
+      "label": ".distance()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": ".intersectMeshes",
+      "file_type": "code",
+      "norm_label": ".distance()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_inverse",
+      "label": ".inverse()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": ".intersectMeshes",
+      "file_type": "code",
+      "norm_label": ".inverse()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_webgl_backgrounds_buildstrandspalette",
@@ -3047,18 +3263,6 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_e",
-      "label": "_e()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 24,
-      "community_name": "U",
-      "file_type": "code",
-      "norm_label": "_e()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_gi",
       "label": "gi()",
       "_callable": true,
@@ -3091,6 +3295,18 @@
       "community_name": "U",
       "file_type": "code",
       "norm_label": "ii()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_it_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 24,
+      "community_name": "U",
+      "file_type": "code",
+      "norm_label": ".constructor()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -3359,18 +3575,6 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_u_multiply",
-      "label": ".multiply()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 24,
-      "community_name": "U",
-      "file_type": "code",
-      "norm_label": ".multiply()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_u_rotate",
       "label": ".rotate()",
       "_callable": true,
@@ -3523,18 +3727,6 @@
       "community_name": "U",
       "file_type": "code",
       "norm_label": "xi()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_yi",
-      "label": "yi()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 24,
-      "community_name": "U",
-      "file_type": "code",
-      "norm_label": "yi()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -3887,18 +4079,6 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_cross",
-      "label": ".cross()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "ar",
-      "file_type": "code",
-      "norm_label": ".cross()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_yr_constructor",
       "label": ".constructor()",
       "_callable": true,
@@ -4019,18 +4199,6 @@
       "source_location": "L32"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_fr_m_v",
-      "label": "v()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "tn",
-      "file_type": "code",
-      "norm_label": "v()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L32"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ns",
       "label": "ns()",
       "_callable": true,
@@ -4147,18 +4315,6 @@
       "community_name": "tn",
       "file_type": "code",
       "norm_label": ".parseimages()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L198"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_tn_parselights",
-      "label": ".parseLights()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "tn",
-      "file_type": "code",
-      "norm_label": ".parselights()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L198"
     },
@@ -4295,42 +4451,6 @@
       "source_location": "L198"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_tr_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "tn",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_tr_constructor_r",
-      "label": "R()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "tn",
-      "file_type": "code",
-      "norm_label": "r()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_tr_constructor_v",
-      "label": "v()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "tn",
-      "file_type": "code",
-      "norm_label": "v()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_gs",
       "label": "Gs()",
       "_callable": true,
@@ -4355,6 +4475,30 @@
       "source_location": "L13"
     },
     {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_is_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 27,
+      "community_name": ".z",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L32"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_is_update",
+      "label": ".update()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 27,
+      "community_name": ".z",
+      "file_type": "code",
+      "norm_label": ".update()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L32"
+    },
+    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_qs",
       "label": "qs()",
       "_callable": true,
@@ -4367,6 +4511,30 @@
       "source_location": "L13"
     },
     {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rr_addanimation",
+      "label": ".addAnimation()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 27,
+      "community_name": ".z",
+      "file_type": "code",
+      "norm_label": ".addanimation()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L32"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_lerp",
+      "label": ".lerp()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 27,
+      "community_name": ".z",
+      "file_type": "code",
+      "norm_label": ".lerp()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_xs",
       "label": "Xs()",
       "_callable": true,
@@ -4375,6 +4543,18 @@
       "community_name": ".z",
       "file_type": "code",
       "norm_label": "xs()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ys",
+      "label": "Ys()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 27,
+      "community_name": ".z",
+      "file_type": "code",
+      "norm_label": "ys()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -4559,6 +4739,18 @@
       "source_location": "L13"
     },
     {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_z_slerp",
+      "label": ".slerp()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 27,
+      "community_name": ".z",
+      "file_type": "code",
+      "norm_label": ".slerp()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_z_toarray",
       "label": ".toArray()",
       "_callable": true,
@@ -4639,18 +4831,6 @@
       "community_name": "ks",
       "file_type": "code",
       "norm_label": ".enable()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ks_getrenderlist",
-      "label": ".getRenderList()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 28,
-      "community_name": "ks",
-      "file_type": "code",
-      "norm_label": ".getrenderlist()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -4895,6 +5075,18 @@
       "source_location": "L7"
     },
     {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_de",
+      "label": "De()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "V",
+      "file_type": "code",
+      "norm_label": "de()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_getposition",
       "label": ".getPosition()",
       "_callable": true,
@@ -4905,6 +5097,30 @@
       "norm_label": ".getposition()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L7"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_qi",
+      "label": "qi()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "V",
+      "file_type": "code",
+      "norm_label": "qi()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_add",
+      "label": ".add()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "V",
+      "file_type": "code",
+      "norm_label": ".add()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_applymatrix3",
@@ -4963,6 +5179,18 @@
       "community_name": "V",
       "file_type": "code",
       "norm_label": ".divide()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_dot",
+      "label": ".dot()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "V",
+      "file_type": "code",
+      "norm_label": ".dot()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -5147,24 +5375,12 @@
       "source_location": "L35"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cr_castmouse",
-      "label": ".castMouse()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": ".intersectMeshes",
-      "file_type": "code",
-      "norm_label": ".castmouse()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cr_constructor",
       "label": ".constructor()",
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": ".intersectMeshes",
+      "community_name": ".sub",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -5176,21 +5392,9 @@
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": ".intersectMeshes",
+      "community_name": ".sub",
       "file_type": "code",
       "norm_label": ".getbarycoord()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cr_intersectbounds",
-      "label": ".intersectBounds()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": ".intersectMeshes",
-      "file_type": "code",
-      "norm_label": ".intersectbounds()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -5200,21 +5404,9 @@
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": ".intersectMeshes",
+      "community_name": ".sub",
       "file_type": "code",
       "norm_label": ".intersectbox()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cr_intersectmeshes",
-      "label": ".intersectMeshes()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": ".intersectMeshes",
-      "file_type": "code",
-      "norm_label": ".intersectmeshes()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -5224,7 +5416,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": ".intersectMeshes",
+      "community_name": ".sub",
       "file_type": "code",
       "norm_label": ".intersectplane()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -5236,7 +5428,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": ".intersectMeshes",
+      "community_name": ".sub",
       "file_type": "code",
       "norm_label": ".intersectsphere()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -5248,7 +5440,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": ".intersectMeshes",
+      "community_name": ".sub",
       "file_type": "code",
       "norm_label": ".intersecttriangle()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -5260,9 +5452,45 @@
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": ".intersectMeshes",
+      "community_name": ".sub",
       "file_type": "code",
       "norm_label": "ee()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_er_gettangentat",
+      "label": ".getTangentAt()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": ".sub",
+      "file_type": "code",
+      "norm_label": ".gettangentat()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_er_lastpoint",
+      "label": ".lastPoint()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": ".sub",
+      "file_type": "code",
+      "norm_label": ".lastpoint()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_er_updatelength",
+      "label": ".updateLength()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": ".sub",
+      "file_type": "code",
+      "norm_label": ".updatelength()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -5272,69 +5500,21 @@
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": ".intersectMeshes",
+      "community_name": ".sub",
       "file_type": "code",
       "norm_label": ".dot()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_scalerotatematrix4",
-      "label": ".scaleRotateMatrix4()",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_cross",
+      "label": ".cross()",
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": ".intersectMeshes",
+      "community_name": ".sub",
       "file_type": "code",
-      "norm_label": ".scalerotatematrix4()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L7"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_unproject",
-      "label": ".unproject()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": ".intersectMeshes",
-      "file_type": "code",
-      "norm_label": ".unproject()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_transformdirection",
-      "label": ".transformDirection()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": ".intersectMeshes",
-      "file_type": "code",
-      "norm_label": ".transformdirection()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L7"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_applymatrix4",
-      "label": ".applyMatrix4()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": ".intersectMeshes",
-      "file_type": "code",
-      "norm_label": ".applymatrix4()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_inverse",
-      "label": ".inverse()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": ".intersectMeshes",
-      "file_type": "code",
-      "norm_label": ".inverse()",
+      "norm_label": ".cross()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -5344,7 +5524,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": ".intersectMeshes",
+      "community_name": ".sub",
       "file_type": "code",
       "norm_label": ".sub()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -5543,18 +5723,6 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_be",
-      "label": "be()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": "be()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_br_addpass",
       "label": ".addPass()",
       "_callable": true,
@@ -5603,18 +5771,6 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_gt_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_it_traverse",
       "label": ".traverse()",
       "_callable": true,
@@ -5623,18 +5779,6 @@
       "community_name": "K",
       "file_type": "code",
       "norm_label": ".traverse()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_k_setsize",
-      "label": ".setSize()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": ".setsize()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -5675,14 +5819,14 @@
       "source_location": "L176"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ks_constructor",
-      "label": ".constructor()",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ks_getrenderlist",
+      "label": ".getRenderList()",
       "_callable": true,
       "_origin": "ast",
       "community": 32,
       "community_name": "K",
       "file_type": "code",
-      "norm_label": ".constructor()",
+      "norm_label": ".getrenderlist()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -5721,138 +5865,6 @@
       "norm_label": ".render()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L97"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rn_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L198"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rn_constructor_l",
-      "label": "l()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": "l()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L198"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_u_getscaling",
-      "label": ".getScaling()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": ".getscaling()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zr_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L59"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zr_constructor_h",
-      "label": "h()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": "h()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L59"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zr_constructor_l",
-      "label": "l()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": "l()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L59"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zr_update",
-      "label": ".update()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": ".update()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L59"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zt_r",
-      "label": ".r()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "K",
-      "file_type": "code",
-      "norm_label": ".r()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_he",
-      "label": "he()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "sr",
-      "file_type": "code",
-      "norm_label": "he()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L7"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ke_multiply",
-      "label": ".multiply()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "sr",
-      "file_type": "code",
-      "norm_label": ".multiply()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ki",
-      "label": "ki()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "sr",
-      "file_type": "code",
-      "norm_label": "ki()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_kr_add",
@@ -5923,18 +5935,6 @@
       "community_name": "sr",
       "file_type": "code",
       "norm_label": "et()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_sr_j",
-      "label": "j()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "sr",
-      "file_type": "code",
-      "norm_label": "j()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -6021,54 +6021,6 @@
       "norm_label": ".lookat()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_updatefrustum",
-      "label": ".updateFrustum()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "sr",
-      "file_type": "code",
-      "norm_label": ".updatefrustum()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_sub",
-      "label": ".sub()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "sr",
-      "file_type": "code",
-      "norm_label": ".sub()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L7"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_distance",
-      "label": ".distance()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "sr",
-      "file_type": "code",
-      "norm_label": ".distance()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_xn_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "sr",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L269"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_zt_g",
@@ -6239,6 +6191,18 @@
       "source_location": "L13"
     },
     {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cr_castmouse",
+      "label": ".castMouse()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".castmouse()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ds_addfrustumcull",
       "label": ".addFrustumCull()",
       "_callable": true,
@@ -6251,6 +6215,30 @@
       "source_location": "L198"
     },
     {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ds_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L198"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ds_removefrustumcull",
+      "label": ".removeFrustumCull()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".removefrustumcull()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L198"
+    },
+    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_it_addchild",
       "label": ".addChild()",
       "_callable": true,
@@ -6259,18 +6247,6 @@
       "community_name": "it",
       "file_type": "code",
       "norm_label": ".addchild()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_it_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 35,
-      "community_name": "it",
-      "file_type": "code",
-      "norm_label": ".constructor()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -6359,6 +6335,102 @@
       "source_location": "L13"
     },
     {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rr_createbones",
+      "label": ".createBones()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".createbones()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L32"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_frustumintersectsmesh",
+      "label": ".frustumIntersectsMesh()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".frustumintersectsmesh()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_frustumintersectssphere",
+      "label": ".frustumIntersectsSphere()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".frustumintersectssphere()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_orthographic",
+      "label": ".orthographic()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".orthographic()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_perspective",
+      "label": ".perspective()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".perspective()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_project",
+      "label": ".project()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".project()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_unproject",
+      "label": ".unproject()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".unproject()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_updatematrixworld",
       "label": ".updateMatrixWorld()",
       "_callable": true,
@@ -6367,6 +6439,18 @@
       "community_name": "it",
       "file_type": "code",
       "norm_label": ".updatematrixworld()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_updateprojectionmatrix",
+      "label": ".updateProjectionMatrix()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "it",
+      "file_type": "code",
+      "norm_label": ".updateprojectionmatrix()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -6395,42 +6479,6 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_er_gettangentat",
-      "label": ".getTangentAt()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 36,
-      "community_name": "ke",
-      "file_type": "code",
-      "norm_label": ".gettangentat()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_er_lastpoint",
-      "label": ".lastPoint()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 36,
-      "community_name": "ke",
-      "file_type": "code",
-      "norm_label": ".lastpoint()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_er_updatelength",
-      "label": ".updateLength()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 36,
-      "community_name": "ke",
-      "file_type": "code",
-      "norm_label": ".updatelength()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ke_constructor",
       "label": ".constructor()",
       "_callable": true,
@@ -6443,6 +6491,30 @@
       "source_location": "L13"
     },
     {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ke_copy",
+      "label": ".copy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "ke",
+      "file_type": "code",
+      "norm_label": ".copy()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ke_fromarray",
+      "label": ".fromArray()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "ke",
+      "file_type": "code",
+      "norm_label": ".fromarray()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ke_normalize",
       "label": ".normalize()",
       "_callable": true,
@@ -6451,6 +6523,18 @@
       "community_name": "ke",
       "file_type": "code",
       "norm_label": ".normalize()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ke_set",
+      "label": ".set()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "ke",
+      "file_type": "code",
+      "norm_label": ".set()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -6515,28 +6599,112 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ds_constructor",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_xe",
+      "label": "xe()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "ke",
+      "file_type": "code",
+      "norm_label": "xe()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_xn_constructor",
       "label": ".constructor()",
       "_callable": true,
       "_origin": "ast",
-      "community": 38,
-      "community_name": "W",
+      "community": 36,
+      "community_name": "ke",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L269"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ye",
+      "label": "ye()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "ke",
+      "file_type": "code",
+      "norm_label": "ye()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cs_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 37,
+      "community_name": ".update",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L198"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ds_removefrustumcull",
-      "label": ".removeFrustumCull()",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cs_cubicsplineinterpolate",
+      "label": ".cubicSplineInterpolate()",
       "_callable": true,
       "_origin": "ast",
-      "community": 38,
-      "community_name": "W",
+      "community": 37,
+      "community_name": ".update",
       "file_type": "code",
-      "norm_label": ".removefrustumcull()",
+      "norm_label": ".cubicsplineinterpolate()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L198"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cs_update",
+      "label": ".update()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 37,
+      "community_name": ".update",
+      "file_type": "code",
+      "norm_label": ".update()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L198"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_k_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 37,
+      "community_name": ".update",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_k_setsize",
+      "label": ".setSize()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 37,
+      "community_name": ".update",
+      "file_type": "code",
+      "norm_label": ".setsize()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ks_bindframebuffer",
+      "label": ".bindFramebuffer()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 37,
+      "community_name": ".update",
+      "file_type": "code",
+      "norm_label": ".bindframebuffer()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_on_constructor",
@@ -6549,6 +6717,18 @@
       "norm_label": ".constructor()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L213"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rn_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "W",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L198"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_un_constructor",
@@ -6743,18 +6923,6 @@
       "source_location": "L32"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_k_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 40,
-      "community_name": "q",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ks_activetexture",
       "label": ".activeTexture()",
       "_callable": true,
@@ -6767,14 +6935,14 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ks_bindframebuffer",
-      "label": ".bindFramebuffer()",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ks_constructor",
+      "label": ".constructor()",
       "_callable": true,
       "_origin": "ast",
       "community": 40,
       "community_name": "q",
       "file_type": "code",
-      "norm_label": ".bindframebuffer()",
+      "norm_label": ".constructor()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -7103,6 +7271,66 @@
       "source_location": "L198"
     },
     {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_fr_m_v",
+      "label": "v()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 43,
+      "community_name": "j",
+      "file_type": "code",
+      "norm_label": "v()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L32"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_sr_j",
+      "label": "j()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 43,
+      "community_name": "j",
+      "file_type": "code",
+      "norm_label": "j()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_tr_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 43,
+      "community_name": "j",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_tr_constructor_r",
+      "label": "R()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 43,
+      "community_name": "j",
+      "file_type": "code",
+      "norm_label": "r()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_tr_constructor_v",
+      "label": "v()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 43,
+      "community_name": "j",
+      "file_type": "code",
+      "norm_label": "v()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ie",
       "label": "Ie()",
       "_callable": true,
@@ -7211,124 +7439,52 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ke_set",
-      "label": ".set()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 45,
-      "community_name": ".copy",
-      "file_type": "code",
-      "norm_label": ".set()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ot_clone",
-      "label": ".clone()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 45,
-      "community_name": ".copy",
-      "file_type": "code",
-      "norm_label": ".clone()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ot_constructor",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_pn_constructor",
       "label": ".constructor()",
       "_callable": true,
       "_origin": "ast",
       "community": 45,
-      "community_name": ".copy",
+      "community_name": ".draw",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
+      "source_location": "L247"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ot_copy",
-      "label": ".copy()",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_pn_draw",
+      "label": ".draw()",
       "_callable": true,
       "_origin": "ast",
       "community": 45,
-      "community_name": ".copy",
+      "community_name": ".draw",
       "file_type": "code",
-      "norm_label": ".copy()",
+      "norm_label": ".draw()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L247"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_pt_getnormalmatrix",
+      "label": ".getNormalMatrix()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 45,
+      "community_name": ".draw",
+      "file_type": "code",
+      "norm_label": ".getnormalmatrix()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ot_gettiltat",
-      "label": ".getTiltAt()",
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_xn_draw",
+      "label": ".draw()",
       "_callable": true,
       "_origin": "ast",
       "community": 45,
-      "community_name": ".copy",
+      "community_name": ".draw",
       "file_type": "code",
-      "norm_label": ".gettiltat()",
+      "norm_label": ".draw()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_frustumintersectsmesh",
-      "label": ".frustumIntersectsMesh()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 45,
-      "community_name": ".copy",
-      "file_type": "code",
-      "norm_label": ".frustumintersectsmesh()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_frustumintersectssphere",
-      "label": ".frustumIntersectsSphere()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 45,
-      "community_name": ".copy",
-      "file_type": "code",
-      "norm_label": ".frustumintersectssphere()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_set",
-      "label": ".set()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 45,
-      "community_name": ".copy",
-      "file_type": "code",
-      "norm_label": ".set()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ye",
-      "label": "ye()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 45,
-      "community_name": ".copy",
-      "file_type": "code",
-      "norm_label": "ye()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_z_set",
-      "label": ".set()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 45,
-      "community_name": ".copy",
-      "file_type": "code",
-      "norm_label": ".set()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
+      "source_location": "L269"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ge",
@@ -7439,12 +7595,24 @@
       "source_location": "L11"
     },
     {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_he",
+      "label": "he()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": ".copy",
+      "file_type": "code",
+      "norm_label": "he()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L7"
+    },
+    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_lt_constructor",
       "label": ".constructor()",
       "_callable": true,
       "_origin": "ast",
       "community": 47,
-      "community_name": ".scale",
+      "community_name": ".copy",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -7456,7 +7624,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 47,
-      "community_name": ".scale",
+      "community_name": ".copy",
       "file_type": "code",
       "norm_label": "._getcatmullrompoints()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -7468,7 +7636,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 47,
-      "community_name": ".scale",
+      "community_name": ".copy",
       "file_type": "code",
       "norm_label": "._getcubicbezierpoints()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -7480,7 +7648,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 47,
-      "community_name": ".scale",
+      "community_name": ".copy",
       "file_type": "code",
       "norm_label": ".getpoints()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -7492,11 +7660,71 @@
       "_callable": true,
       "_origin": "ast",
       "community": 47,
-      "community_name": ".scale",
+      "community_name": ".copy",
       "file_type": "code",
       "norm_label": "._getquadraticbezierpoints()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ot_clone",
+      "label": ".clone()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": ".copy",
+      "file_type": "code",
+      "norm_label": ".clone()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ot_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": ".copy",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ot_copy",
+      "label": ".copy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": ".copy",
+      "file_type": "code",
+      "norm_label": ".copy()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ot_gettiltat",
+      "label": ".getTiltAt()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": ".copy",
+      "file_type": "code",
+      "norm_label": ".gettiltat()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_sub",
+      "label": ".sub()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": ".copy",
+      "file_type": "code",
+      "norm_label": ".sub()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L7"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ur",
@@ -7504,7 +7732,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 47,
-      "community_name": ".scale",
+      "community_name": ".copy",
       "file_type": "code",
       "norm_label": "ur()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -7516,9 +7744,69 @@
       "_callable": true,
       "_origin": "ast",
       "community": 47,
-      "community_name": ".scale",
+      "community_name": ".copy",
       "file_type": "code",
       "norm_label": ".scale()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_set",
+      "label": ".set()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": ".copy",
+      "file_type": "code",
+      "norm_label": ".set()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_z_set",
+      "label": ".set()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": ".copy",
+      "file_type": "code",
+      "norm_label": ".set()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_e",
+      "label": "_e()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 48,
+      "community_name": ".multiply",
+      "file_type": "code",
+      "norm_label": "_e()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_u_multiply",
+      "label": ".multiply()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 48,
+      "community_name": ".multiply",
+      "file_type": "code",
+      "norm_label": ".multiply()",
+      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_yi",
+      "label": "yi()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 48,
+      "community_name": ".multiply",
+      "file_type": "code",
+      "norm_label": "yi()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L13"
     },
@@ -7547,110 +7835,14 @@
       "source_location": "L17"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cs_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L198"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cs_cubicsplineinterpolate",
-      "label": ".cubicSplineInterpolate()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": ".cubicsplineinterpolate()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L198"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_cs_update",
-      "label": ".update()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": ".update()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L198"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_is_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L32"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_is_update",
-      "label": ".update()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": ".update()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L32"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ke_fromarray",
-      "label": ".fromArray()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": ".fromarray()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rr_addanimation",
-      "label": ".addAnimation()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": ".addanimation()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L32"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rr_constructor",
       "label": ".constructor()",
       "_callable": true,
       "_origin": "ast",
       "community": 50,
-      "community_name": ".update",
+      "community_name": "rr",
       "file_type": "code",
       "norm_label": ".constructor()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L32"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_rr_createbones",
-      "label": ".createBones()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": ".createbones()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L32"
     },
@@ -7660,7 +7852,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 50,
-      "community_name": ".update",
+      "community_name": "rr",
       "file_type": "code",
       "norm_label": ".createbonetexture()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -7672,7 +7864,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 50,
-      "community_name": ".update",
+      "community_name": "rr",
       "file_type": "code",
       "norm_label": ".draw()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
@@ -7684,47 +7876,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 50,
-      "community_name": ".update",
+      "community_name": "rr",
       "file_type": "code",
       "norm_label": ".update()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L32"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_lerp",
-      "label": ".lerp()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": ".lerp()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ys",
-      "label": "Ys()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": "ys()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_z_slerp",
-      "label": ".slerp()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 50,
-      "community_name": ".update",
-      "file_type": "code",
-      "norm_label": ".slerp()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_angle",
@@ -7907,54 +8063,6 @@
       "source_location": "L198"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_pn_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 53,
-      "community_name": "Fs",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L247"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_pn_draw",
-      "label": ".draw()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 53,
-      "community_name": "Fs",
-      "file_type": "code",
-      "norm_label": ".draw()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L247"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_pt_getnormalmatrix",
-      "label": ".getNormalMatrix()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 53,
-      "community_name": "Fs",
-      "file_type": "code",
-      "norm_label": ".getnormalmatrix()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_xn_draw",
-      "label": ".draw()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 53,
-      "community_name": "Fs",
-      "file_type": "code",
-      "norm_label": ".draw()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L269"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_gr_clearcache",
       "label": ".clearCache()",
       "_callable": true,
@@ -8013,66 +8121,6 @@
       "norm_label": ".loadktx()",
       "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
       "source_location": "L198"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 55,
-      "community_name": "St",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_orthographic",
-      "label": ".orthographic()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 55,
-      "community_name": "St",
-      "file_type": "code",
-      "norm_label": ".orthographic()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_perspective",
-      "label": ".perspective()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 55,
-      "community_name": "St",
-      "file_type": "code",
-      "norm_label": ".perspective()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_project",
-      "label": ".project()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 55,
-      "community_name": "St",
-      "file_type": "code",
-      "norm_label": ".project()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_st_updateprojectionmatrix",
-      "label": ".updateProjectionMatrix()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 55,
-      "community_name": "St",
-      "file_type": "code",
-      "norm_label": ".updateprojectionmatrix()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_oe",
@@ -8229,78 +8277,6 @@
       "source_location": "L13"
     },
     {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_de",
-      "label": "De()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 64,
-      "community_name": "De",
-      "file_type": "code",
-      "norm_label": "de()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_add",
-      "label": ".add()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 64,
-      "community_name": "De",
-      "file_type": "code",
-      "norm_label": ".add()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_ke_copy",
-      "label": ".copy()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 65,
-      "community_name": ".copy",
-      "file_type": "code",
-      "norm_label": ".copy()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_xe",
-      "label": "xe()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 65,
-      "community_name": ".copy",
-      "file_type": "code",
-      "norm_label": "xe()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_qi",
-      "label": "qi()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 66,
-      "community_name": "qi",
-      "file_type": "code",
-      "norm_label": "qi()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
-      "id": "android_wallpaper_mac_os_app_src_main_assets_binaural_shaders_ogl_v_dot",
-      "label": ".dot()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 66,
-      "community_name": "qi",
-      "file_type": "code",
-      "norm_label": ".dot()",
-      "source_file": "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js",
-      "source_location": "L13"
-    },
-    {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_addlog",
       "label": ".addLog()",
       "_callable": true,
@@ -8310,7 +8286,7 @@
       "file_type": "code",
       "norm_label": ".addlog()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L194"
+      "source_location": "L235"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_calculateinsamplesize",
@@ -8322,7 +8298,7 @@
       "file_type": "code",
       "norm_label": ".calculateinsamplesize()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L172"
+      "source_location": "L213"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_extrawallpaperfile",
@@ -8334,7 +8310,7 @@
       "file_type": "code",
       "norm_label": ".extrawallpaperfile()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L107"
+      "source_location": "L114"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_findbyfilename",
@@ -8346,7 +8322,7 @@
       "file_type": "code",
       "norm_label": ".findbyfilename()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L109"
+      "source_location": "L116"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_loadcatalogsync",
@@ -8358,7 +8334,7 @@
       "file_type": "code",
       "norm_label": ".loadcatalogsync()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L46"
+      "source_location": "L53"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_loadscaledbitmap",
@@ -8370,7 +8346,7 @@
       "file_type": "code",
       "norm_label": ".loadscaledbitmap()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L121"
+      "source_location": "L128"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_loadsettings",
@@ -8382,7 +8358,7 @@
       "file_type": "code",
       "norm_label": ".loadsettings()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L200"
+      "source_location": "L241"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_openwallpaperstream",
@@ -8394,7 +8370,7 @@
       "file_type": "code",
       "norm_label": ".openwallpaperstream()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L112"
+      "source_location": "L119"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_reloadcatalog",
@@ -8406,7 +8382,7 @@
       "file_type": "code",
       "norm_label": ".reloadcatalog()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L103"
+      "source_location": "L110"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_savesettings",
@@ -8418,7 +8394,7 @@
       "file_type": "code",
       "norm_label": ".savesettings()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L224"
+      "source_location": "L265"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_updatemacstatus",
@@ -8430,7 +8406,7 @@
       "file_type": "code",
       "norm_label": ".updatemacstatus()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L190"
+      "source_location": "L231"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_updatesettings",
@@ -8442,7 +8418,7 @@
       "file_type": "code",
       "norm_label": ".updatesettings()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L184"
+      "source_location": "L225"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_mainactivity_glasswallroot",
@@ -8658,7 +8634,7 @@
       "file_type": "code",
       "norm_label": "galleryscreen()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L67"
+      "source_location": "L69"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_ui_screens_galleryscreen_wallpaperpreviewdialog",
@@ -8670,7 +8646,7 @@
       "file_type": "code",
       "norm_label": "wallpaperpreviewdialog()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L238"
+      "source_location": "L278"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_ui_screens_iconpacksscreen_iconpacksscreen",
@@ -9042,7 +9018,7 @@
       "file_type": "code",
       "norm_label": ".applyiconpackonmac()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L208"
+      "source_location": "L221"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_macsyncclient_macsyncclient_downloadextrawallpaper",
@@ -9054,7 +9030,7 @@
       "file_type": "code",
       "norm_label": ".downloadextrawallpaper()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L155"
+      "source_location": "L168"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_macsyncclient_macsyncclient_fetchstatus",
@@ -9066,7 +9042,7 @@
       "file_type": "code",
       "norm_label": ".fetchstatus()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L84"
+      "source_location": "L88"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_macsyncclient_macsyncclient_normalizeendpoint",
@@ -9078,7 +9054,7 @@
       "file_type": "code",
       "norm_label": ".normalizeendpoint()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L241"
+      "source_location": "L254"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_macsyncclient_macsyncclient_requestmacnext",
@@ -9090,7 +9066,7 @@
       "file_type": "code",
       "norm_label": ".requestmacnext()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L189"
+      "source_location": "L202"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_macsyncclient_macsyncclient_startdiscovery",
@@ -9102,7 +9078,7 @@
       "file_type": "code",
       "norm_label": ".startdiscovery()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L60"
+      "source_location": "L64"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_macsyncclient_macsyncclient_stopdiscovery",
@@ -9114,7 +9090,7 @@
       "file_type": "code",
       "norm_label": ".stopdiscovery()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L74"
+      "source_location": "L78"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_macsyncclient_macsyncclient_tryfetchfrom",
@@ -9126,7 +9102,7 @@
       "file_type": "code",
       "norm_label": ".tryfetchfrom()",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L120"
+      "source_location": "L124"
     },
     {
       "id": "themes_vanta_pro_scripts_apply_vanta_pro",
@@ -9533,17 +9509,6 @@
       "source_location": ""
     },
     {
-      "id": "wallpapermanager",
-      "label": "WallpaperManager",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "SyncCoordinator",
-      "file_type": "code",
-      "norm_label": "wallpapermanager",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
       "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
       "label": "mac_sync_server.py",
       "_origin": "ast",
@@ -9567,25 +9532,14 @@
     },
     {
       "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_rationale_2",
-      "label": "GlassWall Mac Bridge: Monitors ~/Documents/wallpaper using stat(st_atime)\u2026",
+      "label": "GlassWall Mac Bridge (Ultra-Low Resource Edition): Uses os.scandir() + 5s state\u2026",
       "_origin": "ast",
       "community": 13,
       "community_name": "mac_sync_server.py",
       "file_type": "rationale",
-      "norm_label": "glasswall mac bridge: monitors ~/documents/wallpaper using stat(st_atime)...",
+      "norm_label": "glasswall mac bridge (ultra-low resource edition): uses os.scandir() + 5s state...",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
       "source_location": "L2"
-    },
-    {
-      "id": "android_wallpaper_mac_os_mac_companion_mac_sync_server_rationale_42",
-      "label": "Returns (filename, atime_epoch) of the most recently accessed image by macOS\u2026",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "mac_sync_server.py",
-      "file_type": "rationale",
-      "norm_label": "returns (filename, atime_epoch) of the most recently accessed image by macos...",
-      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L42"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncworker",
@@ -9794,14 +9748,14 @@
       "source_location": "L36"
     },
     {
-      "id": "readme_3_glasswall_sync_app_android_minimalista_37_shaders_binaural_pro_ponte_macos_icon_packs_12h",
-      "label": "3. `GlassWall Sync` (App Android Minimalista + 37 Shaders Binaural Pro + Ponte macOS + Icon Packs 12h)",
+      "id": "readme_3_glasswall_sync_app_android_minimalista_37_shaders_binaural_pro_miniaturas_fixas_eco",
+      "label": "3. `GlassWall Sync` (App Android Minimalista + 37 Shaders Binaural Pro + Miniaturas Fixas + Eco)",
       "_origin": "ast",
       "community": 2,
       "community_name": "Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "3. `glasswall sync` (app android minimalista + 37 shaders binaural pro + ponte macos + icon packs 12h)",
+      "norm_label": "3. `glasswall sync` (app android minimalista + 37 shaders binaural pro + miniaturas fixas + eco)",
       "source_file": "README.md",
       "source_location": "L43"
     },
@@ -9815,7 +9769,7 @@
       "node_kind": "heading",
       "norm_label": "\ud83d\udcca auditoria espectral de pixels (telemetria ao vivo)",
       "source_file": "README.md",
-      "source_location": "L68"
+      "source_location": "L69"
     },
     {
       "id": "readme_demonstra\u00e7\u00e3o_visual_amostragem_em_hardware_real",
@@ -9851,7 +9805,7 @@
       "node_kind": "heading",
       "norm_label": "\ud83d\udcc2 estrutura do repositorio",
       "source_file": "README.md",
-      "source_location": "L110"
+      "source_location": "L111"
     },
     {
       "id": "readme_execu\u00e7\u00e3o_em_1_clique",
@@ -9863,7 +9817,7 @@
       "node_kind": "heading",
       "norm_label": "execucao em 1 clique:",
       "source_file": "README.md",
-      "source_location": "L96"
+      "source_location": "L97"
     },
     {
       "id": "readme_instala\u00e7\u00e3o_e_automa\u00e7\u00e3o",
@@ -9875,7 +9829,7 @@
       "node_kind": "heading",
       "norm_label": "\ud83d\udee0\ufe0f instalacao e automacao",
       "source_file": "README.md",
-      "source_location": "L89"
+      "source_location": "L90"
     },
     {
       "id": "readme_pr\u00e9_requisitos",
@@ -9887,7 +9841,7 @@
       "node_kind": "heading",
       "norm_label": "pre-requisitos:",
       "source_file": "README.md",
-      "source_location": "L91"
+      "source_location": "L92"
     },
     {
       "id": "readme_samsung_galaxy_customizations_visuals_one_ui_6_android_14",
@@ -9911,7 +9865,7 @@
       "node_kind": "heading",
       "norm_label": "\ud83d\udd12 seguranca e integridade",
       "source_file": "README.md",
-      "source_location": "L143"
+      "source_location": "L144"
     },
     {
       "id": "readme_temas_dispon\u00edveis",
@@ -10621,7 +10575,7 @@
       "file_type": "code",
       "norm_label": "all",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L61"
+      "source_location": "L63"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_ui_screens_galleryscreen_resolutionfilter_high_5k",
@@ -10632,7 +10586,7 @@
       "file_type": "code",
       "norm_label": "high_5k",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L63"
+      "source_location": "L65"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_ui_screens_galleryscreen_resolutionfilter_standard_4k",
@@ -10643,7 +10597,7 @@
       "file_type": "code",
       "norm_label": "standard_4k",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L64"
+      "source_location": "L66"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_ui_screens_galleryscreen_resolutionfilter_ultra_8k",
@@ -10654,7 +10608,7 @@
       "file_type": "code",
       "norm_label": "ultra_8k",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L62"
+      "source_location": "L64"
     },
     {
       "id": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_ui_screens_iconpacksscreen",
@@ -17969,31 +17923,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L29",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_loadcatalogsync",
-      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpapermodels_wallpaperitem",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L57",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_loadcatalogsync",
-      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_addlog",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L71",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -18005,7 +17935,31 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L99",
+      "source_location": "L106",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_loadcatalogsync",
+      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpapermodels_wallpaperitem",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
+      "source_location": "L64",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_loadcatalogsync",
+      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository_addlog",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
+      "source_location": "L78",
       "weight": 1.0
     },
     {
@@ -18017,7 +17971,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L132",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -18029,7 +17983,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L136",
+      "source_location": "L158",
       "weight": 1.0
     },
     {
@@ -18041,7 +17995,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L204",
+      "source_location": "L245",
       "weight": 1.0
     },
     {
@@ -18053,7 +18007,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L113",
+      "source_location": "L120",
       "weight": 1.0
     },
     {
@@ -18065,7 +18019,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L104",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -18077,7 +18031,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L187",
+      "source_location": "L228",
       "weight": 1.0
     },
     {
@@ -18593,7 +18547,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt",
-      "source_location": "L210",
+      "source_location": "L212",
       "weight": 1.0
     },
     {
@@ -18605,7 +18559,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt",
-      "source_location": "L219",
+      "source_location": "L221",
       "weight": 1.0
     },
     {
@@ -18617,7 +18571,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt",
-      "source_location": "L243",
+      "source_location": "L245",
       "weight": 1.0
     },
     {
@@ -18629,7 +18583,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt",
-      "source_location": "L280",
+      "source_location": "L282",
       "weight": 1.0
     },
     {
@@ -18641,7 +18595,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt",
-      "source_location": "L287",
+      "source_location": "L301",
       "weight": 1.0
     },
     {
@@ -18653,7 +18607,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt",
-      "source_location": "L344",
+      "source_location": "L358",
       "weight": 1.0
     },
     {
@@ -18665,7 +18619,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt",
-      "source_location": "L404",
+      "source_location": "L418",
       "weight": 1.0
     },
     {
@@ -18677,7 +18631,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt",
-      "source_location": "L420",
+      "source_location": "L434",
       "weight": 1.0
     },
     {
@@ -18689,7 +18643,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt",
-      "source_location": "L433",
+      "source_location": "L447",
       "weight": 1.0
     },
     {
@@ -18737,7 +18691,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L223",
+      "source_location": "L236",
       "weight": 1.0
     },
     {
@@ -18749,19 +18703,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L160",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_macsyncclient_macsyncclient_fetchstatus",
-      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpapermodels_macstatus",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L106",
+      "source_location": "L173",
       "weight": 1.0
     },
     {
@@ -18773,7 +18715,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L98",
+      "source_location": "L102",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_macsyncclient_macsyncclient_fetchstatus",
+      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpapermodels_macstatus",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
+      "source_location": "L110",
       "weight": 1.0
     },
     {
@@ -18785,7 +18739,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L194",
+      "source_location": "L207",
       "weight": 1.0
     },
     {
@@ -18797,7 +18751,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L121",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -18809,7 +18763,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L138",
+      "source_location": "L148",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_synccoordinator_synccoordinator_applyspecific",
+      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_synccoordinator_synccoordinator_ensurebackgroundsyncrunning",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
@@ -18821,7 +18787,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L123",
+      "source_location": "L130",
       "weight": 1.0
     },
     {
@@ -18833,7 +18799,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L187",
+      "source_location": "L194",
       "weight": 1.0
     },
     {
@@ -18845,7 +18811,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L189",
+      "source_location": "L196",
       "weight": 1.0
     },
     {
@@ -18857,7 +18823,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L194",
+      "source_location": "L201",
       "weight": 1.0
     },
     {
@@ -18869,7 +18835,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L198",
+      "source_location": "L205",
       "weight": 1.0
     },
     {
@@ -18881,7 +18847,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L136",
+      "source_location": "L143",
       "weight": 1.0
     },
     {
@@ -18893,7 +18859,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L141",
+      "source_location": "L148",
       "weight": 1.0
     },
     {
@@ -18917,7 +18883,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L136",
+      "source_location": "L153",
       "weight": 1.0
     },
     {
@@ -18934,6 +18900,18 @@
     },
     {
       "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncservice_wallpapersyncservice_onstartcommand",
+      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncservice_wallpapersyncservice_updatenotification",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
+      "source_location": "L101",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncservice_wallpapersyncservice_onstartcommand",
       "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncservice_wallpapersyncservice_buildnotification",
       "relation": "calls",
       "_origin": "ast",
@@ -18945,18 +18923,6 @@
       "weight": 1.0
     },
     {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncservice_wallpapersyncservice_onstartcommand",
-      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncservice_wallpapersyncservice_updatenotification",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L88",
-      "weight": 1.0
-    },
-    {
       "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncservice_wallpapersyncservice_updatenotification",
       "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_wallpapersyncservice_wallpapersyncservice_buildnotification",
       "relation": "calls",
@@ -18965,7 +18931,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L129",
+      "source_location": "L146",
       "weight": 1.0
     },
     {
@@ -18977,7 +18943,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L115",
+      "source_location": "L136",
       "weight": 1.0
     },
     {
@@ -18989,7 +18955,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L166",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -19001,7 +18967,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L202",
+      "source_location": "L223",
       "weight": 1.0
     },
     {
@@ -19013,7 +18979,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L255",
+      "source_location": "L295",
       "weight": 1.0
     },
     {
@@ -19025,7 +18991,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L283",
+      "source_location": "L323",
       "weight": 1.0
     },
     {
@@ -19037,7 +19003,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L324",
+      "source_location": "L364",
       "weight": 1.0
     },
     {
@@ -19205,7 +19171,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L44",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -19218,30 +19184,6 @@
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
       "source_location": "L69",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_applywallpaper",
-      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_runsmoothcrossfadeframes",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L87",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_applywallpaper",
-      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_savelastappliedsnapshot",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L92",
       "weight": 1.0
     },
     {
@@ -19277,31 +19219,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L181",
+      "source_location": "L203",
       "weight": 1.0
     },
     {
       "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler_do_get",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_list_wallpapers",
+      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_get_cached_status_payload",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L89",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler_do_get",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_detect_active_wallpaper",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L90",
+      "source_location": "L124",
       "weight": 1.0
     },
     {
@@ -19313,31 +19243,31 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L91",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler_do_get",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_read_mac_shuffle_interval",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L98",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
       "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler_do_post",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_detect_active_wallpaper",
+      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_invalidate_cache",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L137",
+      "source_location": "L165",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler_do_post",
+      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_get_cached_status_payload",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
+      "source_location": "L166",
       "weight": 1.0
     },
     {
@@ -19349,7 +19279,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L138",
+      "source_location": "L167",
       "weight": 1.0
     },
     {
@@ -19361,19 +19291,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L158",
+      "source_location": "L180",
       "weight": 1.0
     },
     {
-      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server_detect_active_wallpaper",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_list_wallpapers",
+      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server_get_cached_status_payload",
+      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_read_mac_shuffle_interval",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L45",
+      "source_location": "L89",
       "weight": 1.0
     },
     {
@@ -19889,7 +19819,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L200",
+      "source_location": "L241",
       "weight": 1.0
     },
     {
@@ -19913,7 +19843,7 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L33",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -19925,7 +19855,7 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L36",
+      "source_location": "L43",
       "weight": 1.0
     },
     {
@@ -20037,6 +19967,18 @@
       "weight": 1.0
     },
     {
+      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_macsyncclient_macsyncclient",
+      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpapermodels_macstatus",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
       "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_synccoordinator_synccoordinator",
       "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_sync_synccoordinator_kt_stateflow",
       "relation": "references",
@@ -20069,7 +20011,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L24",
+      "source_location": "L31",
       "weight": 1.0
     },
     {
@@ -20081,7 +20023,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L27",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -20093,7 +20035,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L36",
+      "source_location": "L43",
       "weight": 1.0
     },
     {
@@ -20165,7 +20107,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L67",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -20254,21 +20196,6 @@
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
       "source_location": "L7",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier",
-      "target": "wallpapermanager",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "metadata": {
-        "target_fqn": "android.app.WallpaperManager"
-      },
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L3",
       "weight": 1.0
     },
     {
@@ -20493,7 +20420,7 @@
         "target_fqn": "android.util.LruCache"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -20613,7 +20540,7 @@
         "target_fqn": "androidx.compose.ui.Modifier"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0
     },
     {
@@ -20703,7 +20630,7 @@
         "target_fqn": "androidx.compose.ui.graphics.Color"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L42",
+      "source_location": "L43",
       "weight": 1.0
     },
     {
@@ -20808,7 +20735,7 @@
         "target_fqn": "androidx.compose.ui.layout.ContentScale"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L44",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -20853,7 +20780,7 @@
         "target_fqn": "androidx.compose.ui.unit.dp"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0
     },
     {
@@ -21187,6 +21114,21 @@
       "weight": 1.0
     },
     {
+      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_ui_screens_galleryscreen",
+      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpapermodels_syncmode",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "com.mateus.glasswallsync.data.SyncMode"
+      },
+      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
+      "source_location": "L52",
+      "weight": 1.0
+    },
+    {
       "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_ui_screens_synchomescreen",
       "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpapermodels_syncmode",
       "relation": "imports",
@@ -21273,7 +21215,7 @@
         "target_fqn": "com.mateus.glasswallsync.data.WallpaperItem"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L51",
+      "source_location": "L53",
       "weight": 1.0
     },
     {
@@ -21378,7 +21320,7 @@
         "target_fqn": "com.mateus.glasswallsync.data.WallpaperRepository"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L52",
+      "source_location": "L54",
       "weight": 1.0
     },
     {
@@ -21438,7 +21380,7 @@
         "target_fqn": "com.mateus.glasswallsync.data.WallpaperTarget"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L53",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -21678,7 +21620,7 @@
         "target_fqn": "com.mateus.glasswallsync.ui.components.AppleGlassCard"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L54",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -21753,7 +21695,7 @@
         "target_fqn": "com.mateus.glasswallsync.ui.components.AppleGlassPillButton"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L55",
+      "source_location": "L57",
       "weight": 1.0
     },
     {
@@ -21828,7 +21770,7 @@
         "target_fqn": "com.mateus.glasswallsync.ui.components.AppleGlassSurface"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L56",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -21918,7 +21860,7 @@
         "target_fqn": "com.mateus.glasswallsync.ui.components.WallpaperImageAsync"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L57",
+      "source_location": "L59",
       "weight": 1.0
     },
     {
@@ -22038,7 +21980,7 @@
         "target_fqn": "com.mateus.glasswallsync.ui.theme.GlassColors"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L58",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -22158,7 +22100,7 @@
         "target_fqn": "kotlinx.coroutines.flow.StateFlow"
       },
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -22344,7 +22286,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L121",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
@@ -22356,7 +22298,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L112",
+      "source_location": "L119",
       "weight": 1.0
     },
     {
@@ -22368,7 +22310,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L224",
+      "source_location": "L265",
       "weight": 1.0
     },
     {
@@ -22380,7 +22322,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L190",
+      "source_location": "L231",
       "weight": 1.0
     },
     {
@@ -22644,7 +22586,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L165",
+      "source_location": "L172",
       "weight": 1.0
     },
     {
@@ -22656,7 +22598,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L165",
+      "source_location": "L172",
       "weight": 1.0
     },
     {
@@ -22913,6 +22855,18 @@
     },
     {
       "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_ui_screens_galleryscreen_galleryscreen",
+      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpapermodels_syncmode",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
+      "source_location": "L69",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_ui_screens_galleryscreen_galleryscreen",
       "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_data_wallpaperrepository_wallpaperrepository",
       "relation": "references",
       "_origin": "ast",
@@ -22920,7 +22874,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L67",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -22932,7 +22886,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L238",
+      "source_location": "L278",
       "weight": 1.0
     },
     {
@@ -22944,7 +22898,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L238",
+      "source_location": "L278",
       "weight": 1.0
     },
     {
@@ -23064,7 +23018,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -23076,7 +23030,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -23088,7 +23042,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -23100,43 +23054,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L163",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_runsmoothcrossfadeframes",
-      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_kt_bitmap",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L110",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_runsmoothcrossfadeframes",
-      "target": "wallpapermanager",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L110",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_savelastappliedsnapshot",
-      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_kt_bitmap",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L146",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -23160,7 +23078,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L109",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
@@ -23172,7 +23090,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L121",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
@@ -23292,7 +23210,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L165",
+      "source_location": "L172",
       "weight": 1.0
     },
     {
@@ -23316,7 +23234,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L132",
+      "source_location": "L149",
       "weight": 1.0
     },
     {
@@ -23352,7 +23270,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -23364,7 +23282,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L163",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -23731,7 +23649,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L61",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -23742,7 +23660,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L62",
+      "source_location": "L64",
       "weight": 1.0
     },
     {
@@ -23753,7 +23671,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L63",
+      "source_location": "L65",
       "weight": 1.0
     },
     {
@@ -23764,7 +23682,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L64",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -26283,7 +26201,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L18",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -26602,7 +26520,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L238",
+      "source_location": "L278",
       "weight": 1.0
     },
     {
@@ -26613,7 +26531,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L60",
+      "source_location": "L62",
       "weight": 1.0
     },
     {
@@ -26624,7 +26542,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt",
-      "source_location": "L67",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -26712,7 +26630,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L28",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -26728,68 +26646,13 @@
     },
     {
       "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_find_connected_adb_device",
+      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_invalidate_cache",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L168",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_apply_icon_pack_via_adb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L180",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_main",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L223",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_list_wallpapers",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L27",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_detect_active_wallpaper",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L41",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_read_mac_shuffle_interval",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L57",
+      "source_location": "L100",
       "weight": 1.0
     },
     {
@@ -26800,7 +26663,62 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L72",
+      "source_location": "L105",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
+      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_find_connected_adb_device",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
+      "source_location": "L190",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
+      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_apply_icon_pack_via_adb",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
+      "source_location": "L202",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
+      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_main",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
+      "source_location": "L243",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
+      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_read_mac_shuffle_interval",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server",
+      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_get_cached_status_payload",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
+      "source_location": "L53",
       "weight": 1.0
     },
     {
@@ -26833,7 +26751,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L91",
+      "source_location": "L92",
       "weight": 1.0
     },
     {
@@ -26844,7 +26762,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L96",
+      "source_location": "L97",
       "weight": 1.0
     },
     {
@@ -26855,7 +26773,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L110",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -26866,7 +26784,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L143",
+      "source_location": "L144",
       "weight": 1.0
     },
     {
@@ -26888,7 +26806,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L68",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -26910,7 +26828,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L89",
+      "source_location": "L90",
       "weight": 1.0
     },
     {
@@ -26937,7 +26855,7 @@
     },
     {
       "source": "readme_temas_dispon\u00edveis",
-      "target": "readme_3_glasswall_sync_app_android_minimalista_37_shaders_binaural_pro_ponte_macos_icon_packs_12h",
+      "target": "readme_3_glasswall_sync_app_android_minimalista_37_shaders_binaural_pro_miniaturas_fixas_eco",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -27361,7 +27279,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L72",
+      "source_location": "L105",
       "weight": 1.0
     },
     {
@@ -31376,7 +31294,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L103",
+      "source_location": "L110",
       "weight": 1.0
     },
     {
@@ -31387,7 +31305,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L107",
+      "source_location": "L114",
       "weight": 1.0
     },
     {
@@ -31398,7 +31316,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L109",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
@@ -31409,7 +31327,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L112",
+      "source_location": "L119",
       "weight": 1.0
     },
     {
@@ -31420,7 +31338,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L121",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
@@ -31431,7 +31349,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L172",
+      "source_location": "L213",
       "weight": 1.0
     },
     {
@@ -31442,7 +31360,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L184",
+      "source_location": "L225",
       "weight": 1.0
     },
     {
@@ -31453,7 +31371,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L190",
+      "source_location": "L231",
       "weight": 1.0
     },
     {
@@ -31464,7 +31382,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L194",
+      "source_location": "L235",
       "weight": 1.0
     },
     {
@@ -31475,7 +31393,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L224",
+      "source_location": "L265",
       "weight": 1.0
     },
     {
@@ -31486,7 +31404,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt",
-      "source_location": "L46",
+      "source_location": "L53",
       "weight": 1.0
     },
     {
@@ -31959,7 +31877,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L120",
+      "source_location": "L124",
       "weight": 1.0
     },
     {
@@ -31970,7 +31888,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L155",
+      "source_location": "L168",
       "weight": 1.0
     },
     {
@@ -31981,7 +31899,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L189",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -31992,7 +31910,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L208",
+      "source_location": "L221",
       "weight": 1.0
     },
     {
@@ -32003,7 +31921,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L241",
+      "source_location": "L254",
       "weight": 1.0
     },
     {
@@ -32014,7 +31932,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L60",
+      "source_location": "L64",
       "weight": 1.0
     },
     {
@@ -32025,7 +31943,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L74",
+      "source_location": "L78",
       "weight": 1.0
     },
     {
@@ -32036,7 +31954,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt",
-      "source_location": "L84",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -32058,7 +31976,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L126",
+      "source_location": "L133",
       "weight": 1.0
     },
     {
@@ -32069,7 +31987,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L165",
+      "source_location": "L172",
       "weight": 1.0
     },
     {
@@ -32080,7 +31998,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L183",
+      "source_location": "L190",
       "weight": 1.0
     },
     {
@@ -32091,7 +32009,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L202",
+      "source_location": "L209",
       "weight": 1.0
     },
     {
@@ -32102,7 +32020,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt",
-      "source_location": "L211",
+      "source_location": "L218",
       "weight": 1.0
     },
     {
@@ -32124,7 +32042,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L104",
+      "source_location": "L121",
       "weight": 1.0
     },
     {
@@ -32135,7 +32053,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L112",
+      "source_location": "L129",
       "weight": 1.0
     },
     {
@@ -32146,7 +32064,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L127",
+      "source_location": "L144",
       "weight": 1.0
     },
     {
@@ -32157,7 +32075,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt",
-      "source_location": "L132",
+      "source_location": "L149",
       "weight": 1.0
     },
     {
@@ -32228,46 +32146,13 @@
     },
     {
       "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier",
-      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_runsmoothcrossfadeframes",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L110",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier",
-      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_savelastappliedsnapshot",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L146",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier",
-      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_preparewallpaperbitmap",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L163",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier",
       "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_getdevicedisplaysize",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L209",
+      "source_location": "L145",
       "weight": 1.0
     },
     {
@@ -32278,18 +32163,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
-      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler_do_post",
+      "source": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier",
+      "target": "android_wallpaper_mac_os_app_src_main_java_com_mateus_glasswallsync_wallpaper_wallpaperapplier_wallpaperapplier_preparewallpaperbitmap",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L132",
+      "source_file": "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -32300,7 +32185,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L75",
+      "source_location": "L108",
       "weight": 1.0
     },
     {
@@ -32311,7 +32196,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L78",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -32322,7 +32207,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L87",
+      "source_location": "L122",
+      "weight": 1.0
+    },
+    {
+      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler",
+      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_bridgehandler_do_post",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
+      "source_location": "L161",
       "weight": 1.0
     },
     {
@@ -32345,17 +32241,6 @@
       "confidence_score": 1.0,
       "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
       "source_location": "L2",
-      "weight": 1.0
-    },
-    {
-      "source": "android_wallpaper_mac_os_mac_companion_mac_sync_server_rationale_42",
-      "target": "android_wallpaper_mac_os_mac_companion_mac_sync_server_detect_active_wallpaper",
-      "relation": "rationale_for",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android-wallpaper-mac-os/mac-companion/mac_sync_server.py",
-      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -32800,5 +32685,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "4c006fffdbbab5382150a0384fa5d35980d445a8"
+  "built_at_commit": "7cc0f466fb82a19a52fba8423dcf1800d5f726d2"
 }

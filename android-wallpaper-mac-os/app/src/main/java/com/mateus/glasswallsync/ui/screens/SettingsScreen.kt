@@ -250,7 +250,7 @@ fun SettingsScreen(
                 )
                 HorizontalDivider(thickness = 0.5.dp, color = GlassColors.Hairline)
                 MinimalSwitchRow(
-                    label = "Transição suave entre wallpapers",
+                    label = "Transição suave de fundo",
                     checked = settings.smoothTransition,
                     onCheckedChange = onToggleSmoothTransition
                 )

@@ -54,44 +54,61 @@ class WallpaperSyncService : Service() {
         }
 
         val app = application as GlassWallApp
-        app.coordinator.macClient.startDiscovery()
+        if (app.repository.settings.value.syncMode == SyncMode.MAC_LIVE_SYNC) {
+            app.coordinator.macClient.startDiscovery()
+        } else {
+            app.coordinator.macClient.stopDiscovery()
+        }
 
         if (loopJob?.isActive != true) {
             loopJob = scope.launch {
                 while (isActive) {
                     val settings = app.repository.settings.value
                     if (settings.syncMode == SyncMode.MANUAL || !settings.autoStartService) {
+                        app.coordinator.macClient.stopDiscovery()
                         stopSelf()
                         break
+                    }
+
+                    if (settings.syncMode == SyncMode.MAC_LIVE_SYNC &&
+                        settings.autoDiscovery &&
+                        !app.repository.macStatus.value.connected
+                    ) {
+                        app.coordinator.macClient.startDiscovery()
+                    } else if (settings.syncMode != SyncMode.MAC_LIVE_SYNC) {
+                        app.coordinator.macClient.stopDiscovery()
                     }
 
                     runCatching {
                         app.coordinator.syncTick(forceApply = false)
                     }
 
-                    val activeItem = app.repository.findByFilename(
-                        app.repository.settings.value.currentWallpaperFilename
-                    )
+                    val updated = app.repository.settings.value
+                    val activeItem = app.repository.findByFilename(updated.currentWallpaperFilename)
                     val macConnected = app.repository.macStatus.value.connected
                     val statusText = when {
-                        settings.syncMode == SyncMode.MAC_LIVE_SYNC && macConnected ->
+                        updated.syncMode == SyncMode.MAC_LIVE_SYNC && macConnected ->
                             "Ao vivo com Mac • ${activeItem?.title ?: "Pronto"}"
-                        settings.syncMode == SyncMode.MAC_LIVE_SYNC ->
+                        updated.syncMode == SyncMode.MAC_LIVE_SYNC ->
                             "Modo Autônomo • ${activeItem?.title ?: "Aguardando Mac"}"
-                        settings.syncMode == SyncMode.SEQUENTIAL ->
+                        updated.syncMode == SyncMode.SEQUENTIAL ->
                             "Sequencial • ${activeItem?.title ?: "79 Wallpapers"}"
-                        settings.syncMode == SyncMode.ULTRA_HD_ONLY ->
+                        updated.syncMode == SyncMode.ULTRA_HD_ONLY ->
                             "Curadoria UHD • ${activeItem?.title ?: "5K/8K"}"
                         else ->
                             "Aleatório • ${activeItem?.title ?: "79 Wallpapers"}"
                     }
                     updateNotification(statusText)
 
-                    val delayMs = when (settings.syncMode) {
-                        SyncMode.MAC_LIVE_SYNC -> if (macConnected) 4_000L else 10_000L
-                        SyncMode.SEQUENTIAL, SyncMode.AUTO_SHUFFLE, SyncMode.ULTRA_HD_ONLY ->
-                            (settings.intervalSeconds.coerceAtLeast(10) * 1000L).coerceAtMost(15_000L)
-                        SyncMode.MANUAL -> 30_000L
+                    // Sleep efficiently until next needed check/rotation to maximize battery economy
+                    val delayMs = when (updated.syncMode) {
+                        SyncMode.MAC_LIVE_SYNC -> if (macConnected) 12_000L else 25_000L
+                        SyncMode.SEQUENTIAL, SyncMode.AUTO_SHUFFLE, SyncMode.ULTRA_HD_ONLY -> {
+                            val elapsed = System.currentTimeMillis() - updated.lastSyncTimestampMs
+                            val intervalMs = updated.intervalSeconds.coerceAtLeast(30) * 1000L
+                            (intervalMs - elapsed).coerceIn(10_000L, intervalMs)
+                        }
+                        SyncMode.MANUAL -> 60_000L
                     }
                     delay(delayMs)
                 }

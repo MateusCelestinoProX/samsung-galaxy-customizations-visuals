@@ -28,6 +28,8 @@
       display: block;
       filter: blur(var(--bg-blur, 0px));
       pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.65s ease-in-out;
     }
     #bg-webgl-container canvas {
       width: 100% !important;
@@ -94,8 +96,21 @@
         ? WEBGL_TYPES[galaxyIndex % WEBGL_TYPES.length]
         : currentShaderId;
 
-      if (typeof window.renderWebGLBackground === "function") {
-        window.renderWebGLBackground(target);
+      if (container && container.childElementCount > 0) {
+        container.style.opacity = "0";
+        setTimeout(() => {
+          if (typeof window.renderWebGLBackground === "function") {
+            window.renderWebGLBackground(target);
+          }
+          requestAnimationFrame(() => {
+            if (container) container.style.opacity = "1";
+          });
+        }, 360);
+      } else {
+        if (typeof window.renderWebGLBackground === "function") {
+          window.renderWebGLBackground(target);
+        }
+        if (container) container.style.opacity = "1";
       }
       if (currentShaderId === "galaxybits") {
         galaxyIndex = (galaxyIndex + 1) % WEBGL_TYPES.length;

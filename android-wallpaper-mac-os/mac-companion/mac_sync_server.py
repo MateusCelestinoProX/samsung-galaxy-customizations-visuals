@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-GlassWall Mac Bridge:
-Monitors ~/Documents/wallpaper using stat(st_atime) without modifying file access times,
-exposes the active macOS wallpaper over HTTP + Bonjour (_wallpaperglass._tcp) on port 8765,
-and serves newly added images to the GlassWall Sync Android app.
+GlassWall Mac Bridge (Ultra-Low Resource Edition):
+Uses os.scandir() + 5s state cache + ETag (304 Not Modified) so macOS CPU/disk overhead stays near 0%.
 """
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote
+import hashlib
 import json
 import mimetypes
 import os
@@ -15,7 +14,7 @@ import plistlib
 import socket
 import struct
 import subprocess
-import sys
+import threading
 import time
 
 WALLPAPER_DIR = os.path.expanduser("~/Documents/wallpaper")
@@ -23,38 +22,19 @@ INDEX_PLIST = os.path.expanduser("~/Library/Application Support/com.apple.wallpa
 PORT = int(os.environ.get("GLASSWALL_PORT", "8765"))
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".heic"}
 
-
-def list_wallpapers() -> list[str]:
-    if not os.path.isdir(WALLPAPER_DIR):
-        return []
-    files = []
-    for name in os.listdir(WALLPAPER_DIR):
-        if name.startswith("."):
-            continue
-        ext = os.path.splitext(name)[1].lower()
-        if ext in IMAGE_EXTS and os.path.isfile(os.path.join(WALLPAPER_DIR, name)):
-            files.append(name)
-    files.sort()
-    return files
-
-
-def detect_active_wallpaper() -> tuple[str, float]:
-    """Returns (filename, atime_epoch) of the most recently accessed image by macOS WallpaperImageExtension."""
-    best_name = ""
-    best_atime = -1.0
-    for name in list_wallpapers():
-        fpath = os.path.join(WALLPAPER_DIR, name)
-        try:
-            st = os.stat(fpath)
-            if st.st_atime > best_atime:
-                best_atime = st.st_atime
-                best_name = name
-        except OSError:
-            continue
-    return best_name, best_atime
+_cache_lock = threading.Lock()
+_cached_snapshot = None
+_cached_at = 0.0
+_cached_interval = 64
+_cached_interval_at = 0.0
+CACHE_TTL_SEC = 5.0
 
 
 def read_mac_shuffle_interval() -> int:
+    global _cached_interval, _cached_interval_at
+    now = time.monotonic()
+    if now - _cached_interval_at < 60.0:
+        return _cached_interval
     try:
         with open(INDEX_PLIST, "rb") as f:
             data = plistlib.load(f)
@@ -63,10 +43,63 @@ def read_mac_shuffle_interval() -> int:
         if isinstance(dur, list) and len(dur) == 2 and isinstance(dur[1], int):
             val = struct.unpack("<d", struct.pack("<Q", dur[1]))[0]
             if 10.0 <= val <= 86400.0:
-                return int(round(val))
+                _cached_interval = int(round(val))
     except Exception:
         pass
-    return 64
+    _cached_interval_at = now
+    return _cached_interval
+
+
+def get_cached_status_payload() -> tuple[dict, str]:
+    global _cached_snapshot, _cached_at
+    now = time.monotonic()
+    with _cache_lock:
+        if _cached_snapshot is not None and (now - _cached_at) < CACHE_TTL_SEC:
+            return _cached_snapshot
+
+        files = []
+        best_name = ""
+        best_atime = -1.0
+        if os.path.isdir(WALLPAPER_DIR):
+            with os.scandir(WALLPAPER_DIR) as it:
+                for entry in it:
+                    name = entry.name
+                    if name.startswith("."):
+                        continue
+                    ext = os.path.splitext(name)[1].lower()
+                    if ext not in IMAGE_EXTS:
+                        continue
+                    try:
+                        st = entry.stat(follow_symlinks=False)
+                        if not os.path.isfile(entry.path):
+                            continue
+                        files.append(name)
+                        if st.st_atime > best_atime:
+                            best_atime = st.st_atime
+                            best_name = name
+                    except OSError:
+                        continue
+        files.sort()
+
+        payload = {
+            "ok": True,
+            "mac_hostname": socket.gethostname().replace(".local", ""),
+            "current_file": best_name,
+            "updated_at": int(best_atime) if best_atime > 0 else int(time.time()),
+            "interval_seconds": read_mac_shuffle_interval(),
+            "total_files": len(files),
+            "files": files,
+        }
+        etag_src = f"{best_name}:{payload['updated_at']}:{len(files)}"
+        etag = f'"{hashlib.md5(etag_src.encode()).hexdigest()[:12]}"'
+        _cached_snapshot = (payload, etag)
+        _cached_at = now
+        return _cached_snapshot
+
+
+def invalidate_cache() -> None:
+    global _cached_at
+    _cached_at = 0.0
 
 
 class BridgeHandler(BaseHTTPRequestHandler):
@@ -75,32 +108,28 @@ class BridgeHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args) -> None:
         return
 
-    def _send_json(self, code: int, payload: dict) -> None:
+    def _send_json(self, code: int, payload: dict, etag: str = "") -> None:
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", "no-cache")
+        if etag:
+            self.send_header("ETag", etag)
         self.end_headers()
         self.wfile.write(raw)
 
     def do_GET(self) -> None:
         if self.path == "/api/status":
-            files = list_wallpapers()
-            current_file, atime = detect_active_wallpaper()
-            self._send_json(
-                200,
-                {
-                    "ok": True,
-                    "mac_hostname": socket.gethostname().replace(".local", ""),
-                    "current_file": current_file,
-                    "updated_at": int(atime) if atime > 0 else int(time.time()),
-                    "interval_seconds": read_mac_shuffle_interval(),
-                    "total_files": len(files),
-                    "wallpaper_dir": WALLPAPER_DIR,
-                    "files": files,
-                },
-            )
+            payload, etag = get_cached_status_payload()
+            client_etag = self.headers.get("If-None-Match", "").strip()
+            if client_etag and client_etag == etag:
+                self.send_response(304)
+                self.send_header("ETag", etag)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            self._send_json(200, payload, etag=etag)
             return
 
         if self.path.startswith("/api/wallpaper/"):
@@ -131,18 +160,11 @@ class BridgeHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         if self.path == "/api/next":
-            # Restarting WallpaperAgent rotates the native image-folder wallpaper while keeping user settings
             subprocess.run(["killall", "WallpaperAgent"], check=False)
             time.sleep(0.6)
-            current_file, atime = detect_active_wallpaper()
-            self._send_json(
-                200,
-                {
-                    "ok": True,
-                    "current_file": current_file,
-                    "updated_at": int(atime) if atime > 0 else int(time.time()),
-                },
-            )
+            invalidate_cache()
+            payload, etag = get_cached_status_payload()
+            self._send_json(200, payload, etag=etag)
             return
 
         if self.path == "/api/icon-pack/apply":
@@ -182,7 +204,6 @@ def apply_icon_pack_via_adb(pack_name: str, package_name: str, source: str) -> t
     if not serial:
         return False, "No ADB device connected"
 
-    # Try matching installed Samsung Theme / ThemePark overlay first
     try:
         overlays = subprocess.check_output(
             ["adb", "-s", serial, "shell", "cmd overlay list"],
@@ -202,7 +223,6 @@ def apply_icon_pack_via_adb(pack_name: str, package_name: str, source: str) -> t
     except Exception:
         pass
 
-    # If Theme Park / Samsung Themes is targeted, trigger its activity directly via ADB
     target_pkg = "com.samsung.android.themedesigner"
     if source == "SAMSUNG_THEMES":
         target_pkg = "com.samsung.android.themestore"
@@ -232,7 +252,7 @@ def main() -> None:
         pass
 
     server = ThreadingHTTPServer(("0.0.0.0", PORT), BridgeHandler)
-    print(f"GlassWall Mac Bridge listening on 0.0.0.0:{PORT} watching {WALLPAPER_DIR}", flush=True)
+    print(f"GlassWall Mac Bridge (Eco) listening on 0.0.0.0:{PORT} watching {WALLPAPER_DIR}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

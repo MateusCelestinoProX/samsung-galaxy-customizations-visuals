@@ -15,12 +15,9 @@ import com.mateus.glasswallsync.data.WallpaperItem
 import com.mateus.glasswallsync.data.WallpaperRepository
 import com.mateus.glasswallsync.data.WallpaperTarget
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.io.FileOutputStream
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -30,8 +27,12 @@ class WallpaperApplier(
     private val repository: WallpaperRepository
 ) {
     private val applyMutex = Mutex()
-    private val lastAppliedCacheFile = File(context.filesDir, "last_applied_wallpaper.jpg")
 
+    /**
+     * Decodes safely and applies the wallpaper in ONE atomic WallpaperManager call at native
+     * screen resolution (1440x3088) so Samsung SystemUI renders zero surface glitches and keeps
+     * the image rock-solid until the next manual or scheduled change.
+     */
     suspend fun applyWallpaper(
         item: WallpaperItem,
         target: WallpaperTarget = repository.settings.value.target,
@@ -42,7 +43,6 @@ class WallpaperApplier(
             runCatching {
                 val wm = WallpaperManager.getInstance(context)
                 val (screenW, screenH) = getDeviceDisplaySize()
-                val settings = repository.settings.value
 
                 val maxDecodeW = if (cropMode == CropMode.SMART_WIDE) screenW * 2 else screenW
                 val maxDecodeH = screenH
@@ -77,19 +77,8 @@ class WallpaperApplier(
                         WallpaperTarget.LOCK -> WallpaperManager.FLAG_LOCK
                         WallpaperTarget.BOTH -> WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK
                     }
-
-                    // Cinematic smooth cross-dissolve on Android Home/Lock when transitioning from previous wallpaper
-                    if (settings.smoothTransition &&
-                        settings.currentWallpaperFilename.isNotBlank() &&
-                        settings.currentWallpaperFilename != item.filename &&
-                        lastAppliedCacheFile.exists()
-                    ) {
-                        runSmoothCrossfadeFrames(wm, preparedBitmap, wmFlags)
-                    }
-
                     val visibleHint = Rect(0, 0, preparedBitmap.width, preparedBitmap.height)
                     wm.setBitmap(preparedBitmap, visibleHint, true, wmFlags)
-                    saveLastAppliedSnapshot(preparedBitmap)
                 } finally {
                     if (!preparedBitmap.isRecycled) {
                         preparedBitmap.recycle()
@@ -103,59 +92,6 @@ class WallpaperApplier(
                     )
                 }
                 repository.addLog("$reason: ${item.title} (${item.badge}) → ${target.label}")
-            }
-        }
-    }
-
-    private suspend fun runSmoothCrossfadeFrames(
-        wm: WallpaperManager,
-        targetBitmap: Bitmap,
-        wmFlags: Int
-    ) {
-        val prevBitmap = runCatching {
-            BitmapFactory.decodeFile(lastAppliedCacheFile.absolutePath)
-        }.getOrNull() ?: return
-
-        val stepW = prevBitmap.width.coerceAtLeast(360)
-        val stepH = prevBitmap.height.coerceAtLeast(640)
-        val nextSmall = Bitmap.createScaledBitmap(targetBitmap, stepW, stepH, true)
-        val frame = Bitmap.createBitmap(stepW, stepH, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(frame)
-        val basePaint = Paint(Paint.FILTER_BITMAP_FLAG)
-        val blendPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.DITHER_FLAG)
-        val hint = Rect(0, 0, stepW, stepH)
-
-        try {
-            val alphas = listOf(72, 148, 214)
-            for (alpha in alphas) {
-                canvas.drawBitmap(prevBitmap, 0f, 0f, basePaint)
-                blendPaint.alpha = alpha
-                canvas.drawBitmap(nextSmall, 0f, 0f, blendPaint)
-                wm.setBitmap(frame, hint, false, wmFlags)
-                delay(90L)
-            }
-        } catch (_: Exception) {
-            // Fall through safely to full-resolution final frame
-        } finally {
-            if (!prevBitmap.isRecycled) prevBitmap.recycle()
-            if (!nextSmall.isRecycled) nextSmall.recycle()
-            if (!frame.isRecycled) frame.recycle()
-        }
-    }
-
-    private fun saveLastAppliedSnapshot(fullBitmap: Bitmap) {
-        runCatching {
-            val snapW = 720
-            val snapH = ((fullBitmap.height.toFloat() / fullBitmap.width.toFloat()) * snapW)
-                .roundToInt()
-                .coerceIn(720, 1600)
-            val snap = Bitmap.createScaledBitmap(fullBitmap, snapW, snapH, true)
-            try {
-                FileOutputStream(lastAppliedCacheFile).use { out ->
-                    snap.compress(Bitmap.CompressFormat.JPEG, 86, out)
-                }
-            } finally {
-                if (snap !== fullBitmap && !snap.isRecycled) snap.recycle()
             }
         }
     }

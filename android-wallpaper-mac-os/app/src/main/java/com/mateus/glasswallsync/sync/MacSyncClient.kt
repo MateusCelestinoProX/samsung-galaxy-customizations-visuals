@@ -24,6 +24,8 @@ class MacSyncClient(
     private val discoveredEndpoint = AtomicReference<String?>(null)
     private var discoveryActive = false
     private var lastWorkingEndpoint: String? = null
+    private var lastEtag: String? = null
+    private var lastCachedStatus: MacStatus? = null
 
     private val discoveryListener = object : NsdManager.DiscoveryListener {
         override fun onDiscoveryStarted(regType: String) {}
@@ -39,6 +41,8 @@ class MacSyncClient(
                             val host = serviceInfo.host?.hostAddress ?: return
                             val port = serviceInfo.port
                             discoveredEndpoint.set("$host:$port")
+                            // Stop multicast discovery immediately once resolved to save battery
+                            stopDiscovery()
                         }
                     })
                 } catch (_: Exception) {
@@ -126,8 +130,14 @@ class MacSyncClient(
                 connectTimeout = 1600
                 readTimeout = 2000
                 requestMethod = "GET"
+                lastEtag?.let { setRequestProperty("If-None-Match", it) }
             }
-            if (conn.responseCode != 200) return null
+            val code = conn.responseCode
+            if (code == 304 && lastCachedStatus != null) {
+                return lastCachedStatus!!.copy(lastCheckedMs = System.currentTimeMillis())
+            }
+            if (code != 200) return null
+            val etag = conn.getHeaderField("ETag")
             val body = conn.inputStream.bufferedReader().use { it.readText() }
             val json = JSONObject(body)
             val currentFile = json.optString("current_file", "")
@@ -144,7 +154,10 @@ class MacSyncClient(
                 totalMacFiles = totalFiles,
                 lastCheckedMs = System.currentTimeMillis(),
                 statusMessage = "Conectado ao $hostname ($normalized)"
-            )
+            ).also {
+                lastEtag = etag
+                lastCachedStatus = it
+            }
         } catch (_: Exception) {
             null
         } finally {

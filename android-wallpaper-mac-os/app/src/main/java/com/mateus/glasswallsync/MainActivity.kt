@@ -194,8 +194,10 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
     }
 
     LaunchedEffect(Unit) {
-        app.coordinator.macClient.startDiscovery()
-        app.coordinator.syncTick(forceApply = false)
+        if (settings.syncMode == SyncMode.MAC_LIVE_SYNC) {
+            app.coordinator.macClient.startDiscovery()
+            app.coordinator.syncTick(forceApply = false)
+        }
     }
 
     LaunchedEffect(toastMessage) {
@@ -208,7 +210,7 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
     val tabs = remember {
         listOf(
             DockTab(0, "Sincronia", Icons.Rounded.Sync),
-            DockTab(1, "Galeria", Icons.Rounded.AutoAwesomeMosaic),
+            DockTab(1, "Miniaturas", Icons.Rounded.AutoAwesomeMosaic),
             DockTab(2, "Ícones", Icons.Rounded.Apps),
             DockTab(3, "Ajustes", Icons.Rounded.Tune)
         )
@@ -280,8 +282,20 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
                         1 -> GalleryScreen(
                             wallpapers = wallpapers,
                             activeFilename = activeItem?.filename.orEmpty(),
+                            currentMode = settings.syncMode,
+                            isApplying = isApplying,
                             repository = app.repository,
-                            onSelectItem = { item -> previewItem = item }
+                            onApplyFixed = { item ->
+                                scope.launch {
+                                    val res = app.coordinator.applySpecific(item, settings.target, lockManual = true)
+                                    toastMessage = if (res.isSuccess) {
+                                        "Fixado: ${item.title}"
+                                    } else {
+                                        "Erro: ${res.exceptionOrNull()?.message}"
+                                    }
+                                }
+                            },
+                            onOpenPreview = { item -> previewItem = item }
                         )
 
                         2 -> IconPacksScreen(
@@ -437,10 +451,10 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
                 onDismiss = { previewItem = null },
                 onApply = { target ->
                     scope.launch {
-                        val res = app.coordinator.applySpecific(item, target)
+                        val res = app.coordinator.applySpecific(item, target, lockManual = true)
                         previewItem = null
                         toastMessage = if (res.isSuccess) {
-                            "${item.title} aplicado (${target.label})"
+                            "${item.title} fixado (${target.label})"
                         } else {
                             "Erro ao aplicar: ${res.exceptionOrNull()?.message}"
                         }

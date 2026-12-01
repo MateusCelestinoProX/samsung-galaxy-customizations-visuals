@@ -114,13 +114,20 @@ class SyncCoordinator(
 
     suspend fun applySpecific(
         item: WallpaperItem,
-        target: WallpaperTarget = repository.settings.value.target
+        target: WallpaperTarget = repository.settings.value.target,
+        lockManual: Boolean = true
     ): Result<Unit> {
         val idx = repository.wallpapers.value.indexOfFirst { it.filename == item.filename }
-        if (idx >= 0) {
-            repository.updateSettings { it.copy(sequentialIndex = idx) }
+        repository.updateSettings { current ->
+            current.copy(
+                sequentialIndex = if (idx >= 0) idx else current.sequentialIndex,
+                syncMode = if (lockManual) SyncMode.MANUAL else current.syncMode
+            )
         }
-        return applyInternal(item, target, "Aplicado")
+        if (lockManual) {
+            ensureBackgroundSyncRunning()
+        }
+        return applyInternal(item, target, if (lockManual) "Fixo (Manual)" else "Aplicado")
     }
 
     suspend fun skipNext() {
