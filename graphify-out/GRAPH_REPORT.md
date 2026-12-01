@@ -1,7 +1,7 @@
 # Graph Report - samsung-galaxy-customizations-visuals  (2026-12-01)
 
 ## Corpus Check
-- 32 files · ~26,288,086 words
+- 32 files · ~26,288,146 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4d59359b`
+- Built from commit: `c549637b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,10 +24,10 @@
 - MainActivity.java
 - MainActivity.kt
 - apply_vanta_icons.py
-- SyncCoordinator
+- MacSyncClient
 - WallpaperRepository
 - WallpaperSyncService
-- MacSyncClient
+- SyncCoordinator
 - mac_sync_server.py
 - WallpaperSyncWorker
 - BootReceiver.kt
@@ -48,15 +48,15 @@
 
 ## Surprising Connections (you probably didn't know these)
 - `GlassWallApp` --references--> `WallpaperRepository`  [EXTRACTED]
-  apps/glasswall-sync/app/src/main/java/com/mateus/glasswallsync/GlassWallApp.kt → apps/glasswall-sync/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt
-- `GlassWallApp` --references--> `SyncCoordinator`  [EXTRACTED]
-  apps/glasswall-sync/app/src/main/java/com/mateus/glasswallsync/GlassWallApp.kt → apps/glasswall-sync/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt
-- `GlassWallApp` --references--> `WallpaperApplier`  [EXTRACTED]
-  apps/glasswall-sync/app/src/main/java/com/mateus/glasswallsync/GlassWallApp.kt → apps/glasswall-sync/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt
+  android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/GlassWallApp.kt → android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt
+- `GlassWallApp` --references--> `MacSyncClient`  [EXTRACTED]
+  android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/GlassWallApp.kt → android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt
 - `GlassWallRoot()` --references--> `GlassWallApp`  [EXTRACTED]
-  apps/glasswall-sync/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt → apps/glasswall-sync/app/src/main/java/com/mateus/glasswallsync/GlassWallApp.kt
+  android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt → android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/GlassWallApp.kt
 - `AppleGlassBackdrop()` --references--> `WallpaperItem`  [EXTRACTED]
-  apps/glasswall-sync/app/src/main/java/com/mateus/glasswallsync/ui/components/AppleGlassComponents.kt → apps/glasswall-sync/app/src/main/java/com/mateus/glasswallsync/data/WallpaperModels.kt
+  android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/components/AppleGlassComponents.kt → android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperModels.kt
+- `WallpaperImageAsync()` --references--> `WallpaperItem`  [EXTRACTED]
+  android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/components/AppleGlassComponents.kt → android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperModels.kt
 
 ## Import Cycles
 - None detected.
@@ -92,28 +92,28 @@ Cohesion: 0.47
 Nodes (4): android.app.Activity, android.os.Bundle, Override, MainActivity
 
 ### Community 7 - "MainActivity.kt"
-Cohesion: 0.24
-Nodes (23): GlassWallRoot(), Bundle, MainActivity, AppleGlassBackdrop(), AppleGlassCard(), AppleGlassDock(), AppleGlassPillButton(), AppleGlassSurface() (+15 more)
+Cohesion: 0.23
+Nodes (24): AppSettings, GlassWallRoot(), Bundle, MainActivity, AppleGlassBackdrop(), AppleGlassCard(), AppleGlassDock(), AppleGlassPillButton() (+16 more)
 
 ### Community 8 - "apply_vanta_icons.py"
 Cohesion: 0.70
 Nodes (4): adb(), main(), VantaIcons Theme Park Automator Imports and applies Vanta Glass Icons to One UI…, tap()
 
-### Community 9 - "SyncCoordinator"
-Cohesion: 0.14
-Nodes (13): CropMode, CENTER_CROP, SMART_WIDE, WallpaperTarget, BOTH, HOME, LOCK, Result (+5 more)
+### Community 9 - "MacSyncClient"
+Cohesion: 0.27
+Nodes (3): MacStatus, MacSyncClient, NsdManager
 
 ### Community 10 - "WallpaperRepository"
-Cohesion: 0.17
-Nodes (7): AppSettings, WallpaperItem, Bitmap, StateFlow, WallpaperRepository, DeterministicSyncEngine, LruCache
+Cohesion: 0.18
+Nodes (6): WallpaperItem, Bitmap, StateFlow, WallpaperRepository, DeterministicSyncEngine, LruCache
 
 ### Community 11 - "WallpaperSyncService"
-Cohesion: 0.18
-Nodes (10): SyncMode, AUTO_SHUFFLE, MAC_LIVE_SYNC, MANUAL, Intent, WallpaperSyncService, IBinder, Job (+2 more)
+Cohesion: 0.26
+Nodes (6): Intent, WallpaperSyncService, IBinder, Job, Notification, Service
 
-### Community 12 - "MacSyncClient"
-Cohesion: 0.21
-Nodes (5): Application, MacStatus, GlassWallApp, MacSyncClient, NsdManager
+### Community 12 - "SyncCoordinator"
+Cohesion: 0.10
+Nodes (19): CropMode, CENTER_CROP, SMART_WIDE, SyncMode, AUTO_SHUFFLE, MAC_LIVE_SYNC, MANUAL, WallpaperTarget (+11 more)
 
 ### Community 13 - "mac_sync_server.py"
 Cohesion: 0.24
@@ -142,9 +142,9 @@ Nodes (3): gradlew script, die(), warn()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `GlassWallApp` connect `MacSyncClient` to `MainActivity.kt`, `SyncCoordinator`, `WallpaperRepository`, `WallpaperSyncService`, `WallpaperSyncWorker`, `BootReceiver.kt`?**
+- **Why does `GlassWallApp` connect `SyncCoordinator` to `MainActivity.kt`, `MacSyncClient`, `WallpaperRepository`, `WallpaperSyncService`, `WallpaperSyncWorker`, `BootReceiver.kt`?**
   _High betweenness centrality (0.139) - this node is a cross-community bridge._
-- **Why does `WallpaperRepository` connect `WallpaperRepository` to `SyncCoordinator`, `MacSyncClient`, `MainActivity.kt`?**
+- **Why does `WallpaperRepository` connect `WallpaperRepository` to `MacSyncClient`, `SyncCoordinator`, `MainActivity.kt`?**
   _High betweenness centrality (0.134) - this node is a cross-community bridge._
 - **Why does `WallpaperItem` connect `WallpaperRepository` to `SyncCoordinator`, `MainActivity.kt`?**
   _High betweenness centrality (0.060) - this node is a cross-community bridge._
@@ -153,4 +153,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Samsung Galaxy Customizations Visuals (One UI 6 / Android 14)` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
 - **Should `SyncCoordinator` be split into smaller, more focused modules?**
-  _Cohesion score 0.13666666666666666 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10338680926916222 - nodes in this community are weakly interconnected._

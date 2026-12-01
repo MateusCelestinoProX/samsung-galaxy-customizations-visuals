@@ -46,14 +46,14 @@ Aplicativo nativo Kotlin + Jetpack Compose (`com.mateus.glasswallsync`) com **79
 - **Interface Apple Liquid Glass:** Fundo desfocado ao vivo (`blur(56.dp)` do wallpaper ativo), cartões translúcidos com borda especular (`AppleGlassCard`), dock flutuante em pílula e controles de vidro em Português Brasil.
 - **Sync ao Vivo macOS ↔ Android:** Ponte Python + Bonjour (`_wallpaperglass._tcp`) na porta `8765` monitorando por `st_atime` o wallpaper exibido pelo `WallpaperImageExtension` do macOS, com fallback determinístico offline e rotação dinâmica configurável.
 - **Motor Anti-OOM:** Decodificação adaptativa em `ARGB_8888` para `1440×3088` (Tela Inicial, Bloqueio ou Ambas), suportando inclusive imagens 8K/10K (`10800×7200`).
-- **Localização:** `apps/glasswall-sync/` (código-fonte Android completo, manifesto, 79 mídias e `mac-companion/`).
+- **Localização:** `android-wallpaper-mac-os/` (código-fonte Android completo, manifesto, 79 mídias e `mac-companion/`).
 
 ```bash
 # Iniciar ponte macOS (porta 8765 + Bonjour)
-python3 apps/glasswall-sync/mac-companion/mac_sync_server.py
+python3 android-wallpaper-mac-os/mac-companion/mac_sync_server.py
 
 # Compilar APK Debug
-cd apps/glasswall-sync && ./gradlew assembleDebug
+cd android-wallpaper-mac-os && ./gradlew assembleDebug
 ```
 
 ---
@@ -106,6 +106,11 @@ python3 themes/vanta-pro/scripts/cleanup_themes.py
 samsung-galaxy-customizations-visuals/
 ├── README.md                              # Documentação mestre completa
 ├── .gitignore
+├── .gitattributes                         # Git LFS para assets > 100 MB
+├── android-wallpaper-mac-os/              # App Android GlassWall Sync + 79 wallpapers UHD + ponte macOS
+│   ├── app/src/main/assets/wallpapers/    # 79 papéis de parede originais embutidos
+│   ├── app/src/main/java/                 # UI Apple Liquid Glass (Compose) + Sync Engine
+│   └── mac-companion/                     # Ponte HTTP + Bonjour para sincronização ao vivo com macOS
 └── themes/
     └── vanta-pro/
         ├── vanta_pro_config.json          # Especificação JSON completa do tema
