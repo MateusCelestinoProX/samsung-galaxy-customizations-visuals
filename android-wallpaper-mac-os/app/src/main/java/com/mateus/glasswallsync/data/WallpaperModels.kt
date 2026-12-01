@@ -5,9 +5,17 @@ enum class SyncMode(val label: String, val subtitle: String) {
         label = "Sincronizado ao Mac",
         subtitle = "Espelha ao vivo o papel de parede da tela do macOS"
     ),
+    SEQUENTIAL(
+        label = "Sequencial (1 → 79)",
+        subtitle = "Avança em ordem contínua por toda a coleção"
+    ),
     AUTO_SHUFFLE(
         label = "Aleatório Dinâmico",
-        subtitle = "Alterna automaticamente entre os 79 wallpapers embutidos"
+        subtitle = "Alterna em ordem aleatória sem repetição imediata"
+    ),
+    ULTRA_HD_ONLY(
+        label = "Curadoria 5K / 8K / 10K",
+        subtitle = "Rotaciona apenas os wallpapers de altíssima resolução"
     ),
     MANUAL(
         label = "Manual",
@@ -48,10 +56,13 @@ data class WallpaperItem(
             val mb = sizeBytes / (1024.0 * 1024.0)
             return if (mb >= 10.0) String.format("%.0f MB", mb) else String.format("%.1f MB", mb)
         }
+
+    val isUltraHd: Boolean
+        get() = badge in setOf("5K", "6K", "8K", "10K")
 }
 
 data class AppSettings(
-    val syncMode: SyncMode = SyncMode.MAC_LIVE_SYNC,
+    val syncMode: SyncMode = SyncMode.SEQUENTIAL,
     val target: WallpaperTarget = WallpaperTarget.BOTH,
     val cropMode: CropMode = CropMode.CENTER_CROP,
     val intervalSeconds: Int = 60,
@@ -60,6 +71,7 @@ data class AppSettings(
     val autoStartService: Boolean = true,
     val deterministicFallback: Boolean = true,
     val currentWallpaperFilename: String = "",
+    val sequentialIndex: Int = 0,
     val lastSyncTimestampMs: Long = 0L
 )
 

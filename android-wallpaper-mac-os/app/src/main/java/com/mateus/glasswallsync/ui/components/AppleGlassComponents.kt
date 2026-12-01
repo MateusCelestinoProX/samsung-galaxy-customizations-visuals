@@ -434,23 +434,25 @@ fun AppleGlassDock(
                             } else Modifier
                         )
                         .clickable { onSelect(index) }
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                        .padding(horizontal = 13.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     Icon(
                         imageVector = tab.icon,
                         contentDescription = tab.label,
                         tint = if (isSelected) Color.White else GlassColors.TextTertiary,
-                        modifier = Modifier.size(19.dp)
+                        modifier = Modifier.size(18.dp)
                     )
                     if (isSelected) {
                         Text(
                             text = tab.label,
                             style = MaterialTheme.typography.labelMedium.copy(
                                 color = Color.White,
-                                fontWeight = FontWeight.SemiBold
-                            )
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 12.sp
+                            ),
+                            maxLines = 1
                         )
                     }
                 }

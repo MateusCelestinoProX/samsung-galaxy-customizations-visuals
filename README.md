@@ -40,11 +40,16 @@ O tema definitivo para telas Dynamic AMOLED 2X. Focado em consumo zero de energi
 
 ---
 
-### 3. `GlassWall Sync` (App Android Nativo Apple Full Glassmorphism + Ponte macOS)
-Aplicativo nativo Kotlin + Jetpack Compose (`com.mateus.glasswallsync`) com **79 papéis de parede UHD/4K/5K/6K/8K/10K** (`717 MB`) embutidos diretamente em `assets/wallpapers/` e sincronização automática em tempo real com a tela do macOS (`~/Documents/wallpaper`).
+### 3. `GlassWall Sync` (App Android Nativo Apple Full Glassmorphism + Ponte macOS + Icon Packs 12h)
+Aplicativo nativo Kotlin + Jetpack Compose (`com.mateus.glasswallsync`) com **79 papéis de parede UHD/4K/5K/6K/8K/10K** (`717 MB`) embutidos diretamente em `assets/wallpapers/` e motor completo de rotação de wallpapers e pacotes de ícones.
 
 - **Interface Apple Liquid Glass:** Fundo desfocado ao vivo (`blur(56.dp)` do wallpaper ativo), cartões translúcidos com borda especular (`AppleGlassCard`), dock flutuante em pílula e controles de vidro em Português Brasil.
-- **Sync ao Vivo macOS ↔ Android:** Ponte Python + Bonjour (`_wallpaperglass._tcp`) na porta `8765` monitorando por `st_atime` o wallpaper exibido pelo `WallpaperImageExtension` do macOS, com fallback determinístico offline e rotação dinâmica configurável.
+- **Modos de Wallpaper Flexíveis:**
+  - `Sincronizado ao Mac` (espelha ao vivo a tela do macOS via ponte Python + Bonjour `_wallpaperglass._tcp` na porta `8765`, com fallback autônomo).
+  - `Sequencial (1 → 79)` (avança em ordem contínua preservando progresso).
+  - `Aleatório Dinâmico` (rotação sem repetição imediata).
+  - `Curadoria 5K / 8K / 10K` (somente mídias ultra-HD) e `Manual`.
+- **Rotação Automática de Icon Packs a cada 12h:** Descobre pacotes instalados (`Icon Pack Studio`, `Vanta Glass Icons`, `Samsung Themes`, `Good Lock Theme Park`), permite cadastrar perfis salvos e rotaciona via `WorkManager` a cada **12h** (sequencial ou aleatório), aplicando via Ponte Mac ADB, `IconPackAccessibilityService` no dispositivo ou notificação direta.
 - **Motor Anti-OOM:** Decodificação adaptativa em `ARGB_8888` para `1440×3088` (Tela Inicial, Bloqueio ou Ambas), suportando inclusive imagens 8K/10K (`10800×7200`).
 - **Localização:** `android-wallpaper-mac-os/` (código-fonte Android completo, manifesto, 79 mídias e `mac-companion/`).
 

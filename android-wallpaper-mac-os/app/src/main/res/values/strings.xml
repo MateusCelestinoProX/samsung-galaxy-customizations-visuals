@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">GlassWall Sync</string>
     <string name="sync_channel_name">Sincronização Mac &amp; Wallpapers</string>
-    <string name="sync_channel_desc">Mantém o papel de parede sincronizado com o macOS em segundo plano</string>
+    <string name="sync_channel_desc">Mantém o papel de parede sincronizado em segundo plano</string>
+    <string name="accessibility_service_label">GlassWall Auto-Ícones (12h)</string>
+    <string name="accessibility_service_desc">Automatiza a aplicação de pacotes de ícones no Samsung Themes e Good Lock Theme Park a cada 12 horas.</string>
 </resources>

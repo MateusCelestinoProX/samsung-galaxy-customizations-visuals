@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesomeMosaic
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.Tune
@@ -41,11 +42,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.mateus.glasswallsync.data.WallpaperItem
+import com.mateus.glasswallsync.iconpack.IconPackRotationWorker
 import com.mateus.glasswallsync.ui.components.AppleGlassBackdrop
 import com.mateus.glasswallsync.ui.components.AppleGlassDock
 import com.mateus.glasswallsync.ui.components.AppleGlassSurface
 import com.mateus.glasswallsync.ui.components.DockTab
 import com.mateus.glasswallsync.ui.screens.GalleryScreen
+import com.mateus.glasswallsync.ui.screens.IconPacksScreen
 import com.mateus.glasswallsync.ui.screens.SettingsScreen
 import com.mateus.glasswallsync.ui.screens.SyncHomeScreen
 import com.mateus.glasswallsync.ui.screens.WallpaperPreviewDialog
@@ -91,6 +94,9 @@ private fun GlassWallRoot(app: GlassWallApp) {
     val macStatus by app.repository.macStatus.collectAsState()
     val syncLogs by app.repository.syncLog.collectAsState()
     val isApplying by app.coordinator.isApplying.collectAsState()
+    val iconPacks by app.iconPackRepository.packs.collectAsState()
+    val iconSettings by app.iconPackRepository.settings.collectAsState()
+    val iconLogs by app.iconPackRepository.logs.collectAsState()
 
     var selectedTab by remember { mutableIntStateOf(0) }
     var previewItem by remember { mutableStateOf<WallpaperItem?>(null) }
@@ -121,7 +127,8 @@ private fun GlassWallRoot(app: GlassWallApp) {
         listOf(
             DockTab(0, "Sincronia", Icons.Rounded.Sync),
             DockTab(1, "Galeria", Icons.Rounded.AutoAwesomeMosaic),
-            DockTab(2, "Ajustes", Icons.Rounded.Tune)
+            DockTab(2, "Ícones", Icons.Rounded.Apps),
+            DockTab(3, "Ajustes", Icons.Rounded.Tune)
         )
     }
 
@@ -159,10 +166,11 @@ private fun GlassWallRoot(app: GlassWallApp) {
                             onSyncNow = {
                                 scope.launch {
                                     app.coordinator.syncTick(forceApply = true)
-                                    toastMessage = if (app.repository.macStatus.value.connected) {
-                                        "Sincronizado com o Mac!"
-                                    } else {
-                                        "Wallpaper aplicado no modo autônomo"
+                                    toastMessage = when (settings.syncMode) {
+                                        com.mateus.glasswallsync.data.SyncMode.MAC_LIVE_SYNC ->
+                                            if (app.repository.macStatus.value.connected) "Sincronizado com o Mac!"
+                                            else "Aplicado no modo autônomo"
+                                        else -> "Aplicado (${settings.syncMode.label})"
                                     }
                                 }
                             },
@@ -189,6 +197,63 @@ private fun GlassWallRoot(app: GlassWallApp) {
                             activeFilename = activeItem?.filename.orEmpty(),
                             repository = app.repository,
                             onSelectItem = { item -> previewItem = item }
+                        )
+
+                        2 -> IconPacksScreen(
+                            packs = iconPacks,
+                            settings = iconSettings,
+                            logs = iconLogs,
+                            repository = app.iconPackRepository,
+                            onToggleAutoRotate = { enabled ->
+                                app.iconPackRepository.updateSettings { it.copy(autoRotateEnabled = enabled) }
+                                if (enabled) {
+                                    IconPackRotationWorker.schedule(app, iconSettings.intervalHours, replace = true)
+                                } else {
+                                    IconPackRotationWorker.cancel(app)
+                                }
+                            },
+                            onSelectIntervalHours = { hours ->
+                                app.iconPackRepository.updateSettings { it.copy(intervalHours = hours) }
+                                if (iconSettings.autoRotateEnabled) {
+                                    IconPackRotationWorker.schedule(app, hours, replace = true)
+                                }
+                                toastMessage = "Troca de ícones definida para cada ${hours}h"
+                            },
+                            onSelectRotationMode = { mode ->
+                                app.iconPackRepository.updateSettings { it.copy(rotationMode = mode) }
+                            },
+                            onToggleMacAdb = { enabled ->
+                                app.iconPackRepository.updateSettings { it.copy(useMacAdbBridge = enabled) }
+                            },
+                            onRotateNow = {
+                                scope.launch {
+                                    val res = app.iconPackApplier.rotateAndApplyNext("Troca Manual")
+                                    toastMessage = res.fold(
+                                        onSuccess = { "Icon Pack: ${it.name}" },
+                                        onFailure = { "Erro: ${it.message}" }
+                                    )
+                                }
+                            },
+                            onApplyPack = { entry ->
+                                scope.launch {
+                                    val res = app.iconPackApplier.applyEntry(entry, "Aplicado")
+                                    toastMessage = res.getOrElse { "Erro: ${it.message}" }
+                                }
+                            },
+                            onToggleQueue = { id ->
+                                app.iconPackRepository.togglePackInQueue(id)
+                            },
+                            onAddCustomPack = { name, src ->
+                                app.iconPackRepository.addCustomPack(name, src)
+                                toastMessage = "$name adicionado à fila 12h"
+                            },
+                            onRemoveCustomPack = { id ->
+                                app.iconPackRepository.removeCustomPack(id)
+                            },
+                            onRefreshCatalog = {
+                                app.iconPackRepository.refreshCatalog()
+                                toastMessage = "Catálogo de ícones atualizado"
+                            }
                         )
 
                         else -> SettingsScreen(

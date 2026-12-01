@@ -205,6 +205,39 @@ class MacSyncClient(
         }
     }
 
+    suspend fun applyIconPackOnMac(
+        packName: String,
+        packageName: String,
+        source: String
+    ): Boolean = withContext(Dispatchers.IO) {
+        val endpoint = lastWorkingEndpoint ?: repository.settings.value.macHost
+        if (endpoint.isBlank()) return@withContext false
+        var conn: HttpURLConnection? = null
+        try {
+            val payload = JSONObject()
+                .put("pack_name", packName)
+                .put("package_name", packageName)
+                .put("source", source)
+                .toString()
+                .toByteArray(Charsets.UTF_8)
+            val url = URL("http://${normalizeEndpoint(endpoint)}/api/icon-pack/apply")
+            conn = (url.openConnection() as HttpURLConnection).apply {
+                connectTimeout = 2000
+                readTimeout = 8000
+                requestMethod = "POST"
+                doOutput = true
+                setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                setFixedLengthStreamingMode(payload.size)
+            }
+            conn.outputStream.use { it.write(payload) }
+            conn.responseCode in 200..299
+        } catch (_: Exception) {
+            false
+        } finally {
+            conn?.disconnect()
+        }
+    }
+
     private fun normalizeEndpoint(raw: String): String {
         val cleaned = raw.trim()
             .removePrefix("http://")

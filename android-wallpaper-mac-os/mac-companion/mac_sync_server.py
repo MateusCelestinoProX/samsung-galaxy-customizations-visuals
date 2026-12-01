@@ -145,7 +145,79 @@ class BridgeHandler(BaseHTTPRequestHandler):
             )
             return
 
+        if self.path == "/api/icon-pack/apply":
+            length = int(self.headers.get("Content-Length", "0") or "0")
+            body = self.rfile.read(length) if length > 0 else b"{}"
+            try:
+                req = json.loads(body.decode("utf-8"))
+            except Exception:
+                req = {}
+            pack_name = str(req.get("pack_name", "")).strip()
+            package_name = str(req.get("package_name", "")).strip()
+            source = str(req.get("source", "")).strip()
+            applied, detail = apply_icon_pack_via_adb(pack_name, package_name, source)
+            self._send_json(
+                200 if applied else 503,
+                {"ok": applied, "pack_name": pack_name, "detail": detail},
+            )
+            return
+
         self._send_json(404, {"ok": False, "error": "Not found"})
+
+
+def find_connected_adb_device() -> str:
+    try:
+        out = subprocess.check_output(["adb", "devices"], text=True, timeout=3)
+        for line in out.splitlines()[1:]:
+            parts = line.strip().split()
+            if len(parts) >= 2 and parts[1] == "device":
+                return parts[0]
+    except Exception:
+        pass
+    return ""
+
+
+def apply_icon_pack_via_adb(pack_name: str, package_name: str, source: str) -> tuple[bool, str]:
+    serial = find_connected_adb_device()
+    if not serial:
+        return False, "No ADB device connected"
+
+    # Try matching installed Samsung Theme / ThemePark overlay first
+    try:
+        overlays = subprocess.check_output(
+            ["adb", "-s", serial, "shell", "cmd overlay list"],
+            text=True,
+            timeout=5,
+        )
+        needle = pack_name.lower().replace(" ", "")
+        for line in overlays.splitlines():
+            clean = line.strip().lstrip("[x] ").strip()
+            if ("icon" in clean.lower() or "themepark" in clean.lower()) and needle and needle in clean.lower().replace(" ", ""):
+                subprocess.run(
+                    ["adb", "-s", serial, "shell", f"cmd overlay enable --user 0 {clean}"],
+                    check=False,
+                    timeout=5,
+                )
+                return True, f"Overlay enabled: {clean}"
+    except Exception:
+        pass
+
+    # If Theme Park / Samsung Themes is targeted, trigger its activity directly via ADB
+    target_pkg = "com.samsung.android.themedesigner"
+    if source == "SAMSUNG_THEMES":
+        target_pkg = "com.samsung.android.themestore"
+    elif source == "ICON_PACK_STUDIO" and package_name:
+        target_pkg = package_name
+
+    res = subprocess.run(
+        ["adb", "-s", serial, "shell", f"monkey -p {target_pkg} -c android.intent.category.LAUNCHER 1"],
+        capture_output=True,
+        text=True,
+        timeout=6,
+    )
+    if res.returncode == 0:
+        return True, f"Launched {target_pkg} for {pack_name}"
+    return False, res.stderr.strip() or "ADB launch failed"
 
 
 def main() -> None:

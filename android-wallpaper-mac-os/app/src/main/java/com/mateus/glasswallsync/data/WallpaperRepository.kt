@@ -211,6 +211,7 @@ class WallpaperRepository(private val context: Context) {
             autoStartService = prefs.getBoolean("autoStartService", true),
             deterministicFallback = prefs.getBoolean("deterministicFallback", true),
             currentWallpaperFilename = prefs.getString("currentWallpaperFilename", "") ?: "",
+            sequentialIndex = prefs.getInt("sequentialIndex", 0),
             lastSyncTimestampMs = prefs.getLong("lastSyncTimestampMs", 0L)
         )
     }
@@ -226,6 +227,7 @@ class WallpaperRepository(private val context: Context) {
             .putBoolean("autoStartService", s.autoStartService)
             .putBoolean("deterministicFallback", s.deterministicFallback)
             .putString("currentWallpaperFilename", s.currentWallpaperFilename)
+            .putInt("sequentialIndex", s.sequentialIndex)
             .putLong("lastSyncTimestampMs", s.lastSyncTimestampMs)
             .apply()
     }

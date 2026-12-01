@@ -61,15 +61,41 @@ class SyncCoordinator(
                 }
             }
 
+            SyncMode.SEQUENTIAL -> {
+                val elapsedSec = (System.currentTimeMillis() - settings.lastSyncTimestampMs) / 1000L
+                if (forceApply || settings.lastSyncTimestampMs == 0L || elapsedSec >= settings.intervalSeconds) {
+                    val currentIdx = items.indexOfFirst { it.filename == settings.currentWallpaperFilename }
+                        .takeIf { it >= 0 } ?: settings.sequentialIndex
+                    val nextIdx = (currentIdx + 1) % items.size
+                    val next = items[nextIdx]
+                    repository.updateSettings { it.copy(sequentialIndex = nextIdx) }
+                    applyInternal(next, settings.target, "Sequencial (${nextIdx + 1}/${items.size})")
+                }
+            }
+
             SyncMode.AUTO_SHUFFLE -> {
                 val elapsedSec = (System.currentTimeMillis() - settings.lastSyncTimestampMs) / 1000L
-                if (forceApply || elapsedSec >= settings.intervalSeconds) {
+                if (forceApply || settings.lastSyncTimestampMs == 0L || elapsedSec >= settings.intervalSeconds) {
                     val next = DeterministicSyncEngine.pickRandomNext(
                         items,
                         settings.currentWallpaperFilename
                     )
                     if (next != null) {
                         applyInternal(next, settings.target, "Aleatório Dinâmico")
+                    }
+                }
+            }
+
+            SyncMode.ULTRA_HD_ONLY -> {
+                val elapsedSec = (System.currentTimeMillis() - settings.lastSyncTimestampMs) / 1000L
+                if (forceApply || settings.lastSyncTimestampMs == 0L || elapsedSec >= settings.intervalSeconds) {
+                    val pool = items.filter { it.isUltraHd }.ifEmpty { items }
+                    val next = DeterministicSyncEngine.pickRandomNext(
+                        pool,
+                        settings.currentWallpaperFilename
+                    )
+                    if (next != null) {
+                        applyInternal(next, settings.target, "Curadoria ${next.badge}")
                     }
                 }
             }
@@ -90,23 +116,49 @@ class SyncCoordinator(
         item: WallpaperItem,
         target: WallpaperTarget = repository.settings.value.target
     ): Result<Unit> {
+        val idx = repository.wallpapers.value.indexOfFirst { it.filename == item.filename }
+        if (idx >= 0) {
+            repository.updateSettings { it.copy(sequentialIndex = idx) }
+        }
         return applyInternal(item, target, "Aplicado")
     }
 
     suspend fun skipNext() {
         val items = repository.wallpapers.value
+        if (items.isEmpty()) return
         val settings = repository.settings.value
-        if (settings.syncMode == SyncMode.MAC_LIVE_SYNC && repository.macStatus.value.connected) {
-            val advanced = macClient.requestMacNext()
-            if (advanced) {
-                kotlinx.coroutines.delay(400)
-                syncTick(forceApply = true)
-                return
+        when (settings.syncMode) {
+            SyncMode.MAC_LIVE_SYNC -> {
+                if (repository.macStatus.value.connected) {
+                    val advanced = macClient.requestMacNext()
+                    if (advanced) {
+                        kotlinx.coroutines.delay(400)
+                        syncTick(forceApply = true)
+                        return
+                    }
+                }
+                val next = DeterministicSyncEngine.pickRandomNext(items, settings.currentWallpaperFilename)
+                if (next != null) applyInternal(next, settings.target, "Próximo Aleatório")
             }
-        }
-        val next = DeterministicSyncEngine.pickRandomNext(items, settings.currentWallpaperFilename)
-        if (next != null) {
-            applyInternal(next, settings.target, "Próximo Aleatório")
+
+            SyncMode.SEQUENTIAL -> {
+                val currentIdx = items.indexOfFirst { it.filename == settings.currentWallpaperFilename }
+                    .takeIf { it >= 0 } ?: settings.sequentialIndex
+                val nextIdx = (currentIdx + 1) % items.size
+                repository.updateSettings { it.copy(sequentialIndex = nextIdx) }
+                applyInternal(items[nextIdx], settings.target, "Sequencial (${nextIdx + 1}/${items.size})")
+            }
+
+            SyncMode.ULTRA_HD_ONLY -> {
+                val pool = items.filter { it.isUltraHd }.ifEmpty { items }
+                val next = DeterministicSyncEngine.pickRandomNext(pool, settings.currentWallpaperFilename)
+                if (next != null) applyInternal(next, settings.target, "Curadoria ${next.badge}")
+            }
+
+            SyncMode.AUTO_SHUFFLE, SyncMode.MANUAL -> {
+                val next = DeterministicSyncEngine.pickRandomNext(items, settings.currentWallpaperFilename)
+                if (next != null) applyInternal(next, settings.target, "Próximo Aleatório")
+            }
         }
     }
 
@@ -129,6 +181,14 @@ class SyncCoordinator(
     }
 
     fun ensureBackgroundSyncRunning() {
+        val iconApp = context.applicationContext as? com.mateus.glasswallsync.GlassWallApp
+        if (iconApp?.iconPackRepository?.settings?.value?.autoRotateEnabled == true) {
+            val hours = iconApp.iconPackRepository.settings.value.intervalHours
+            com.mateus.glasswallsync.iconpack.IconPackRotationWorker.schedule(context, hours)
+        } else {
+            com.mateus.glasswallsync.iconpack.IconPackRotationWorker.cancel(context)
+        }
+
         val settings = repository.settings.value
         if (settings.syncMode == SyncMode.MANUAL || !settings.autoStartService) {
             stopForegroundService()

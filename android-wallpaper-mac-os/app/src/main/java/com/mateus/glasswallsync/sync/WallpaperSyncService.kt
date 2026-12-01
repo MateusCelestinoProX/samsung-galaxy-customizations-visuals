@@ -78,14 +78,19 @@ class WallpaperSyncService : Service() {
                             "Ao vivo com Mac • ${activeItem?.title ?: "Pronto"}"
                         settings.syncMode == SyncMode.MAC_LIVE_SYNC ->
                             "Modo Autônomo • ${activeItem?.title ?: "Aguardando Mac"}"
+                        settings.syncMode == SyncMode.SEQUENTIAL ->
+                            "Sequencial • ${activeItem?.title ?: "79 Wallpapers"}"
+                        settings.syncMode == SyncMode.ULTRA_HD_ONLY ->
+                            "Curadoria UHD • ${activeItem?.title ?: "5K/8K"}"
                         else ->
-                            "Dinâmico • ${activeItem?.title ?: "79 Wallpapers"}"
+                            "Aleatório • ${activeItem?.title ?: "79 Wallpapers"}"
                     }
                     updateNotification(statusText)
 
                     val delayMs = when (settings.syncMode) {
                         SyncMode.MAC_LIVE_SYNC -> if (macConnected) 4_000L else 10_000L
-                        SyncMode.AUTO_SHUFFLE -> 15_000L
+                        SyncMode.SEQUENTIAL, SyncMode.AUTO_SHUFFLE, SyncMode.ULTRA_HD_ONLY ->
+                            (settings.intervalSeconds.coerceAtLeast(10) * 1000L).coerceAtMost(15_000L)
                         SyncMode.MANUAL -> 30_000L
                     }
                     delay(delayMs)
