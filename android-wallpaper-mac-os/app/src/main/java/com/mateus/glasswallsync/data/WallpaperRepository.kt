@@ -216,7 +216,8 @@ class WallpaperRepository(private val context: Context) {
             shaderId = prefs.getString("shaderId", "galaxybits") ?: "galaxybits",
             shaderSpeedSec = prefs.getInt("shaderSpeedSec", 10).coerceIn(3, 60),
             shaderBlurPx = prefs.getInt("shaderBlurPx", 0).coerceIn(0, 25),
-            shaderDimPercent = prefs.getInt("shaderDimPercent", 30).coerceIn(0, 90)
+            shaderDimPercent = prefs.getInt("shaderDimPercent", 15).coerceIn(0, 90),
+            smoothTransition = prefs.getBoolean("smoothTransition", true)
         )
     }
 
@@ -237,6 +238,7 @@ class WallpaperRepository(private val context: Context) {
             .putInt("shaderSpeedSec", s.shaderSpeedSec)
             .putInt("shaderBlurPx", s.shaderBlurPx)
             .putInt("shaderDimPercent", s.shaderDimPercent)
+            .putBoolean("smoothTransition", s.smoothTransition)
             .apply()
     }
 }

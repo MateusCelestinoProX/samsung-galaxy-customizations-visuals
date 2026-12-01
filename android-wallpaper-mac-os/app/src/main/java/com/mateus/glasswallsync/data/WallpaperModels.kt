@@ -76,7 +76,8 @@ data class AppSettings(
     val shaderId: String = "galaxybits",
     val shaderSpeedSec: Int = 10,
     val shaderBlurPx: Int = 0,
-    val shaderDimPercent: Int = 30
+    val shaderDimPercent: Int = 15,
+    val smoothTransition: Boolean = true
 )
 
 data class MacStatus(

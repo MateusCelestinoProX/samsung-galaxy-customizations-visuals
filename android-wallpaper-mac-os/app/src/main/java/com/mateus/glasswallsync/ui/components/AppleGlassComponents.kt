@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -210,20 +211,25 @@ fun WallpaperImageAsync(
     contentScale: ContentScale = ContentScale.Crop,
     modifier: Modifier = Modifier
 ) {
-    var bitmap by remember(item.filename, reqWidth, reqHeight, cachePrefix) {
-        mutableStateOf<Bitmap?>(null)
+    // Keeps previous decoded bitmap visible while decoding next -> silky zero-flicker crossfade
+    var rendered by remember(reqWidth, reqHeight, cachePrefix) {
+        mutableStateOf<Pair<String, Bitmap>?>(null)
     }
 
     LaunchedEffect(item.filename, reqWidth, reqHeight, cachePrefix) {
-        bitmap = repository.loadScaledBitmap(item, reqWidth, reqHeight, cachePrefix)
+        val loaded = repository.loadScaledBitmap(item, reqWidth, reqHeight, cachePrefix)
+        if (loaded != null) {
+            rendered = item.filename to loaded
+        }
     }
 
     Crossfade(
-        targetState = bitmap,
-        animationSpec = tween(220),
+        targetState = rendered,
+        animationSpec = tween(durationMillis = 750),
         modifier = modifier,
-        label = "wallpaperFade"
-    ) { bmp ->
+        label = "wallpaperSmoothCrossfade"
+    ) { state ->
+        val bmp = state?.second
         if (bmp != null && !bmp.isRecycled) {
             Image(
                 bitmap = bmp.asImageBitmap(),
@@ -257,12 +263,13 @@ fun AppleGlassDock(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color(0xD8050507))
+            .background(Color(0x3D040406))
     ) {
         HorizontalDivider(thickness = 0.5.dp, color = GlassColors.Hairline)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .navigationBarsPadding()
                 .padding(horizontal = 8.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically

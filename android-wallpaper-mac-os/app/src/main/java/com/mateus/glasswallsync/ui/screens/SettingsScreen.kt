@@ -68,6 +68,7 @@ fun SettingsScreen(
     onToggleAutoDiscovery: (Boolean) -> Unit,
     onToggleAutoService: (Boolean) -> Unit,
     onToggleDeterministicFallback: (Boolean) -> Unit,
+    onToggleSmoothTransition: (Boolean) -> Unit,
     onSelectInterval: (Int) -> Unit,
     onSelectCropMode: (CropMode) -> Unit,
     onTestMacConnection: () -> Unit,
@@ -246,6 +247,12 @@ fun SettingsScreen(
                     label = "Fallback offline",
                     checked = settings.deterministicFallback,
                     onCheckedChange = onToggleDeterministicFallback
+                )
+                HorizontalDivider(thickness = 0.5.dp, color = GlassColors.Hairline)
+                MinimalSwitchRow(
+                    label = "Transição suave entre wallpapers",
+                    checked = settings.smoothTransition,
+                    onCheckedChange = onToggleSmoothTransition
                 )
             }
         }

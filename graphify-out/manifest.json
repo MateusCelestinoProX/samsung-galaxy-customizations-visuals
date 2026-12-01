@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796146229.605031,
-    "seen": 1796146260.95963,
-    "ast_hash": "457776f58bd99d00ca78b04c11550191",
+    "mtime": 1796147960.9493709,
+    "seen": 1796148112.616449,
+    "ast_hash": "fe18995edb2383879f4b27c09d32eed8",
     "semantic_hash": ""
   },
   "themes/vanta-pro/docs/ARCHITECTURE.md": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/build.gradle.kts": {
-    "mtime": 1796145416.901218,
-    "seen": 1796146260.9594471,
-    "ast_hash": "8ed31a8ffa7fd1e2bb56076d1e632d73",
+    "mtime": 1796147643.5085912,
+    "seen": 1796148112.616155,
+    "ast_hash": "dd7fb63793d54d07af2092b8e6712087",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/assets/wallpaper_manifest.json": {
@@ -108,21 +108,21 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt": {
-    "mtime": 1796145492.1836598,
-    "seen": 1796146260.959497,
-    "ast_hash": "05b2902c9c86755ee1175d4a16930daf",
+    "mtime": 1796147638.184792,
+    "seen": 1796148112.616197,
+    "ast_hash": "9432d6d1c709b63d45f2b8af09acc3cf",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperModels.kt": {
-    "mtime": 1796145441.27785,
-    "seen": 1796146260.959506,
-    "ast_hash": "4022d80340e04f6ddb49cefed71e04aa",
+    "mtime": 1796147631.107393,
+    "seen": 1796148112.6162062,
+    "ast_hash": "ef4e6cdbfaf096f4bec2735409c98558",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt": {
-    "mtime": 1796145442.3392782,
-    "seen": 1796146260.95951,
-    "ast_hash": "085bfe4647f6201059e83c89f973de11",
+    "mtime": 1796147632.1570013,
+    "seen": 1796148112.6162088,
+    "ast_hash": "85d8f89bb17c1dface507c88973a5a93",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/BootReceiver.kt": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/components/AppleGlassComponents.kt": {
-    "mtime": 1796145490.1458282,
-    "seen": 1796146260.9595609,
-    "ast_hash": "7c544577db8ecb9c5d027ea571545654",
+    "mtime": 1796147635.490378,
+    "seen": 1796148112.61626,
+    "ast_hash": "6693ae3ed93b5e386be475320aa5ec10",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/SettingsScreen.kt": {
-    "mtime": 1796145491.0054271,
-    "seen": 1796146260.959575,
-    "ast_hash": "9d131867c4231a635f4e99a360ccb800",
+    "mtime": 1796147641.7450552,
+    "seen": 1796148112.6162748,
+    "ast_hash": "1a9d752e84ea60f89f8386f0a32c97bb",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/SyncHomeScreen.kt": {
@@ -186,15 +186,15 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/theme/GlassTheme.kt": {
-    "mtime": 1796145443.3730009,
-    "seen": 1796146260.9595819,
-    "ast_hash": "3900ddce1f74a4b018b936fc7c99a585",
+    "mtime": 1796147563.6751204,
+    "seen": 1796148112.616392,
+    "ast_hash": "d26acdde761ac340739e5e578584d043",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt": {
-    "mtime": 1796086753.0,
-    "seen": 1796141319.2755651,
-    "ast_hash": "f3686eee96c5d178233d08867bbf7b9e",
+    "mtime": 1796147633.212305,
+    "seen": 1796148112.6163971,
+    "ast_hash": "1de94f4f6ce5a8ec455ff36761f5669e",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/build.gradle.kts": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/shader_host.html": {
-    "mtime": 1796145393.9754856,
-    "seen": 1796146260.9596329,
-    "ast_hash": "4b62aca75ed24e9826e916ee5a490fe6",
+    "mtime": 1796147665.7724214,
+    "seen": 1796148112.616452,
+    "ast_hash": "cdb757d2fd6aef642fb79e544a32a6b9",
     "semantic_hash": ""
   }
 }

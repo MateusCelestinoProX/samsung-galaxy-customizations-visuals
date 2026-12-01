@@ -41,10 +41,11 @@ O tema definitivo para telas Dynamic AMOLED 2X. Focado em consumo zero de energi
 ---
 
 ### 3. `GlassWall Sync` (App Android Minimalista + 37 Shaders Binaural Pro + Ponte macOS + Icon Packs 12h)
-Aplicativo nativo Kotlin + Jetpack Compose (`com.mateus.glasswallsync`, v2.1.0) com interface minimalista AMOLED sobre o **motor de 37 Shaders WebGL (`ogl.js` + `webgl-backgrounds.js`) e regras de energia/background do Binaural Pro**, **79 papéis de parede UHD/4K/5K/6K/8K/10K** (`717 MB`) embutidos em `assets/wallpapers/` e rotação de ícones 12h.
+Aplicativo nativo Kotlin + Jetpack Compose (`com.mateus.glasswallsync`, v2.2.0) com interface minimalista translúcida em **100% da tela (incluindo barra inferior e de navegação)** sobre o **motor de 37 Shaders WebGL (`ogl.js` + `webgl-backgrounds.js`) e regras de energia/background do Binaural Pro**, transição suave em crossfade entre papéis de parede (UI e `WallpaperManager`), **79 papéis de parede UHD/4K/5K/6K/8K/10K** (`717 MB`) embutidos em `assets/wallpapers/` e rotação de ícones 12h.
 
-- **Motor de Shaders Binaural Pro:** Todos os 37 shaders (`galaxybits`, `softaurora`, `particles`, `ferrofluid`, `liquidchrome`, `balatro`, `prism`, etc.), DPR adaptativo (`0.6`), controles de `Escurecimento (0–90%)`, `Desfoque (0–25px)`, `Velocidade (3–60s)` e suspensão automática em `ACTION_SCREEN_OFF` / `onPause()` (`0%` GPU/CPU).
-- **APK Compilado no Repositório:** `android-wallpaper-mac-os/release/GlassWallSync-v2.1.0.apk` (rastreado via Git LFS).
+- **Motor de Shaders Binaural Pro:** Todos os 37 shaders (`galaxybits`, `softaurora`, `particles`, `ferrofluid`, `liquidchrome`, `balatro`, `prism`, etc.), DPR adaptativo (`0.6`), controles de `Escurecimento (0–90%)` (padrão `15%`), `Desfoque (0–25px)`, `Velocidade (3–60s)`, suspensão automática com `0%` GPU/CPU em `ACTION_SCREEN_OFF` / `onPause()` / modal aberto e isenção de bateria.
+- **Transição Suave de Wallpapers:** Cross-dissolve progressivo em `WallpaperManager` (`last_applied_wallpaper.jpg` → resolução nativa) + crossfade contínuo na interface sem flash preto.
+- **APK Compilado no Repositório:** `android-wallpaper-mac-os/release/GlassWallSync-v2.2.0.apk` (rastreado via Git LFS).
 - **Modos de Wallpaper Flexíveis:**
   - `Sincronizado ao Mac` (espelha ao vivo a tela do macOS via ponte Python + Bonjour `_wallpaperglass._tcp` na porta `8765`, com fallback autônomo).
   - `Sequencial (1 → 79)` (avança em ordem contínua preservando progresso).

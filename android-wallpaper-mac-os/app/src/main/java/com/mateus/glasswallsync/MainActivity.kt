@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -91,7 +92,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        )
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val granted = ContextCompat.checkSelfPermission(
@@ -355,6 +359,9 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
                             onToggleDeterministicFallback = { enabled ->
                                 app.repository.updateSettings { it.copy(deterministicFallback = enabled) }
                             },
+                            onToggleSmoothTransition = { enabled ->
+                                app.repository.updateSettings { it.copy(smoothTransition = enabled) }
+                            },
                             onSelectInterval = { sec ->
                                 app.repository.updateSettings { it.copy(intervalSeconds = sec) }
                             },
@@ -393,14 +400,12 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
                     }
                 }
 
-                // Minimal Bottom Bar
+                // Minimal Bottom Bar (translucent over full-screen shader, extending seamlessly into navigation bar)
                 AppleGlassDock(
                     tabs = tabs,
                     selectedIndex = selectedTab,
                     onSelect = { selectedTab = it },
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .navigationBarsPadding()
+                    modifier = Modifier.align(Alignment.BottomCenter)
                 )
 
                 // Minimal Feedback Pill

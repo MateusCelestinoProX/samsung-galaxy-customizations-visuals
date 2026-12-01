@@ -12,13 +12,13 @@ import androidx.compose.ui.unit.sp
 object GlassColors {
     val White = Color(0xFFFFFFFF)
     val Black = Color(0xFF000000)
-    val Surface = Color(0x9C08080B)
-    val SurfaceAlt = Color(0xB3121216)
-    val Hairline = Color(0x52FFFFFF)
+    val Surface = Color(0x4D08080C)
+    val SurfaceAlt = Color(0x66121218)
+    val Hairline = Color(0x3DFFFFFF)
 
     val TextPrimary = Color(0xFFFFFFFF)
-    val TextSecondary = Color(0xFFD0D0D6)
-    val TextTertiary = Color(0xFF8E8E95)
+    val TextSecondary = Color(0xFFD8D8DF)
+    val TextTertiary = Color(0xFF9A9AA2)
 
     // Kept for backwards reference compatibility across screens
     val AppleBlue = Color(0xFFFFFFFF)
