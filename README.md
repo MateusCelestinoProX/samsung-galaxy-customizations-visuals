@@ -119,6 +119,8 @@ samsung-galaxy-customizations-visuals/
 │   ├── app/src/main/assets/wallpapers/    # 79 papéis de parede originais embutidos
 │   ├── app/src/main/java/                 # UI Apple Liquid Glass (Compose) + Sync Engine
 │   └── mac-companion/                     # Ponte HTTP + Bonjour para sincronização ao vivo com macOS
+├── system-improvements/                   # Melhorias de sistema, botões, gestos e atalhos (One UI + Good Lock)
+│   └── side-button-and-back-tap-gestures/ # Botão lateral 2x (Câmera), Back-Tap 3x (Gemini) e gesto diagonal off
 └── themes/
     └── vanta-pro/
         ├── vanta_pro_config.json          # Especificação JSON completa do tema

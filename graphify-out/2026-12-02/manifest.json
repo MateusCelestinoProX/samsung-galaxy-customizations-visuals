@@ -1,0 +1,764 @@
+{
+  "themes/vanta-pro/palette.json": {
+    "mtime": 1796140049.0297363,
+    "seen": 1796140132.056401,
+    "ast_hash": "123621f2704be70a95d4cb25dd6f1ed5",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/scripts/apply_vanta_pro.py": {
+    "mtime": 1796140049.0300426,
+    "seen": 1796140132.056407,
+    "ast_hash": "f32e3b5b656cfbb455a15a52dbef8d77",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/scripts/cleanup_themes.py": {
+    "mtime": 1796140049.030144,
+    "seen": 1796140132.0564091,
+    "ast_hash": "cc0054a8bc4b2a8614a1ab24e95819d3",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/scripts/verify_telemetry.py": {
+    "mtime": 1796140049.0302515,
+    "seen": 1796140132.0564108,
+    "ast_hash": "692ad156055197ba97b0b1c4dbe870c0",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/vanta_pro_config.json": {
+    "mtime": 1796140049.0303695,
+    "seen": 1796140132.056413,
+    "ast_hash": "077f70fec4bc1fcc2369595d4b1b513a",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796152378.4772654,
+    "seen": 1796152537.772633,
+    "ast_hash": "d627ce91b8686e8983efee49faabeb30",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/docs/ARCHITECTURE.md": {
+    "mtime": 1796140049.028709,
+    "seen": 1796140132.056416,
+    "ast_hash": "c874c5005fdfbbe46c7f8d138c6b91bc",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/docs/COORDINATES_MAP.md": {
+    "mtime": 1796140049.0288212,
+    "seen": 1796140132.056418,
+    "ast_hash": "950bf3f45da36ea82d830827902fed0f",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/notifications_vantapro_final.png": {
+    "mtime": 1796140049.0247288,
+    "seen": 1796140132.056554,
+    "ast_hash": "db3310fa3b5dfce4c374b1e56e0a1779",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/settings_vantapro_final.png": {
+    "mtime": 1796140049.0271604,
+    "seen": 1796140132.0565581,
+    "ast_hash": "2e5f89776941563b4bc0586326af80cd",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/scripts/apply_vanta_icons.py": {
+    "mtime": 1796140049.0298939,
+    "seen": 1796140132.0564039,
+    "ast_hash": "8359a8e994d8d9f095710c362f3dbc92",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/home_icons_applied.png": {
+    "mtime": 1796140049.0236766,
+    "seen": 1796140132.056552,
+    "ast_hash": "b91e2481efec6bdd9f6de860f14e5abd",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/revanced_icon_pack_studio.png": {
+    "mtime": 1796140049.0261934,
+    "seen": 1796140132.056556,
+    "ast_hash": "c1e4e9447c67312f7c1e3a83d88bd15d",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/assets/theme_park_icons_ui.png": {
+    "mtime": 1796140049.028498,
+    "seen": 1796140132.05656,
+    "ast_hash": "c78f2d194344b4f4d6915bf7614d4981",
+    "semantic_hash": ""
+  },
+  "themes/vanta-pro/iconpack/src/com/vantablack/glass/iconpack/MainActivity.java": {
+    "mtime": 1796140049.029638,
+    "seen": 1796140132.056393,
+    "ast_hash": "15abe2c0e3c633b0c64fe64c79f5983b",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/build.gradle.kts": {
+    "mtime": 1796150634.173706,
+    "seen": 1796152537.77248,
+    "ast_hash": "9748a4cbf58a344b74766750471e4f63",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpaper_manifest.json": {
+    "mtime": 1796086681.0,
+    "seen": 1796141319.275531,
+    "ast_hash": "2fed67edbcce04c03a67172cd4e784c8",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/GlassWallApp.kt": {
+    "mtime": 1796142034.3905792,
+    "seen": 1796142236.959027,
+    "ast_hash": "69937e4ff963a131b7a155208af3ba3a",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/MainActivity.kt": {
+    "mtime": 1796150633.2928264,
+    "seen": 1796152537.7725298,
+    "ast_hash": "283872dcd21b43bd436e4727b05e9a83",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperModels.kt": {
+    "mtime": 1796147631.107393,
+    "seen": 1796148112.6162062,
+    "ast_hash": "ef4e6cdbfaf096f4bec2735409c98558",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/WallpaperRepository.kt": {
+    "mtime": 1796150544.4982555,
+    "seen": 1796152537.772539,
+    "ast_hash": "2c9b635dff74f54dcab514ff8ad6edb7",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/BootReceiver.kt": {
+    "mtime": 1796086794.0,
+    "seen": 1796141319.2755451,
+    "ast_hash": "b1f6a4f4cd838f5d44d711b8467b104b",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/DeterministicSyncEngine.kt": {
+    "mtime": 1796086785.0,
+    "seen": 1796141319.275548,
+    "ast_hash": "a9ec7441e77682b83db1b12096e85610",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/MacSyncClient.kt": {
+    "mtime": 1796150586.3178523,
+    "seen": 1796152537.7725701,
+    "ast_hash": "23fca1d0c324f4ea7ee96b0377295137",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/SyncCoordinator.kt": {
+    "mtime": 1796150587.751143,
+    "seen": 1796152537.7725718,
+    "ast_hash": "d133ba7ddfa4212430a99826d728df14",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncService.kt": {
+    "mtime": 1796150588.834982,
+    "seen": 1796152537.772574,
+    "ast_hash": "be648d2784d03c0392000a0249489db5",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/sync/WallpaperSyncWorker.kt": {
+    "mtime": 1796086788.0,
+    "seen": 1796141319.2755551,
+    "ast_hash": "a35a41c9f975cfa59d4ad329d7eb1745",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/components/AppleGlassComponents.kt": {
+    "mtime": 1796147635.490378,
+    "seen": 1796148112.61626,
+    "ast_hash": "6693ae3ed93b5e386be475320aa5ec10",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/GalleryScreen.kt": {
+    "mtime": 1796150629.8577778,
+    "seen": 1796152537.772584,
+    "ast_hash": "bb76d177e6c8891d610ff7a07d62ef10",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/SettingsScreen.kt": {
+    "mtime": 1796150658.886397,
+    "seen": 1796152537.772589,
+    "ast_hash": "c3792d0858358867b5edd74834cac9b4",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/SyncHomeScreen.kt": {
+    "mtime": 1796143273.183227,
+    "seen": 1796143583.563802,
+    "ast_hash": "7d298868ec91c0118a2e5c77a0db9a7c",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/theme/GlassTheme.kt": {
+    "mtime": 1796147563.6751204,
+    "seen": 1796148112.616392,
+    "ast_hash": "d26acdde761ac340739e5e578584d043",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/WallpaperApplier.kt": {
+    "mtime": 1796150583.1557708,
+    "seen": 1796152537.772597,
+    "ast_hash": "d0782b3fc16b2bff42f4c6be1090a42d",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/build.gradle.kts": {
+    "mtime": 1796086706.0,
+    "seen": 1796141319.275567,
+    "ast_hash": "212e3a76801784f764bece82d6d69d9d",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/gradlew": {
+    "mtime": 1796087046.0,
+    "seen": 1796141319.275569,
+    "ast_hash": "f092910dfa8e47c5a37a452c3f6baf8a",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/mac-companion/mac_sync_server.py": {
+    "mtime": 1796150542.379827,
+    "seen": 1796152537.772604,
+    "ast_hash": "1c34183255c715ad1dd28d36eadeda9c",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/settings.gradle.kts": {
+    "mtime": 1796086705.0,
+    "seen": 1796141319.275573,
+    "ast_hash": "440410b6be5d1433aa6bb8b824215db4",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/'kk.jpg": {
+    "mtime": 1778445128.0,
+    "seen": 1796141319.27563,
+    "ast_hash": "b08c92afff7028e28b553da1b19aaa09",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/1000529119.jpg": {
+    "mtime": 1780675610.0,
+    "seen": 1796141319.2756312,
+    "ast_hash": "967eddbdc8b46323ef630d7a284d5fbc",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/1081217.jpg": {
+    "mtime": 1787960320.0,
+    "seen": 1796141319.2756329,
+    "ast_hash": "70041eb97df4f4860fd5eb8e5f0469be",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/1182542.png": {
+    "mtime": 1795994376.0,
+    "seen": 1796141319.275635,
+    "ast_hash": "e7fb62952dbbbb504319d20af1f7e53a",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/1245907.jpg": {
+    "mtime": 1787960361.0,
+    "seen": 1796141319.275637,
+    "ast_hash": "1b54952c5631f2987cbdac0816f763ed",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/1331354.jpeg": {
+    "mtime": 1787960144.0,
+    "seen": 1796141319.275638,
+    "ast_hash": "de340a3369231c17a2939c55e772560a",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/1332078.jpeg": {
+    "mtime": 1787960333.0,
+    "seen": 1796141319.2756412,
+    "ast_hash": "d85c115094f1c40aa23fc686fc444376",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/1363581.png": {
+    "mtime": 1787960314.0,
+    "seen": 1796141319.2756429,
+    "ast_hash": "8268cff03c375f9fa824ffbd8b915776",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/1365975.png": {
+    "mtime": 1787960337.0,
+    "seen": 1796141319.275659,
+    "ast_hash": "10114430655c54e686e8bc1dd56d5b08",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/8876656.jpg": {
+    "mtime": 1795994247.0,
+    "seen": 1796141319.27566,
+    "ast_hash": "a4f016f3edbac0b0b5d0ef44b3b4d33e",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/alien-romulus-movie-5120x2880-16998.jpg": {
+    "mtime": 1778633350.0,
+    "seen": 1796141319.2756622,
+    "ast_hash": "b967d7cc674085e345cf2297ad2e03c1",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/alps-snow-mountains-5120x2880-25451.jpg": {
+    "mtime": 1778632705.0,
+    "seen": 1796141319.2756639,
+    "ast_hash": "9af0c7950840786ed081c726d1c8affc",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/anonymous-binary-5120x2880-15647.png": {
+    "mtime": 1764072010.0,
+    "seen": 1796141319.2756648,
+    "ast_hash": "45ee57e6e5169ea70022c0fd191d5af4",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/anonymous-hooded-7680x4320-14722.jpg": {
+    "mtime": 1764072244.0,
+    "seen": 1796141319.275667,
+    "ast_hash": "4dda84da8862da81eb0d00ef6e21c65e",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/artemis-ii-nasa-5k-5120x2880-25357.jpg": {
+    "mtime": 1778632715.0,
+    "seen": 1796141319.275669,
+    "ast_hash": "714e870a067bb49255b0e20268772af5",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/beautiful-mountain-lake-background-remix.jpg": {
+    "mtime": 1795994598.0,
+    "seen": 1796141319.27567,
+    "ast_hash": "b7ced3eb64b80cbf73b4b0609d0643a5",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/berserk-eclipse-8192x4608-27650.jpg": {
+    "mtime": 1795994634.0,
+    "seen": 1796141319.275672,
+    "ast_hash": "a195bf07c0c1481a7bc6e73f51c46ac8",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/big-sur-mountains-daylight-blue-sky-macos-big-sur-stock-6016x6016-1476.jpg": {
+    "mtime": 1778444954.0,
+    "seen": 1796141319.2756732,
+    "ast_hash": "80fcd483a75057d6000c21a99dd197fc",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/bleach-thousand-5120x2880-19704.png": {
+    "mtime": 1778633370.0,
+    "seen": 1796141319.2756748,
+    "ast_hash": "602d5a31f5cb843964824afe6267abbb",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/bleach-thousand-5120x2880-24355.png": {
+    "mtime": 1778633366.0,
+    "seen": 1796141319.275677,
+    "ast_hash": "a786adbde55cf4516c00cbbc44630838",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/blue-abstract-flow-5120x2880-25338.jpg": {
+    "mtime": 1778632682.0,
+    "seen": 1796141319.275678,
+    "ast_hash": "86e9a53189948935c74564761f246d0b",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/cerro-torre-5120x2880-25387.jpg": {
+    "mtime": 1778632694.0,
+    "seen": 1796141319.27568,
+    "ast_hash": "dd5e80ffbe2befe0421dd5df2f940917",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/colorful-abstract-5120x2880-25884.jpg": {
+    "mtime": 1778632579.0,
+    "seen": 1796141319.275681,
+    "ast_hash": "5a47d1353308382e62177c5a45e9ef59",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/colorful-floral-5120x2880-25835.jpg": {
+    "mtime": 1778632657.0,
+    "seen": 1796141319.2756832,
+    "ast_hash": "c0b48cc5f851d7c0ee74dcbec32ba3a5",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/coloros-android-10-stock-4680x2160-356.jpg": {
+    "mtime": 1778633029.0,
+    "seen": 1796141319.275685,
+    "ast_hash": "e59e8efd49347541350d5adeea2c9a30",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/daredevil-born-3840x2160-21609.jpg": {
+    "mtime": 1778633339.0,
+    "seen": 1796141319.2756858,
+    "ast_hash": "e4b1b6c429dcecbb42da3168cb774f61",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/doctor-doom-badass-5120x5120-27708.jpg": {
+    "mtime": 1795998235.0,
+    "seen": 1796141319.275688,
+    "ast_hash": "f6fbf1fb27b519a424a4de09aa7b117b",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/el-capitan-yosemite-national-park-mountains-os-x-el-capitan-5120x3200-4010.jpg": {
+    "mtime": 1778444951.0,
+    "seen": 1796141319.275689,
+    "ast_hash": "7d8f84be3bdcf15bab187581d3273792",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/fall-foliage-aerial-5120x2880-25382.jpg": {
+    "mtime": 1778632690.0,
+    "seen": 1796141319.275691,
+    "ast_hash": "78538ca9949352dff0d963a3d5b49f4d",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/floral-pink-moss-5120x2880-25832.jpg": {
+    "mtime": 1778632664.0,
+    "seen": 1796141319.275693,
+    "ast_hash": "d5b110a5e5e65169c7f686c587bed143",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/fluid-art-purple-5120x2880-25909.jpg": {
+    "mtime": 1778632578.0,
+    "seen": 1796141319.275695,
+    "ast_hash": "4d2580f838ae7a6b2947bdd00057999b",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/fluidic-glossy-gradient-background-blue-background-3840x3840-7625.jpg": {
+    "mtime": 1778633049.0,
+    "seen": 1796141319.275696,
+    "ast_hash": "88d06267392a007dfd06757901878612",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/ghostface-mask-5120x2880-25373.png": {
+    "mtime": 1778632709.0,
+    "seen": 1796141319.275698,
+    "ast_hash": "96b31f13d0c7bd0f4cdc78907d84d0a0",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/glen-canyon-utah-united-states-colorado-river-lake-powell-5120x3200-3998.jpg": {
+    "mtime": 1778445163.0,
+    "seen": 1796141319.275699,
+    "ast_hash": "0587b71ab9a3c2ab15176cd1076f2fbf",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/glossy-green-5120x2880-25334.jpg": {
+    "mtime": 1778632699.0,
+    "seen": 1796141319.275701,
+    "ast_hash": "c4127aeb41a58fe885430d90fc7ca7dc",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/glossy-purple-5120x3841-25335.jpg": {
+    "mtime": 1778633045.0,
+    "seen": 1796141319.275702,
+    "ast_hash": "921ef8df18d47fec29550a308fc4a6d9",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/honor-magicpad-3-5120x2880-25342.jpg": {
+    "mtime": 1778632676.0,
+    "seen": 1796141319.2757041,
+    "ast_hash": "02749bd7e697ce688f0cd330b855ec02",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/hot-spring-autumn-dusk-illuminated-traditional-outdoor-7360x4140-6961.jpg": {
+    "mtime": 1778633074.0,
+    "seen": 1796141319.275706,
+    "ast_hash": "d81b1974662a77fc41a477243b42737b",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/itachi-uchiha-moon-5120x2880-25777.jpg": {
+    "mtime": 1778632598.0,
+    "seen": 1796141319.2757068,
+    "ast_hash": "3e20ea8fa78780999ad8142cae55945f",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/japan-artistic-5120x2880-25406.jpg": {
+    "mtime": 1787960426.0,
+    "seen": 1796141319.275709,
+    "ast_hash": "32f85307bd0b43c95bbcb4db6f8e2233",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/lava-red-coloros-stock-4680x2160-362.jpg": {
+    "mtime": 1778633032.0,
+    "seen": 1796141319.2757099,
+    "ast_hash": "173a4fff8734c4bc7d5c81abe6a42248",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/lord-of-the-rings-3840x2160-11941.jpg": {
+    "mtime": 1795998241.0,
+    "seen": 1796141319.275712,
+    "ast_hash": "0e653c653f047a92c64e931390b59c23",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/mac-os-x-lion-lion-black-background-stock-3840x2160-4027.jpg": {
+    "mtime": 1778445158.0,
+    "seen": 1796141319.275713,
+    "ast_hash": "76769195f5129491e495bfbc8fb99ff0",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/macos-big-sur-apple-layers-fluidic-colorful-wwdc-stock-4096x2304-1455.jpg": {
+    "mtime": 1764071896.0,
+    "seen": 1796141319.275715,
+    "ast_hash": "7b8c2b04b19624222d836d4c4ed9284c",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/macos-big-sur-stock-daytime-lone-tree-sedimentary-rocks-6016x6016-3783.jpg": {
+    "mtime": 1764071886.0,
+    "seen": 1796141319.275716,
+    "ast_hash": "e557cb7450f06654c3707a3ce01750e2",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/macos-big-sur-stock-night-sedimentary-rocks-desert-starry-6016x6016-3777.jpg": {
+    "mtime": 1778444937.0,
+    "seen": 1796141319.275718,
+    "ast_hash": "9f6bd5c35a73eec70afe71f59ee17c5c",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/macos-high-sierra-mountains-stock-landscape-foggy-autumn-5120x2880-4037.jpg": {
+    "mtime": 1778444944.0,
+    "seen": 1796141319.27572,
+    "ast_hash": "0a8cf534d8bf10686efe181253d4d746",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/macos-mojave-chroma-5120x2880-24085.jpg": {
+    "mtime": 1778445146.0,
+    "seen": 1796141319.275721,
+    "ast_hash": "2b9d52759a762ff73cc86434cbe9b0d9",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/macos-monterey-stock-green-dark-mode-layers-5k-6016x6016-5890.jpg": {
+    "mtime": 1764071972.0,
+    "seen": 1796141319.275723,
+    "ast_hash": "7e508b6d4f3fba3565aa6a73631a67ea",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/macos-sierra-mountain-peak-sunset-evening-stock-5k-5120x3684-3987.jpg": {
+    "mtime": 1766081770.0,
+    "seen": 1796141319.275726,
+    "ast_hash": "566bf0763d2a21d289401221a893dcf1",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/macro-bloom-floral-5120x2880-25830.jpg": {
+    "mtime": 1778632668.0,
+    "seen": 1796141319.275728,
+    "ast_hash": "228d509d750c91b7d63e90aa73ad3735",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/microsoft-design-5120x2880-26028.jpg": {
+    "mtime": 1778632546.0,
+    "seen": 1796141319.27573,
+    "ast_hash": "7ce09ad265d0dc1af3edece1abb0c03a",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/modern-gradient-5120x2880-25337.jpg": {
+    "mtime": 1778632702.0,
+    "seen": 1796141319.2757308,
+    "ast_hash": "18238456d35ae452a240387b68c1b4b7",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/moraine-lake-kayak-boats-multicolor-mountain-range-snow-5364x3576-4929.jpg": {
+    "mtime": 1795998226.0,
+    "seen": 1796141319.275733,
+    "ast_hash": "7dfeac83221060118a10589a04ed678b",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/old-rusty-fishing-boat-slope-along-shore-lake.jpg": {
+    "mtime": 1795994603.0,
+    "seen": 1796141319.2757351,
+    "ast_hash": "32de3a846d6bd88c999b2cdcc312c78e",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/os-x-leopard-5120x3200-24049.jpg": {
+    "mtime": 1778444924.0,
+    "seen": 1796141319.275736,
+    "ast_hash": "067d5193646a900e28e90d0333eb28a2",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/os-x-lion-lotus-5120x3200-24063.jpg": {
+    "mtime": 1778445134.0,
+    "seen": 1796141319.275738,
+    "ast_hash": "45c2f4b44b1276d33bb9042a58001643",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/os-x-lion-tranquil-5120x3200-24058.jpg": {
+    "mtime": 1778444779.0,
+    "seen": 1796141319.27574,
+    "ast_hash": "13a72cde9924db26a76991ed41d6b04b",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/os-x-mountain-lion-5120x3200-24065.jpg": {
+    "mtime": 1778444926.0,
+    "seen": 1796141319.2757409,
+    "ast_hash": "b0f8dea749fe5eed7da197d53b91812e",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/os-x-mountain-lion-5120x3200-24066.jpg": {
+    "mtime": 1778444776.0,
+    "seen": 1796141319.275743,
+    "ast_hash": "622e9e2c59efd79f1737796c8d44a5e2",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/os-x-mountain-lion-5120x3200-24071.jpg": {
+    "mtime": 1778445120.0,
+    "seen": 1796141319.275745,
+    "ast_hash": "1b3a8dbf483f6d070bd335a6585f6a4b",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/os-x-mountain-lion-5120x3200-24074.jpg": {
+    "mtime": 1778444751.0,
+    "seen": 1796141319.275746,
+    "ast_hash": "ee5e77db1c924044cabd6ad269223818",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/pexels-hakantahmaz-6015200.jpg": {
+    "mtime": 1787960518.0,
+    "seen": 1796141319.275748,
+    "ast_hash": "f0ae854c967459ac7811e3d4d75a2153",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/pexels-kienvirak-10835621.jpg": {
+    "mtime": 1787960553.0,
+    "seen": 1796141319.27575,
+    "ast_hash": "6e9a711ec56f3845df6dcb31c2a49546",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/pexels-mikhail-peace-939247406-30263787.jpg": {
+    "mtime": 1787960507.0,
+    "seen": 1796141319.2757509,
+    "ast_hash": "e467e874961c93dd9820282504d1215a",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/purple-spectrum-5120x2880-25847.jpg": {
+    "mtime": 1778632666.0,
+    "seen": 1796141319.275753,
+    "ast_hash": "552d7256e37e68ccefb11d799cf186ca",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/rolling-hills-5120x2880-25875.jpg": {
+    "mtime": 1778632661.0,
+    "seen": 1796141319.275754,
+    "ast_hash": "f99c66c42b32ddb0185a931d28bb4c39",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/romantic-night-sky-5120x2880-25549.jpg": {
+    "mtime": 1778632596.0,
+    "seen": 1796141319.2757561,
+    "ast_hash": "06ee02a1c96df007145323336ffccc43",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/sasuke-uchiha-neon-5120x2880-22582.png": {
+    "mtime": 1778633357.0,
+    "seen": 1796141319.275757,
+    "ast_hash": "db047c096e72af8eec530de3984afb45",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/scream-7-ghostface-5120x2880-25788.jpg": {
+    "mtime": 1778632603.0,
+    "seen": 1796141319.2757592,
+    "ast_hash": "cacaf0d790a3c4a50b5c6c23c994e149",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/sierra-nevada-mountains-macos-high-sierra-mountain-range-5120x2880-8674.jpg": {
+    "mtime": 1778445150.0,
+    "seen": 1796141319.275761,
+    "ast_hash": "54aad9700c4cc6d0d86e647e55cc9cfd",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/snow-mountains-5120x2880-25476.jpg": {
+    "mtime": 1778632685.0,
+    "seen": 1796141319.2757618,
+    "ast_hash": "b239af36d3a53e957319e898beeafe33",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/surreal-underwater-5120x2880-26042.jpg": {
+    "mtime": 1778632556.0,
+    "seen": 1796141319.275764,
+    "ast_hash": "0dbf07349996d1035265229b58cbd000",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/tokyo-tower-japan-metal-structure-cityscape-city-lights-3840x2400-3672.jpg": {
+    "mtime": 1778633062.0,
+    "seen": 1796141319.275765,
+    "ast_hash": "656b9593bc93d0f918f404ae9072d0a0",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/transparent-vivid-autumn-leaves.jpg": {
+    "mtime": 1795994588.0,
+    "seen": 1796141319.275767,
+    "ast_hash": "609c19b1e962affb7d11572b4de8a2f0",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/windows-11-dark-mode-abstract-background-black-background-7680x4320-8710.png": {
+    "mtime": 1787960431.0,
+    "seen": 1796141319.275769,
+    "ast_hash": "771d5abdb57ccb9894d4ec3f6d9b199b",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/windows-11-dark-mode-stock-official-black-background-3840x2400-5657.jpg": {
+    "mtime": 1787960447.0,
+    "seen": 1796141319.2757702,
+    "ast_hash": "e71ec4340bdd4ba0a43da480139af8ba",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/women-romantic-5120x2880-25570.jpg": {
+    "mtime": 1778632652.0,
+    "seen": 1796141319.2757719,
+    "ast_hash": "16cfb09a1c36a47f298d609d0ad684af",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/wallpapers/yhwach-bleach-5k-5120x2880-19886.jpg": {
+    "mtime": 1778633377.0,
+    "seen": 1796141319.2757728,
+    "ast_hash": "67edbda4dd738d1a6059af43cfc2afab",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/iconpack/IconPackAccessibilityService.kt": {
+    "mtime": 1796141982.4830787,
+    "seen": 1796142236.959031,
+    "ast_hash": "47d27bba87f369a5c3b0747a09653c02",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/iconpack/IconPackApplier.kt": {
+    "mtime": 1796142008.2104619,
+    "seen": 1796142236.959032,
+    "ast_hash": "176fab1d5c72bc0be07a6bb80c2d1345",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/iconpack/IconPackModels.kt": {
+    "mtime": 1796141980.1466587,
+    "seen": 1796142236.959033,
+    "ast_hash": "35d0267ecc55ad76b23fce6464597cc2",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/iconpack/IconPackRepository.kt": {
+    "mtime": 1796142007.2638164,
+    "seen": 1796142236.9590342,
+    "ast_hash": "a8817bea29b630c8cecb37a3997ffe4a",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/iconpack/IconPackRotationWorker.kt": {
+    "mtime": 1796142009.2428935,
+    "seen": 1796142236.959035,
+    "ast_hash": "e835c9b7e71ed096833fc3983bfbcc62",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/screens/IconPacksScreen.kt": {
+    "mtime": 1796143276.2319646,
+    "seen": 1796143583.563796,
+    "ast_hash": "62c6ef476d3d9a62a1403b0ed6eb9cd0",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/ogl.js": {
+    "mtime": 1796145393.0955386,
+    "seen": 1796146260.959463,
+    "ast_hash": "2053a58c70590e81b8c60af3390458db",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/webgl-backgrounds.js": {
+    "mtime": 1796145393.0983126,
+    "seen": 1796146260.959471,
+    "ast_hash": "67b9760dce7edaab07347970961fdfe9",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/BinauralShaderModels.kt": {
+    "mtime": 1796145418.9852867,
+    "seen": 1796146260.959501,
+    "ast_hash": "4ca363b6c7b5d80325c3ac05cc709f41",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/ui/components/BinauralShaderBackdrop.kt": {
+    "mtime": 1796145445.0114923,
+    "seen": 1796146260.959564,
+    "ast_hash": "a03857323342b96d7edf5b5f8f9a0a3a",
+    "semantic_hash": ""
+  },
+  "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/shader_host.html": {
+    "mtime": 1796150591.414533,
+    "seen": 1796152537.772635,
+    "ast_hash": "2f381ed9d77653d1570dbd6d9f67c53b",
+    "semantic_hash": ""
+  }
+}
