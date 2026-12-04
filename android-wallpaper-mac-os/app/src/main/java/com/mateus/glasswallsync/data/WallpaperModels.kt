@@ -62,6 +62,7 @@ data class WallpaperItem(
 }
 
 data class AppSettings(
+    val engineEnabled: Boolean = true,
     val syncMode: SyncMode = SyncMode.SEQUENTIAL,
     val target: WallpaperTarget = WallpaperTarget.BOTH,
     val cropMode: CropMode = CropMode.CENTER_CROP,

@@ -28,10 +28,15 @@ class WallpaperApplier(
 ) {
     private val applyMutex = Mutex()
 
+    fun isLiveEngineActive(): Boolean {
+        val wm = WallpaperManager.getInstance(context)
+        return wm.wallpaperInfo?.serviceName == GlassLiveWallpaperService::class.java.name
+    }
+
     /**
-     * Decodes safely and applies the wallpaper in ONE atomic WallpaperManager call at native
-     * screen resolution (1440x3088) so Samsung SystemUI renders zero surface glitches and keeps
-     * the image rock-solid until the next manual or scheduled change.
+     * Decodes safely and applies the wallpaper. When GlassLiveWallpaperService is active,
+     * dispatches directly to the hardware surface for a 2.2s cinematic cross-dissolve.
+     * Otherwise performs ONE atomic WallpaperManager call at native screen resolution.
      */
     suspend fun applyWallpaper(
         item: WallpaperItem,
@@ -41,6 +46,18 @@ class WallpaperApplier(
     ): Result<Unit> = withContext(Dispatchers.IO) {
         applyMutex.withLock {
             runCatching {
+                if (isLiveEngineActive()) {
+                    repository.updateSettings {
+                        it.copy(
+                            currentWallpaperFilename = item.filename,
+                            lastSyncTimestampMs = System.currentTimeMillis()
+                        )
+                    }
+                    LiveWallpaperBridge.emitWallpaperChange(item)
+                    repository.addLog("$reason (Live): ${item.title} (${item.badge})")
+                    return@runCatching
+                }
+
                 val wm = WallpaperManager.getInstance(context)
                 val (screenW, screenH) = getDeviceDisplaySize()
 

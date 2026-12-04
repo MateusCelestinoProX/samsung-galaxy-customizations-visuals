@@ -39,11 +39,15 @@ class WallpaperRepository(private val context: Context) {
     private val _syncLog = MutableStateFlow<List<String>>(emptyList())
     val syncLog: StateFlow<List<String>> = _syncLog.asStateFlow()
 
-    // Memory-bounded LruCache (~48 MB max for crisp Compose thumbnails & preview)
+    // Memory-bounded LruCache (~24 MB max for crisp Compose thumbnails & maximum RAM economy)
     private val thumbCache: LruCache<String, Bitmap> = object : LruCache<String, Bitmap>(
-        (Runtime.getRuntime().maxMemory() / 1024L / 8L).toInt().coerceIn(16 * 1024, 64 * 1024)
+        (Runtime.getRuntime().maxMemory() / 1024L / 12L).toInt().coerceIn(8 * 1024, 24 * 1024)
     ) {
         override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount / 1024
+    }
+
+    fun trimMemory() {
+        thumbCache.evictAll()
     }
 
     init {
@@ -243,6 +247,7 @@ class WallpaperRepository(private val context: Context) {
         val targetName = prefs.getString("target", WallpaperTarget.BOTH.name) ?: WallpaperTarget.BOTH.name
         val cropName = prefs.getString("cropMode", CropMode.CENTER_CROP.name) ?: CropMode.CENTER_CROP.name
         return AppSettings(
+            engineEnabled = prefs.getBoolean("engineEnabled", true),
             syncMode = runCatching { SyncMode.valueOf(modeName) }.getOrDefault(SyncMode.MAC_LIVE_SYNC),
             target = runCatching { WallpaperTarget.valueOf(targetName) }.getOrDefault(WallpaperTarget.BOTH),
             cropMode = runCatching { CropMode.valueOf(cropName) }.getOrDefault(CropMode.CENTER_CROP),
@@ -264,6 +269,7 @@ class WallpaperRepository(private val context: Context) {
 
     private fun saveSettings(s: AppSettings) {
         prefs.edit()
+            .putBoolean("engineEnabled", s.engineEnabled)
             .putString("syncMode", s.syncMode.name)
             .putString("target", s.target.name)
             .putString("cropMode", s.cropMode.name)

@@ -1,10 +1,12 @@
 package com.mateus.glasswallsync.ui.components
 
 import android.graphics.Bitmap
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -209,35 +211,80 @@ fun WallpaperImageAsync(
     reqHeight: Int = 720,
     cachePrefix: String = "thumb",
     contentScale: ContentScale = ContentScale.Crop,
+    smoothTransition: Boolean = true,
     modifier: Modifier = Modifier
 ) {
-    // Keeps previous decoded bitmap visible while decoding next -> silky zero-flicker crossfade
-    var rendered by remember(reqWidth, reqHeight, cachePrefix) {
+    // Dual-layer cinematic cross-dissolve: keeps previous bitmap at full opacity underneath
+    // while incoming bitmap fades in with subtle depth scale (zero dark dip, zero flicker).
+    var currentState by remember(reqWidth, reqHeight, cachePrefix) {
         mutableStateOf<Pair<String, Bitmap>?>(null)
     }
+    var previousState by remember(reqWidth, reqHeight, cachePrefix) {
+        mutableStateOf<Pair<String, Bitmap>?>(null)
+    }
+    val transitionProgress = remember(reqWidth, reqHeight, cachePrefix) { Animatable(1f) }
+    val cinematicEasing = remember { CubicBezierEasing(0.22f, 1.0f, 0.36f, 1.0f) }
 
     LaunchedEffect(item.filename, reqWidth, reqHeight, cachePrefix) {
         val loaded = repository.loadScaledBitmap(item, reqWidth, reqHeight, cachePrefix)
         if (loaded != null) {
-            rendered = item.filename to loaded
+            val prev = currentState
+            if (prev != null && prev.first != item.filename && !prev.second.isRecycled) {
+                previousState = prev
+                currentState = item.filename to loaded
+                transitionProgress.snapTo(0f)
+                transitionProgress.animateTo(
+                    targetValue = 1f,
+                    animationSpec = tween(
+                        durationMillis = if (smoothTransition) 1600 else 220,
+                        easing = cinematicEasing
+                    )
+                )
+                previousState = null
+            } else {
+                currentState = item.filename to loaded
+                transitionProgress.snapTo(1f)
+            }
         }
     }
 
-    Crossfade(
-        targetState = rendered,
-        animationSpec = tween(durationMillis = 750),
-        modifier = modifier,
-        label = "wallpaperSmoothCrossfade"
-    ) { state ->
-        val bmp = state?.second
-        if (bmp != null && !bmp.isRecycled) {
+    Box(modifier = modifier) {
+        val prev = previousState
+        val curr = currentState
+        val p = transitionProgress.value
+
+        if (prev != null && !prev.second.isRecycled && p < 1f) {
             Image(
-                bitmap = bmp.asImageBitmap(),
+                bitmap = prev.second.asImageBitmap(),
+                contentDescription = null,
+                contentScale = contentScale,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        val s = 1f - (0.015f * p)
+                        scaleX = s
+                        scaleY = s
+                    }
+            )
+        }
+
+        if (curr != null && !curr.second.isRecycled) {
+            Image(
+                bitmap = curr.second.asImageBitmap(),
                 contentDescription = item.title,
                 contentScale = contentScale,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        alpha = p
+                        if (prev != null && p < 1f) {
+                            val s = 1.045f - (0.045f * p)
+                            scaleX = s
+                            scaleY = s
+                        }
+                    }
             )
-        } else {
+        } else if (prev == null) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()

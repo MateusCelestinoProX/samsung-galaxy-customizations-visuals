@@ -1,12 +1,12 @@
 package com.mateus.glasswallsync.sync
 
 import android.content.Context
-import android.content.Intent
-import android.os.Build
+import com.mateus.glasswallsync.GlassWallApp
 import com.mateus.glasswallsync.data.SyncMode
 import com.mateus.glasswallsync.data.WallpaperItem
 import com.mateus.glasswallsync.data.WallpaperRepository
 import com.mateus.glasswallsync.data.WallpaperTarget
+import com.mateus.glasswallsync.iconpack.IconPackRotationWorker
 import com.mateus.glasswallsync.wallpaper.WallpaperApplier
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,8 +21,25 @@ class SyncCoordinator(
     private val _isApplying = MutableStateFlow(false)
     val isApplying: StateFlow<Boolean> = _isApplying.asStateFlow()
 
+    fun setEngineEnabled(enabled: Boolean) {
+        repository.updateSettings { it.copy(engineEnabled = enabled) }
+        if (enabled) {
+            repository.addLog("Engine ativada • Economia máxima")
+            ensureBackgroundSyncRunning()
+        } else {
+            macClient.stopDiscovery()
+            WallpaperAlarmReceiver.cancel(context)
+            WallpaperSyncWorker.cancel(context)
+            IconPackRotationWorker.cancel(context)
+            repository.trimMemory()
+            repository.addLog("Engine desativada • 0% recursos")
+        }
+    }
+
     suspend fun syncTick(forceApply: Boolean = false) {
         val settings = repository.settings.value
+        if (!settings.engineEnabled && !forceApply) return
+
         val items = repository.wallpapers.value
         if (items.isEmpty()) return
 
@@ -188,34 +205,30 @@ class SyncCoordinator(
     }
 
     fun ensureBackgroundSyncRunning() {
-        val iconApp = context.applicationContext as? com.mateus.glasswallsync.GlassWallApp
-        if (iconApp?.iconPackRepository?.settings?.value?.autoRotateEnabled == true) {
-            val hours = iconApp.iconPackRepository.settings.value.intervalHours
-            com.mateus.glasswallsync.iconpack.IconPackRotationWorker.schedule(context, hours)
-        } else {
-            com.mateus.glasswallsync.iconpack.IconPackRotationWorker.cancel(context)
+        val settings = repository.settings.value
+        if (!settings.engineEnabled) {
+            macClient.stopDiscovery()
+            WallpaperAlarmReceiver.cancel(context)
+            WallpaperSyncWorker.cancel(context)
+            IconPackRotationWorker.cancel(context)
+            return
         }
 
-        val settings = repository.settings.value
+        val iconApp = context.applicationContext as? GlassWallApp
+        if (iconApp?.iconPackRepository?.settings?.value?.autoRotateEnabled == true) {
+            val hours = iconApp.iconPackRepository.settings.value.intervalHours
+            IconPackRotationWorker.schedule(context, hours)
+        } else {
+            IconPackRotationWorker.cancel(context)
+        }
+
         if (settings.syncMode == SyncMode.MANUAL || !settings.autoStartService) {
-            stopForegroundService()
+            WallpaperAlarmReceiver.cancel(context)
             WallpaperSyncWorker.cancel(context)
             return
         }
-        startForegroundService()
+
+        WallpaperAlarmReceiver.scheduleNext(context, settings.intervalSeconds)
         WallpaperSyncWorker.schedulePeriodic(context)
-    }
-
-    fun startForegroundService() {
-        val intent = Intent(context, WallpaperSyncService::class.java)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            context.startForegroundService(intent)
-        } else {
-            context.startService(intent)
-        }
-    }
-
-    fun stopForegroundService() {
-        context.stopService(Intent(context, WallpaperSyncService::class.java))
     }
 }

@@ -1,11 +1,11 @@
 package com.mateus.glasswallsync
 
-import android.Manifest
+import android.app.WallpaperManager
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -15,7 +15,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -24,12 +23,12 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesomeMosaic
+import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.MaterialTheme
@@ -47,8 +46,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import com.mateus.glasswallsync.data.SyncMode
 import com.mateus.glasswallsync.data.WallpaperItem
 import com.mateus.glasswallsync.iconpack.IconPackRotationWorker
@@ -57,20 +56,19 @@ import com.mateus.glasswallsync.ui.components.AppleGlassDock
 import com.mateus.glasswallsync.ui.components.AppleGlassSurface
 import com.mateus.glasswallsync.ui.components.BinauralShaderBridge
 import com.mateus.glasswallsync.ui.components.DockTab
+import com.mateus.glasswallsync.ui.screens.EngineGlassScreen
 import com.mateus.glasswallsync.ui.screens.GalleryScreen
 import com.mateus.glasswallsync.ui.screens.IconPacksScreen
 import com.mateus.glasswallsync.ui.screens.SettingsScreen
 import com.mateus.glasswallsync.ui.screens.SyncHomeScreen
 import com.mateus.glasswallsync.ui.screens.WallpaperPreviewDialog
 import com.mateus.glasswallsync.ui.theme.GlassWallTheme
+import com.mateus.glasswallsync.wallpaper.GlassLiveWallpaperService
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
-
-    private val notificationPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     private val shadersSuspendedFlow = MutableStateFlow(false)
 
@@ -96,16 +94,6 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         )
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val granted = ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.POST_NOTIFICATIONS
-            ) == PackageManager.PERMISSION_GRANTED
-            if (!granted) {
-                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-        }
 
         requestBatteryExemptionIfNeeded()
 
@@ -180,9 +168,11 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
     val iconSettings by app.iconPackRepository.settings.collectAsState()
     val iconLogs by app.iconPackRepository.logs.collectAsState()
 
+    val context = LocalContext.current
     var selectedTab by remember { mutableIntStateOf(0) }
     var previewItem by remember { mutableStateOf<WallpaperItem?>(null) }
     var toastMessage by remember { mutableStateOf<String?>(null) }
+    var isLiveEngineActive by remember { mutableStateOf(app.applier.isLiveEngineActive()) }
 
     val activeItem = remember(wallpapers, settings.currentWallpaperFilename) {
         wallpapers.firstOrNull { it.filename == settings.currentWallpaperFilename }
@@ -193,8 +183,9 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
         wallpapers.sumOf { it.sizeBytes }
     }
 
-    LaunchedEffect(Unit) {
-        if (settings.syncMode == SyncMode.MAC_LIVE_SYNC) {
+    LaunchedEffect(Unit, settings.engineEnabled) {
+        isLiveEngineActive = app.applier.isLiveEngineActive()
+        if (settings.engineEnabled && settings.syncMode == SyncMode.MAC_LIVE_SYNC) {
             app.coordinator.macClient.startDiscovery()
             app.coordinator.syncTick(forceApply = false)
         }
@@ -209,21 +200,22 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
 
     val tabs = remember {
         listOf(
-            DockTab(0, "Sincronia", Icons.Rounded.Sync),
-            DockTab(1, "Miniaturas", Icons.Rounded.AutoAwesomeMosaic),
-            DockTab(2, "Ícones", Icons.Rounded.Apps),
-            DockTab(3, "Ajustes", Icons.Rounded.Tune)
+            DockTab(0, "Engine", Icons.Rounded.PowerSettingsNew),
+            DockTab(1, "Sincronia", Icons.Rounded.Sync),
+            DockTab(2, "Miniaturas", Icons.Rounded.AutoAwesomeMosaic),
+            DockTab(3, "Ícones", Icons.Rounded.Apps),
+            DockTab(4, "Ajustes", Icons.Rounded.Tune)
         )
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // Motores WebGL nativos do Binaural Pro (37 Shaders + OGL + Adaptive DPR + PowerSave)
+        // Motores WebGL nativos do Binaural Pro (0% GPU/CPU quando engine desligada ou suspensa)
         AppleGlassBackdrop(
             shaderId = settings.shaderId,
             speedSec = settings.shaderSpeedSec,
             blurPx = settings.shaderBlurPx,
             dimPercent = settings.shaderDimPercent,
-            suspended = shadersSuspended || previewItem != null
+            suspended = shadersSuspended || !settings.engineEnabled || previewItem != null
         )
 
         Scaffold(
@@ -242,7 +234,42 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
                     label = "tabContent"
                 ) { tab ->
                     when (tab) {
-                        0 -> SyncHomeScreen(
+                        0 -> EngineGlassScreen(
+                            settings = settings,
+                            activeItem = activeItem,
+                            isApplying = isApplying,
+                            isLiveEngineActive = isLiveEngineActive,
+                            onToggleEngine = { enabled ->
+                                app.coordinator.setEngineEnabled(enabled)
+                                toastMessage = if (enabled) {
+                                    "Engine ativada • Economia máxima"
+                                } else {
+                                    "Engine desativada • 0% recursos"
+                                }
+                            },
+                            onActivateLiveCinema = {
+                                runCatching {
+                                    val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
+                                        putExtra(
+                                            WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+                                            ComponentName(context, GlassLiveWallpaperService::class.java)
+                                        )
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
+                                    context.startActivity(intent)
+                                }.onFailure {
+                                    toastMessage = "Abra o seletor de Wallpaper animado do sistema"
+                                }
+                            },
+                            onNextWallpaper = {
+                                scope.launch {
+                                    app.coordinator.skipNext()
+                                    toastMessage = "Transição cinematográfica aplicada"
+                                }
+                            }
+                        )
+
+                        1 -> SyncHomeScreen(
                             activeItem = activeItem,
                             totalWallpapers = wallpapers.size,
                             settings = settings,
@@ -279,7 +306,7 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
                             onOpenPreview = { item -> previewItem = item }
                         )
 
-                        1 -> GalleryScreen(
+                        2 -> GalleryScreen(
                             wallpapers = wallpapers,
                             activeFilename = activeItem?.filename.orEmpty(),
                             currentMode = settings.syncMode,
@@ -298,7 +325,7 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
                             onOpenPreview = { item -> previewItem = item }
                         )
 
-                        2 -> IconPacksScreen(
+                        3 -> IconPacksScreen(
                             packs = iconPacks,
                             settings = iconSettings,
                             logs = iconLogs,

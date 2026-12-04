@@ -112,6 +112,7 @@ fun SyncHomeScreen(
                             reqWidth = 960,
                             reqHeight = 600,
                             cachePrefix = "hero",
+                            smoothTransition = settings.smoothTransition,
                             modifier = Modifier.fillMaxSize()
                         )
                     }
