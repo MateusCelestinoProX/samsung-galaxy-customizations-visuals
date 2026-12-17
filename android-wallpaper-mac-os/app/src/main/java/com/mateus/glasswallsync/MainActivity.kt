@@ -379,6 +379,16 @@ private fun GlassWallRoot(app: GlassWallApp, shadersSuspended: Boolean) {
                             onRefreshCatalog = {
                                 app.iconPackRepository.refreshCatalog()
                                 toastMessage = "Catálogo de ícones atualizado"
+                            },
+                            onScanSource = { src ->
+                                val res = app.iconPackApplier.scanSourceCatalog(src)
+                                toastMessage = res.getOrElse { "Erro: ${it.message}" }
+                            },
+                            onOpenSourceApp = { src ->
+                                val opened = app.iconPackApplier.openSourceApp(src)
+                                if (!opened) {
+                                    toastMessage = "${src.label} não encontrado"
+                                }
                             }
                         )
 

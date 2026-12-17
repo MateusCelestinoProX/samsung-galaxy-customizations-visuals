@@ -30,10 +30,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -73,17 +77,33 @@ fun IconPacksScreen(
     onToggleQueue: (String) -> Unit,
     onAddCustomPack: (String, IconPackSource) -> Unit,
     onRemoveCustomPack: (String) -> Unit,
-    onRefreshCatalog: () -> Unit
+    onRefreshCatalog: () -> Unit,
+    onScanSource: (IconPackSource) -> Unit,
+    onOpenSourceApp: (IconPackSource) -> Unit
 ) {
     val context = LocalContext.current
-    val accessibilityEnabled = remember(packs, settings) {
-        IconPackAccessibilityService.isEnabled(context)
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var accessibilityEnabled by remember {
+        mutableStateOf(IconPackAccessibilityService.isEnabled(context))
+    }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                accessibilityEnabled = IconPackAccessibilityService.isEnabled(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     var newPackName by remember { mutableStateOf("") }
     var newPackSource by remember { mutableStateOf(IconPackSource.THEME_PARK) }
+    var selectedFilter by remember { mutableStateOf<IconPackSource?>(null) }
     val activePack = remember(packs, settings.activePackId) {
         packs.firstOrNull { it.id == settings.activePackId } ?: packs.firstOrNull()
+    }
+    val filteredPacks = remember(packs, selectedFilter) {
+        if (selectedFilter == null) packs else packs.filter { it.source == selectedFilter }
     }
 
     LazyColumn(
@@ -207,6 +227,80 @@ fun IconPacksScreen(
             }
         }
 
+        // Source Sync & Quick Launch (Samsung Themes, Icon Pack Studio, Theme Park)
+        item {
+            AppleGlassCard(cornerRadius = 12.dp, contentPadding = 14.dp) {
+                Text(
+                    text = "Sincronizar Catálogos (${packs.size} opções)",
+                    style = MaterialTheme.typography.titleSmall.copy(color = Color.White)
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    listOf(
+                        IconPackSource.SAMSUNG_THEMES to "Sync Samsung",
+                        IconPackSource.ICON_PACK_STUDIO to "Sync IPS",
+                        IconPackSource.THEME_PARK to "Sync TP"
+                    ).forEach { (src, label) ->
+                        AppleGlassPillButton(
+                            text = label,
+                            selected = false,
+                            modifier = Modifier.weight(1f),
+                            onClick = { onScanSource(src) }
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    listOf(
+                        IconPackSource.SAMSUNG_THEMES to "Abrir Themes",
+                        IconPackSource.ICON_PACK_STUDIO to "Abrir IPS",
+                        IconPackSource.THEME_PARK to "Abrir TP"
+                    ).forEach { (src, label) ->
+                        AppleGlassPillButton(
+                            text = label,
+                            selected = false,
+                            modifier = Modifier.weight(1f),
+                            onClick = { onOpenSourceApp(src) }
+                        )
+                    }
+                }
+            }
+        }
+
+        // Source Filter Pills
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                AppleGlassPillButton(
+                    text = "Todos",
+                    selected = selectedFilter == null,
+                    modifier = Modifier.weight(0.9f),
+                    onClick = { selectedFilter = null }
+                )
+                listOf(
+                    IconPackSource.THEME_PARK to "TP",
+                    IconPackSource.SAMSUNG_THEMES to "Samsung",
+                    IconPackSource.ICON_PACK_STUDIO to "IPS",
+                    IconPackSource.INSTALLED_APK to "APKs"
+                ).forEach { (src, label) ->
+                    AppleGlassPillButton(
+                        text = label,
+                        selected = selectedFilter == src,
+                        modifier = Modifier.weight(1f),
+                        onClick = { selectedFilter = src }
+                    )
+                }
+            }
+        }
+
         // Minimal Add Saved Pack Row
         item {
             AppleGlassCard(cornerRadius = 12.dp, contentPadding = 12.dp) {
@@ -273,7 +367,7 @@ fun IconPacksScreen(
         }
 
         // Compact Pack Rows
-        items(packs, key = { it.id }) { entry ->
+        items(filteredPacks, key = { it.id }) { entry ->
             val isActive = entry.id == settings.activePackId
             AppleGlassCard(cornerRadius = 10.dp, contentPadding = 12.dp) {
                 Row(

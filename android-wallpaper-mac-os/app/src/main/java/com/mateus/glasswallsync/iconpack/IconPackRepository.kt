@@ -70,12 +70,9 @@ class IconPackRepository(private val context: Context) {
             }
         }
 
-        // 2. Discover Samsung Themes / Theme Park / Icon Pack Studio / VantaGlass packages directly
+        // 2. Discover standalone icon pack APKs directly (exclude host containers like Theme Park / Samsung Themes)
         val knownPackages = listOf(
-            Triple("com.vantablack.glass.iconpack", "Vanta Glass Icons", IconPackSource.THEME_PARK),
-            Triple("ginlemon.iconpackstudio", "Icon Pack Studio", IconPackSource.ICON_PACK_STUDIO),
-            Triple("com.samsung.android.themedesigner", "Good Lock Theme Park", IconPackSource.THEME_PARK),
-            Triple("com.samsung.android.themestore", "Samsung Themes", IconPackSource.SAMSUNG_THEMES)
+            Triple("com.vantablack.glass.iconpack", "VantaIcons", IconPackSource.THEME_PARK)
         )
         for ((pkg, fallbackName, source) in knownPackages) {
             val appInfo = runCatching { pm.getApplicationInfo(pkg, 0) }.getOrNull()
@@ -106,19 +103,82 @@ class IconPackRepository(private val context: Context) {
                     isCustomEntry = true
                 ),
                 IconPackEntry(
-                    id = "st:SamsungDefault",
-                    name = "Padrão Samsung Themes",
-                    packageName = "com.samsung.android.themestore",
-                    source = IconPackSource.SAMSUNG_THEMES,
+                    id = "tp:JellyGlossAll",
+                    name = "JellyGlossAll",
+                    packageName = "com.samsung.android.themedesigner",
+                    source = IconPackSource.THEME_PARK,
+                    enabledInQueue = true,
+                    isCustomEntry = true
+                ),
+                IconPackEntry(
+                    id = "tp:JellyGloss",
+                    name = "JellyGloss",
+                    packageName = "com.samsung.android.themedesigner",
+                    source = IconPackSource.THEME_PARK,
+                    enabledInQueue = true,
+                    isCustomEntry = true
+                ),
+                IconPackEntry(
+                    id = "tp:ObsidianStone",
+                    name = "ObsidianStone",
+                    packageName = "com.samsung.android.themedesigner",
+                    source = IconPackSource.THEME_PARK,
+                    enabledInQueue = true,
+                    isCustomEntry = true
+                ),
+                IconPackEntry(
+                    id = "tp:IPSExported",
+                    name = "IPSExported",
+                    packageName = "com.samsung.android.themedesigner",
+                    source = IconPackSource.THEME_PARK,
                     enabledInQueue = true,
                     isCustomEntry = true
                 )
             )
             saveCustomEntries(defaults)
-            prefs.edit().putBoolean("presetsSeeded", true).apply()
+            prefs.edit().putBoolean("presetsSeeded", true).putBoolean("presetsSeededV3", true).apply()
             defaults.forEach { discovered[it.id] = it }
         } else {
-            customEntries.forEach { entry ->
+            val migrated = if (!prefs.getBoolean("presetsSeededV4", false)) {
+                val extra = listOf(
+                    "tp:JellyGlossAll" to "JellyGlossAll",
+                    "tp:JellyGloss" to "JellyGloss",
+                    "tp:ObsidianStone" to "ObsidianStone",
+                    "tp:IPSExported" to "IPSExported"
+                ).mapNotNull { (id, name) ->
+                    if (customEntries.none { it.id == id || it.name.equals(name, ignoreCase = true) }) {
+                        IconPackEntry(
+                            id = id,
+                            name = name,
+                            packageName = "com.samsung.android.themedesigner",
+                            source = IconPackSource.THEME_PARK,
+                            enabledInQueue = true,
+                            isCustomEntry = true
+                        )
+                    } else null
+                }
+                val noisyIds = setOf(
+                    "st:SamsungDefault",
+                    "scan:ICON_PACK_STUDIO:_hot",
+                    "scan:ICON_PACK_STUDIO:_new",
+                    "scan:ICON_PACK_STUDIO:_7_days",
+                    "scan:ICON_PACK_STUDIO:_30_days",
+                    "scan:ICON_PACK_STUDIO:_all_time",
+                    "scan:ICON_PACK_STUDIO:icon_pack",
+                    "scan:SAMSUNG_THEMES:animated",
+                    "scan:SAMSUNG_THEMES:video"
+                )
+                val cleaned = customEntries.filterNot {
+                    it.id in noisyIds || Regex("^user\\d+$", RegexOption.IGNORE_CASE).matches(it.name)
+                }
+                val merged = cleaned + extra
+                saveCustomEntries(merged)
+                prefs.edit().putBoolean("presetsSeededV2", true).putBoolean("presetsSeededV3", true).putBoolean("presetsSeededV4", true).apply()
+                merged
+            } else {
+                customEntries
+            }
+            migrated.forEach { entry ->
                 discovered[entry.id] = entry.copy(enabledInQueue = entry.id !in disabledIds)
             }
         }
@@ -131,6 +191,45 @@ class IconPackRepository(private val context: Context) {
 
     fun loadAppIcon(packageName: String): Drawable? =
         runCatching { context.packageManager.getApplicationIcon(packageName) }.getOrNull()
+
+    fun addDiscoveredPacks(source: IconPackSource, names: List<String>) {
+        val pkg = when (source) {
+            IconPackSource.THEME_PARK -> "com.samsung.android.themedesigner"
+            IconPackSource.SAMSUNG_THEMES -> "com.samsung.android.themestore"
+            IconPackSource.ICON_PACK_STUDIO -> "ginlemon.iconpackstudio"
+            IconPackSource.INSTALLED_APK -> "com.vantablack.glass.iconpack"
+        }
+        val current = loadCustomEntries().toMutableList()
+        var addedCount = 0
+        for (rawName in names) {
+            val clean = rawName.trim()
+            if (clean.length < 2) continue
+            val id = "scan:${source.name}:${clean.lowercase().replace(Regex("[^a-z0-9]+"), "_")}"
+            val exists = current.any {
+                it.id == id || (it.source == source && it.name.equals(clean, ignoreCase = true))
+            }
+            if (!exists) {
+                current.add(
+                    IconPackEntry(
+                        id = id,
+                        name = clean,
+                        packageName = pkg,
+                        source = source,
+                        enabledInQueue = true,
+                        isCustomEntry = true
+                    )
+                )
+                addedCount++
+            }
+        }
+        if (addedCount > 0) {
+            saveCustomEntries(current)
+            refreshCatalog()
+            addLog("Sincronizado ${source.label}: +$addedCount pacote(s)")
+        } else {
+            addLog("Sincronizado ${source.label}: catálogo já atualizado")
+        }
+    }
 
     fun addCustomPack(name: String, source: IconPackSource) {
         val clean = name.trim()
@@ -193,6 +292,7 @@ class IconPackRepository(private val context: Context) {
     fun markRotated(entry: IconPackEntry) {
         val now = System.currentTimeMillis()
         val intervalMs = _settings.value.intervalHours.coerceAtLeast(1) * 3_600_000L
+        setPendingDueRotation(false)
         updateSettings {
             it.copy(
                 activePackId = entry.id,
@@ -200,6 +300,13 @@ class IconPackRepository(private val context: Context) {
                 nextRotationMs = now + intervalMs
             )
         }
+    }
+
+    fun isPendingDueRotation(): Boolean =
+        prefs.getBoolean("pendingDueRotation", false)
+
+    fun setPendingDueRotation(pending: Boolean) {
+        prefs.edit().putBoolean("pendingDueRotation", pending).apply()
     }
 
     fun updateSettings(transform: (IconPackSettings) -> IconPackSettings) {

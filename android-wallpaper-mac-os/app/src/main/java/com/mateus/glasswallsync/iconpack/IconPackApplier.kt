@@ -2,6 +2,7 @@ package com.mateus.glasswallsync.iconpack
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import com.mateus.glasswallsync.sync.MacSyncClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -27,8 +28,21 @@ class IconPackApplier(
             runCatching {
                 val settings = iconRepo.settings.value
 
-                // Channel 1: Mac ADB Bridge (silent ADB / Theme Park automation when on Wi-Fi)
+                // Channel 1: On-Device Accessibility Automator (fastest & works offline without Mac)
+                if (settings.useOnDeviceAccessibility && IconPackAccessibilityService.isEnabled(context)) {
+                    val launched = launchThemeContainer(entry, armAutomation = true)
+                    if (launched) {
+                        iconRepo.markRotated(entry)
+                        iconRepo.addLog("$reason: ${entry.name} automatizado via Acessibilidade")
+                        return@runCatching "Aplicando ${entry.name} automaticamente..."
+                    }
+                }
+
+                // Channel 2: Mac ADB Bridge (silent ADB / Theme Park automation when on Wi-Fi)
                 if (settings.useMacAdbBridge) {
+                    if (settings.useOnDeviceAccessibility && IconPackAccessibilityService.isEnabled(context)) {
+                        IconPackAutomationState.armApply(entry)
+                    }
                     val appliedViaMac = macClient.applyIconPackOnMac(
                         packName = entry.name,
                         packageName = entry.packageName,
@@ -39,59 +53,91 @@ class IconPackApplier(
                         iconRepo.addLog("$reason: ${entry.name} aplicado via Mac ADB")
                         return@runCatching "Aplicado via Ponte Mac ADB"
                     }
+                    IconPackAutomationState.clear()
                 }
 
-                // Channel 2: On-Device Accessibility Automator (Theme Park / Samsung Themes)
-                if (settings.useOnDeviceAccessibility && IconPackAccessibilityService.isEnabled(context)) {
-                    val launched = launchThemeContainer(entry, armAutomation = true)
-                    if (launched) {
-                        iconRepo.markRotated(entry)
-                        iconRepo.addLog("$reason: ${entry.name} automatizado via Acessibilidade")
-                        return@runCatching "Aplicando via Acessibilidade no dispositivo"
-                    }
-                }
-
-                // Channel 3: Direct silent state update (zero notifications)
+                // Channel 3: Fallback (Accessibility disabled & Mac offline)
                 iconRepo.markRotated(entry)
-                iconRepo.addLog("$reason: ${entry.name} selecionado (${entry.source.label})")
-                "Selecionado: ${entry.name}"
+                iconRepo.addLog("$reason: ${entry.name} selecionado (ative Acessibilidade para auto-aplicar)")
+                "Selecionado: ${entry.name} (ative Acessibilidade)"
             }
         }
+
+    fun scanSourceCatalog(source: IconPackSource): Result<String> = runCatching {
+        if (!IconPackAccessibilityService.isEnabled(context)) {
+            error("Ative o serviço de Acessibilidade para escanear ${source.label}")
+        }
+        val intent = buildIntentForSource(source)
+            ?: error("${source.label} não encontrado no dispositivo")
+        IconPackAutomationState.armScan(source)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        IconPackAccessibilityService.launchFromPrivilegedContext(context, intent)
+        "Escaneando ${source.label}..."
+    }
+
+    fun openSourceApp(source: IconPackSource): Boolean {
+        val intent = buildIntentForSource(source) ?: return false
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        IconPackAccessibilityService.launchFromPrivilegedContext(context, intent)
+        return true
+    }
 
     fun openPackHostApp(entry: IconPackEntry): Boolean {
         return launchThemeContainer(entry, armAutomation = IconPackAccessibilityService.isEnabled(context))
     }
 
     private fun launchThemeContainer(entry: IconPackEntry, armAutomation: Boolean): Boolean {
-        val targetPkg = when (entry.source) {
-            IconPackSource.THEME_PARK -> "com.samsung.android.themedesigner"
-            IconPackSource.SAMSUNG_THEMES -> "com.samsung.android.themestore"
-            IconPackSource.ICON_PACK_STUDIO ->
-                if (isInstalled("com.samsung.android.themedesigner")) {
-                    "com.samsung.android.themedesigner"
+        val launchIntent = when (entry.source) {
+            IconPackSource.THEME_PARK -> buildIntentForSource(IconPackSource.THEME_PARK)
+            IconPackSource.SAMSUNG_THEMES -> buildIntentForSource(IconPackSource.SAMSUNG_THEMES)
+            IconPackSource.ICON_PACK_STUDIO -> {
+                if (entry.packageName == "ginlemon.iconpackstudio.exported" ||
+                    entry.name.equals("IPSExported", ignoreCase = true)
+                ) {
+                    buildIntentForSource(IconPackSource.THEME_PARK)
+                        ?: buildIntentForSource(IconPackSource.ICON_PACK_STUDIO)
                 } else {
-                    "ginlemon.iconpackstudio"
+                    buildIntentForSource(IconPackSource.ICON_PACK_STUDIO)
+                        ?: buildIntentForSource(IconPackSource.THEME_PARK)
                 }
+            }
             IconPackSource.INSTALLED_APK ->
-                if (isInstalled("com.samsung.android.themedesigner")) {
-                    "com.samsung.android.themedesigner"
-                } else {
-                    entry.packageName
-                }
-        }
-
-        val launchIntent = context.packageManager.getLaunchIntentForPackage(targetPkg)
-            ?: context.packageManager.getLaunchIntentForPackage(entry.packageName)
-            ?: return false
+                buildIntentForSource(IconPackSource.THEME_PARK)
+                    ?: context.packageManager.getLaunchIntentForPackage(entry.packageName)
+        } ?: return false
 
         if (armAutomation) {
-            IconPackAutomationState.arm(entry)
+            IconPackAutomationState.armApply(entry)
         }
         launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        context.startActivity(launchIntent)
+        IconPackAccessibilityService.launchFromPrivilegedContext(context, launchIntent)
         return true
     }
 
-    private fun isInstalled(pkg: String): Boolean =
-        runCatching { context.packageManager.getPackageInfo(pkg, 0) }.isSuccess
+    private fun buildIntentForSource(source: IconPackSource): Intent? {
+        return when (source) {
+            IconPackSource.THEME_PARK ->
+                context.packageManager.getLaunchIntentForPackage("com.samsung.android.themedesigner")
+
+            IconPackSource.SAMSUNG_THEMES -> {
+                val myStuff = Intent().apply {
+                    setClassName(
+                        "com.samsung.android.themestore",
+                        "com.samsung.android.themestore.ui.myStuff.main.ActivityMyDeviceMain"
+                    )
+                }
+                val canResolve = runCatching {
+                    context.packageManager.resolveActivity(myStuff, 0) != null
+                }.getOrDefault(false)
+                if (canResolve) myStuff
+                else Intent(Intent.ACTION_VIEW, Uri.parse("themestore://MainPage"))
+            }
+
+            IconPackSource.ICON_PACK_STUDIO ->
+                context.packageManager.getLaunchIntentForPackage("ginlemon.iconpackstudio")
+
+            IconPackSource.INSTALLED_APK ->
+                context.packageManager.getLaunchIntentForPackage("com.samsung.android.themedesigner")
+        }
+    }
 }

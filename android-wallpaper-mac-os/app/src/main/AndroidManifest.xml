@@ -10,11 +10,15 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <queries>
         <package android:name="com.samsung.android.themedesigner" />
         <package android:name="com.samsung.android.themestore" />
         <package android:name="ginlemon.iconpackstudio" />
+        <package android:name="ginlemon.iconpackstudio.exported" />
         <package android:name="com.vantablack.glass.iconpack" />
         <intent>
             <action android:name="org.adw.launcher.THEMES" />
@@ -85,6 +89,11 @@
 
         <receiver
             android:name=".sync.WallpaperAlarmReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver
+            android:name=".iconpack.IconPackAlarmReceiver"
             android:enabled="true"
             android:exported="false" />
 

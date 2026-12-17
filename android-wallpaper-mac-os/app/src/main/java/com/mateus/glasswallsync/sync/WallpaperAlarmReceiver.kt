@@ -66,7 +66,15 @@ class WallpaperAlarmReceiver : BroadcastReceiver() {
             val delayMs = intervalSeconds.coerceAtLeast(30) * 1000L
             val triggerAt = SystemClock.elapsedRealtime() + delayMs
             val pi = buildPendingIntent(context)
-            // ELAPSED_REALTIME (non-wakeup) avoids waking the device when screen is off
+            // Use exact non-wakeup alarm when permitted so 60s intervals are not Doze-batched to ~9m
+            val canExact = android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S ||
+                am.canScheduleExactAlarms()
+            if (canExact) {
+                runCatching {
+                    am.setExactAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME, triggerAt, pi)
+                    return
+                }
+            }
             am.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME, triggerAt, pi)
         }
 
