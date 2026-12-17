@@ -732,9 +732,9 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/assets/binaural_shaders/webgl-backgrounds.js": {
-    "mtime": 1797513061.9120178,
-    "seen": 1797514235.504766,
-    "ast_hash": "294c3c595f3387a5e77c22e2f1a44edd",
+    "mtime": 1797517575.89412,
+    "seen": 1797517944.758162,
+    "ast_hash": "1ad9714beeb0c6076eecf5c26bfef43c",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/data/BinauralShaderModels.kt": {
