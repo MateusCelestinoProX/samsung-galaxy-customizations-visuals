@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/build.gradle.kts": {
-    "mtime": 1796250858.4975214,
-    "seen": 1796251071.265381,
-    "ast_hash": "9748a4cbf58a344b74766750471e4f63",
+    "mtime": 1798422541.481153,
+    "seen": 1798423187.3712692,
+    "ast_hash": "b268bad6e4e98cc360a4cdf620ead0a9",
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/assets/wallpaper_manifest.json": {
@@ -780,9 +780,9 @@
     "semantic_hash": ""
   },
   "android-wallpaper-mac-os/app/src/main/java/com/mateus/glasswallsync/wallpaper/GlassLiveWallpaperService.kt": {
-    "mtime": 1796770804.6520894,
-    "seen": 1797514235.504863,
-    "ast_hash": "d61636b8b7127197b84915d8bb16f734",
+    "mtime": 1798422552.5628617,
+    "seen": 1798423187.3713,
+    "ast_hash": "fa6946ec05b3f156028b5d42f56019ed",
     "semantic_hash": ""
   }
 }

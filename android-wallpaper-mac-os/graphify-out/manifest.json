@@ -1,8 +1,8 @@
 {
   "app/build.gradle.kts": {
-    "mtime": 1796250858.4975214,
-    "seen": 1796384919.861697,
-    "ast_hash": "9748a4cbf58a344b74766750471e4f63",
+    "mtime": 1798422541.481153,
+    "seen": 1798423185.034369,
+    "ast_hash": "b268bad6e4e98cc360a4cdf620ead0a9",
     "semantic_hash": ""
   },
   "app/src/main/assets/binaural_shaders/ogl.js": {
@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "app/src/main/assets/binaural_shaders/webgl-backgrounds.js": {
-    "mtime": 1796250858.4990137,
-    "seen": 1796384919.861702,
-    "ast_hash": "67b9760dce7edaab07347970961fdfe9",
+    "mtime": 1797517575.89412,
+    "seen": 1798423185.034375,
+    "ast_hash": "1ad9714beeb0c6076eecf5c26bfef43c",
     "semantic_hash": ""
   },
   "app/src/main/assets/wallpaper_manifest.json": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "app/src/main/assets/binaural_shaders/shader_host.html": {
-    "mtime": 1796250858.4983473,
-    "seen": 1796384919.861723,
-    "ast_hash": "2f381ed9d77653d1570dbd6d9f67c53b",
+    "mtime": 1797513122.107405,
+    "seen": 1798423185.034406,
+    "ast_hash": "cd0243b12aef3cb1cf07a1871a9d3c00",
     "semantic_hash": ""
   },
   "app/src/main/assets/wallpapers/'kk.jpg": {
@@ -678,9 +678,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/mateus/glasswallsync/wallpaper/GlassLiveWallpaperService.kt": {
-    "mtime": 1796770804.6520894,
-    "seen": 1796771114.142924,
-    "ast_hash": "d61636b8b7127197b84915d8bb16f734",
+    "mtime": 1798422552.5628617,
+    "seen": 1798423185.034401,
+    "ast_hash": "fa6946ec05b3f156028b5d42f56019ed",
     "semantic_hash": ""
   },
   "app/src/main/java/com/mateus/glasswallsync/iconpack/IconPackAlarmReceiver.kt": {

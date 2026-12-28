@@ -41,12 +41,12 @@ O tema definitivo para telas Dynamic AMOLED 2X. Focado em consumo zero de energi
 ---
 
 ### 3. `GlassWall Sync` (App Android Minimalista + 37 Shaders Binaural Pro + Miniaturas Fixas + Eco)
-Aplicativo nativo Kotlin + Jetpack Compose (`com.mateus.glasswallsync`, v2.3.0) otimizado para máxima economia de recursos no macOS e Android:
+Aplicativo nativo Kotlin + Jetpack Compose (`com.mateus.glasswallsync`, v2.3.1) otimizado para máxima economia de recursos no macOS e Android:
 
 - **Tela `Miniaturas` (Grade 3×N com Cache WebP em Disco):** Todas as 79 miniaturas carregadas com cache `RGB_565` em disco (`<2 MB` total, decodificação limitada a 2 workers), permitindo seleção manual em 1 toque que **fixa imediatamente** o papel de parede em `Modo Manual` (parando o serviço de rotação em 2º plano -> `0%` CPU/bateria).
 - **Estabilidade Zero-Glitch & Transição Suave:** Aplicação atômica única via `WallpaperManager` na resolução nativa (`1440×3088`) sem flicker de SystemUI, combinada com crossfade suave de `750ms` na UI e transição suave `0.65s` entre shaders WebGL (`shader_host.html`).
 - **Economia no macOS & Android:** Ponte `mac_sync_server.py` usa `os.scandir()` + cache de `5s` + `ETag` (`304 Not Modified`), `NsdManager` é encerrado após descoberta ou fora do modo Mac, e os 37 shaders do Binaural Pro pausam em `ACTION_SCREEN_OFF` / `onPause()` / modal aberto.
-- **APK Compilado no Repositório:** `android-wallpaper-mac-os/release/GlassWallSync-v2.3.0.apk` (rastreado via Git LFS).
+- **APK Compilado no Repositório:** `android-wallpaper-mac-os/release/GlassWallSync-v2.3.1.apk` (rastreado via Git LFS).
 - **Modos de Wallpaper Flexíveis:**
   - `Sincronizado ao Mac` (espelha ao vivo a tela do macOS via ponte Python + Bonjour `_wallpaperglass._tcp` na porta `8765`, com fallback autônomo).
   - `Sequencial (1 → 79)` (avança em ordem contínua preservando progresso).
